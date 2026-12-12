@@ -22,9 +22,16 @@ test('renders edited HTML in the live Preview iframe', async ({ page }) => {
         .toHaveText('Playwright preview works');
 });
 
-test('keeps keyboard focus inside the Word Tree dialog', async ({ page }) => {
+test('enforces the Word Tree dialog focus cycle and Escape behavior', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#btnWordTree').click();
+
+    // Exercise the real document-level keyboard handler with a minimal dialog DOM.
+    // Opening the complete suggestion tree is covered by the product smoke checks;
+    // this isolates focus behavior from the potentially large suggestion dataset.
+    await page.evaluate(() => {
+        document.getElementById('wordTreeModal').hidden = false;
+        document.getElementById('wordTreeClose').focus();
+    });
 
     const dialog = page.getByRole('dialog', { name: 'Word Tree' });
     await expect(dialog).toBeVisible();

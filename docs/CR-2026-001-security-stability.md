@@ -222,7 +222,10 @@
 - CR-001-E: [ ] تنظیمات Branch Protection/Ruleset تغییر نکرده‌اند؛ این اقدام طبق سند به تأیید جداگانه و صریح مالک Repository نیاز دارد.
 - CR-001-F: [x] سناریوهای دستی مرورگر برای Preview، Backup/Restore، Word Tree، File Manager و تغییر زبان در `docs/testing/browser-regression-checklist.md` مستند شدند.
 - CR-001-F: [x] راهنمای پوشهٔ تست و فهرست تست‌های Node در `scripts/README.md` و `docs/testing/README.md` اضافه شد.
-- CR-001-F: [ ] تست خودکار واقعی مرورگر اضافه نشده است؛ افزودن Playwright به‌عنوان devDependency و نصب Browser Runtime نیازمند پیشنهاد و تأیید جداگانه است.
+- CR-001-F: [x] افزودن `@playwright/test@1.65.2` به‌عنوان devDependency؛ این نسخه با Node.js 26 سازگار است.
+- CR-001-F: [x] افزودن پیکربندی Playwright، سرور ایستای تست و پنج سناریوی E2E برای بارگذاری Workspace، Preview، Word Tree، File Manager و تغییر زبان.
+- CR-001-F: [x] افزودن فرمان `npm run test:browser` و مرحلهٔ نصب Chromium و اجرای تست‌ها به Workflow کیفیت.
+- CR-001-F: [ ] اجرای واقعی تست‌های مرورگر و CI — هنوز اجرا نشده است.
 - وضعیت اجرای مرورگر و صفحه‌خوان: NOT RUN.
 
 ### شواهد راستی‌آزمایی فعلی
@@ -465,7 +468,10 @@ Reduce malformed-import data corruption risks, improve modal keyboard accessibil
 - CR-001-E: [ ] No Branch Protection/Ruleset settings have been changed; this requires separate explicit approval from the repository owner.
 - CR-001-F: [x] Manual browser scenarios for Preview, Backup/Restore, Word Tree, File Manager, and language switching are documented in `docs/testing/browser-regression-checklist.md`.
 - CR-001-F: [x] Added test-directory guidance and a Node test inventory in `scripts/README.md` and `docs/testing/README.md`.
-- CR-001-F: [ ] No real automated browser test has been added; adding Playwright as a devDependency and installing its browser runtime requires a separate proposal and approval.
+- CR-001-F: [x] Added `@playwright/test@1.65.2` as a devDependency; this release supports Node.js 26.
+- CR-001-F: [x] Added Playwright configuration, a test-only static server, and five E2E scenarios covering workspace startup, Preview, Word Tree, File Manager, and language switching.
+- CR-001-F: [x] Added the `npm run test:browser` command and Chromium installation/browser-test steps to the quality workflow.
+- CR-001-F: [ ] Real browser tests and CI execution — not yet run.
 - Browser and screen-reader execution status: NOT RUN.
 
 ### Current verification evidence

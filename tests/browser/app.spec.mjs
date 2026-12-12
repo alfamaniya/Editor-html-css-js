@@ -148,10 +148,8 @@ test('falls back to English when the stored language is invalid', async ({ page 
 
 test('continues when language storage is unavailable', async ({ page }) => {
     await page.addInitScript(() => {
-        Object.defineProperty(window, 'localStorage', {
-            configurable: true,
-            get() { throw new Error('Storage blocked'); }
-        });
+        Storage.prototype.getItem = () => { throw new Error('Storage blocked'); };
+        Storage.prototype.setItem = () => { throw new Error('Storage blocked'); };
     });
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');

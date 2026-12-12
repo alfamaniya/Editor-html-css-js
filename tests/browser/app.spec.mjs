@@ -90,6 +90,7 @@ test('defaults to English LTR and localizes settings, backup, and Word Tree cont
     await page.locator('#btnWordTree').click();
     await page.locator('#wordTreeContent .word-tree-leaf').first().click();
     await expect(page.locator('#wordDetailDescription')).not.toContainText(/[\u0600-\u06FF]/);
+    await expect(page.locator('#wordDetailDescription')).toHaveCSS('direction', 'ltr');
     await expect(page.locator('#wordDetailCode')).not.toBeEmpty();
 });
 

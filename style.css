@@ -1589,7 +1589,7 @@ input {
 .word-detail-header h2 { font: 700 20px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-word; }
 .word-detail-description {
     margin: 17px 20px; padding: 14px 16px; border: 1px solid rgb(104 158 177 / 34%); border-radius: 11px;
-    background: rgb(19 50 63 / 38%); color: #e3f7f4; direction: rtl; text-align: right; unicode-bidi: plaintext;
+    background: rgb(19 50 63 / 38%); color: #e3f7f4; direction: inherit; text-align: start; unicode-bidi: plaintext;
     font: 15px/1.95 Tahoma, "Segoe UI", sans-serif;
 }
 .word-detail-example { margin: 0 20px; overflow: hidden; border: 1px solid #314d68; border-radius: 11px; background: #0b1522; }

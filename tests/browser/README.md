@@ -5,51 +5,65 @@
 <a id="فارسی"></a>
 ## فارسی
 
-این پوشه تست‌های End-to-End مرورگر را با Playwright نگهداری می‌کند.
+این پوشه تست‌های End-to-End واقعی مرورگر را با Playwright نگهداری می‌کند.
 
 ### اجرا
 
 از ریشهٔ مخزن:
 
-\`\`\`bash
+```bash
 npm ci
 npx playwright install chromium
 npm run test:browser
-\`\`\`
+```
 
-### پوشش
+در Linux/CI در صورت نیاز به وابستگی‌های سیستمی، از `npx playwright install --with-deps chromium` استفاده می‌شود.
 
-- بارگذاری Workspace و Preview sandbox‌شده
-- رندر HTML زنده
-- چرخهٔ فوکوس Word Tree
-- مدیریت فایل و تغییر زبان
-- انتخاب المان و نمایش پنل Element Inspector
-- تطبیق CSS و ناوبری به محدودهٔ سورس
-- لغو با Escape، بستن پنل و انتخاب مجدد
-- حفظ sandbox بدون \`allow-same-origin\`
+### پوشش فعلی
+
+- بارگذاری محیط اصلی و وجود Preview sandboxed
+- رندر HTML ویرایش‌شده در iframe پیش‌نمایش
+- چرخهٔ فوکوس و Escape در Word Tree
+- ایجاد فایل از File Manager
+- تغییر زبان و جهت نوشتار
+- فعال‌سازی Inspector، هایلایت Hover و انتخاب المان
+- نمایش تطبیق HTML/CSS و ناوبری به محدودهٔ سورس
+- لغو انتخاب، بستن پنل و انتخاب مجدد
+- تازه‌سازی نتایج پس از تغییر سورس
+- رد پیام جعلی انتخاب در حالت غیرفعال
+- حفظ sandbox بدون `allow-same-origin`
+
+هر تست در Browser Context جدا اجرا می‌شود. تست‌ها از داده‌های موقت استفاده می‌کنند و نباید به حساب یا سرویس بیرونی نیاز داشته باشند.
 
 <a id="english"></a>
 ## English
 
-This directory contains Playwright end-to-end browser tests.
+This directory contains real browser end-to-end tests powered by Playwright.
 
 ### Run
 
 From the repository root:
 
-\`\`\`bash
+```bash
 npm ci
 npx playwright install chromium
 npm run test:browser
-\`\`\`
+```
 
-### Coverage
+On Linux/CI, use `npx playwright install --with-deps chromium` when system browser dependencies are required.
 
-- Workspace startup and sandboxed Preview
-- Live HTML rendering
-- Word Tree focus behavior
-- File management and language switching
-- Element Inspector selection and information panel
-- CSS matching and source-range navigation
-- Escape cancellation, panel closing, and re-selection
-- Preserving the Preview sandbox without \`allow-same-origin\`
+### Current coverage
+
+- Main workspace startup and sandboxed Preview presence
+- Rendering edited HTML inside the Preview iframe
+- Word Tree focus cycle and Escape behavior
+- File creation through the File Manager
+- Interface language and text-direction switching
+- Inspector activation, hover highlighting, and element selection
+- HTML/CSS source matches and source-range navigation
+- Selection cancellation, panel closing, and re-selection
+- Refreshing results after source edits
+- Rejecting forged selection messages while inactive
+- Preserving the Preview sandbox without `allow-same-origin`
+
+Each test runs in an isolated browser context. Tests use disposable data and must not require external accounts or services.

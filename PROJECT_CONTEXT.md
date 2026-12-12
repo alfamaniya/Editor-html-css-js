@@ -21,8 +21,14 @@
 - src/features/: قابلیت‌های مستقل.
 - src/shared/: کد مشترک.
 - locales/fa.js و locales/en.js: واژه‌نامه‌های رابط.
-- scripts/: build و checkهای ایستا.
-- tests/browser/: تست‌های Playwright.
+
+### زبان و جهت رابط کاربری
+- زبان پیش‌فرض و اصلی رابط کاربری English است.
+- جهت نوشتار پیش‌فرض در کل برنامه و همهٔ اجزای رابط باید LTR باشد.
+- رابط فارسی فقط زمانی فعال می‌شود که کاربر صریحاً زبان فارسی را انتخاب کند؛ در آن حالت جهت مناسب RTL اعمال شود.
+- تمام متن‌های قابل مشاهدهٔ رابط، از جمله عنوان‌ها، دکمه‌ها، پیام‌ها، راهنماها و وضعیت‌ها، باید از سیستم ترجمه و واژه‌نامه‌های locales/en.js و locales/fa.js تأمین شوند.
+- افزودن متن فارسی به‌صورت hard-coded در رابط پیش‌فرض مجاز نیست. متن جدید باید دست‌کم ترجمهٔ انگلیسی داشته باشد؛ ترجمهٔ فارسی نیز در واژه‌نامهٔ فارسی متناظر ثبت شود.
+- این قاعده برای قابلیت‌های جدید، پنل‌ها، dialogها، tooltipها و پیام‌های پویا نیز الزامی است.
 
 ### تصمیم‌های مهم
 - Editor اصلی از textarea استفاده می‌کند.
@@ -63,8 +69,14 @@ A web-based HTML, CSS, and JavaScript editor with live Preview, multi-file manag
 - src/features/: independent features.
 - src/shared/: shared code.
 - locales/fa.js and locales/en.js: UI dictionaries.
-- scripts/: build and static checks.
-- tests/browser/: Playwright tests.
+
+### UI language and direction
+- English is the application's primary and default UI language.
+- The default writing direction across the entire application and all UI components must be LTR.
+- Persian UI is enabled only when the user explicitly selects Persian; in that case, apply the appropriate RTL direction.
+- All user-visible UI text—including headings, buttons, messages, help text, and statuses—must come from the localization system and the locales/en.js and locales/fa.js dictionaries.
+- Do not hard-code Persian text into the default UI. Every new UI string must have an English translation; add its corresponding Persian translation to the Persian dictionary as well.
+- This rule also applies to new features, panels, dialogs, tooltips, and dynamic messages.
 
 ### Key decisions
 - The primary Editor uses textareas.

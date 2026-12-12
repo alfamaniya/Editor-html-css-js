@@ -40,6 +40,12 @@
       let translated = targetTemplate;
       names.forEach((name, index) => {
         let replacement = match[index + 1];
+        if (["description", "label", "details", "reason", "section"].includes(name)) {
+          replacement = translateText(replacement);
+        } else if (name === "summary") {
+          const separator = language === "en" ? ", " : "، ";
+          replacement = replacement.split("، ").map(translateText).join(separator);
+        }
         if (language === "en") replacement = replacement.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit));
         if (language === "fa") replacement = replacement.replace(/[0-9]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
         translated = translated.replace("{" + name + "}", replacement);

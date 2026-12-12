@@ -225,16 +225,20 @@
 - CR-001-F: [x] افزودن `@playwright/test@1.65.2` به‌عنوان devDependency؛ این نسخه با Node.js 26 سازگار است.
 - CR-001-F: [x] افزودن پیکربندی Playwright، سرور ایستای تست و پنج سناریوی E2E برای بارگذاری Workspace، Preview، Word Tree، File Manager و تغییر زبان.
 - CR-001-F: [x] افزودن فرمان `npm run test:browser` و مرحلهٔ نصب Chromium و اجرای تست‌ها به Workflow کیفیت.
-- CR-001-F: [ ] اجرای واقعی تست‌های مرورگر و CI — هنوز اجرا نشده است.
-- وضعیت اجرای مرورگر و صفحه‌خوان: NOT RUN.
+- CR-001-F: [x] اجرای `npm ci`، `npm test` و `npm run test:browser` در GitHub Actions؛ هر پنج تست Chromium موفق شدند.
+- CR-001-F: [ ] اجرای دستی سناریوهای BR-001 تا BR-008 و بررسی صفحه‌خوان هنوز انجام نشده است.
+- وضعیت تست خودکار مرورگر: PASS؛ وضعیت آزمون دستی و صفحه‌خوان: NOT RUN.
 
 ### شواهد راستی‌آزمایی فعلی
 - PASS: بررسی نحوی فایل‌های JavaScript اصلی و اسکریپت‌های تست جدید با V8.
 - PASS: اجرای مستقیم توابع اعتبارسنجی مقصد Backup/Restore و Guard مدیریت پیشنهادها از سورس ثبت‌شده.
 - PASS: اجرای مستقیم منطق Focus Trap و قرارداد پیام Preview با ورودی‌های معتبر و نامعتبر.
 - PASS: بررسی ایستای ۱۲ مرجع Action در سه Workflow؛ همه به SHA کامل ۴۰ کاراکتری و نسخهٔ قابل ردیابی متصل‌اند.
-- NOT RUN: اجرای کامل `npm test`، Build نهایی و GitHub Actions؛ محیط فعلی امکان Clone مخزن از GitHub را ندارد و Workflow به‌صورت دستی اجرا نشده است.
-- NOT RUN: بررسی واقعی مرورگر و صفحه‌خوان.
+- PASS: `npm ci` در GitHub Actions؛ وابستگی‌ها با Lockfile نصب شدند.
+- PASS: `npm test` شامل Build مستقل و تمام بررسی‌های Node.
+- PASS: `npm run test:browser` در Chromium؛ ۵ تست از ۵ تست موفق.
+- PASS: Workflow کیفیت، run شمارهٔ 363؛ [مشاهدهٔ اجرای CI](https://github.com/alfamaniya/Editor-html-css-js/actions/runs/48956318343).
+- NOT RUN: آزمون دستی BR-001 تا BR-008 و بررسی صفحه‌خوان (NVDA/VoiceOver).
 
 ### اصلاح دقت ممیزی
 در بازبینی مجدد سورس فعلی، ادعای قبلی دربارهٔ نبود کامل محافظت از کلیدهای رزروشده در Backup/Restore تأیید نشد: تابع `safeKey()` و بررسی ساختار تو در تو وجود دارند. یافتهٔ CR-001-A محدودتر است و مشخصاً به ترکیب اعتبارسنجی `bank.target` با مسیر `cssValues.<property>` مربوط می‌شود. همچنین برای Word Tree، بازگرداندن فوکوس و Escape وجود دارد؛ مسئلهٔ ثبت‌شده صرفاً نبود چرخهٔ صریح Tab/Shift+Tab است.

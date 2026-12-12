@@ -655,5 +655,8 @@
     "<{name}> Attributes": "ویژگی‌های <{name}>",
     "After {context}": "پس از {context}",
     "Rule {index}": "قاعدهٔ {index}",
+    "current code": "کد فعلی",
+    "Default item ID": "شناسهٔ آیتم پیش‌فرض",
+    "HTML/CSS/JavaScript Editor": "ویرایشگر HTML/CSS/JavaScript",
   };
 }());

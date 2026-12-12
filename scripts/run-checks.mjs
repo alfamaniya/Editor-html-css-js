@@ -11,6 +11,7 @@ const commands = [
     ['Check settings button placement', ['scripts/check-settings-button-placement.mjs']],
     ['Check settings dialog keyboard behavior', ['scripts/check-settings-dialog-keyboard.mjs']],
     ['Check Word Tree keyboard behavior', ['scripts/check-word-tree-keyboard.mjs']],
+    ['Check Preview message contract', ['scripts/check-preview-messages.mjs']],
     ['Check locale dictionaries', ['scripts/check-locales.mjs']],
     ['Check responsive layout rules', ['scripts/check-layout-responsive.mjs']],
 ];

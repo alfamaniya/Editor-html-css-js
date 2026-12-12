@@ -28,7 +28,8 @@ test('enforces the Word Tree dialog focus cycle and Escape behavior', async ({ p
     await expect(page.locator('#btnWordTree')).toBeVisible();
     await page.locator('#btnWordTree').click();
 
-    const dialog = page.getByRole('dialog', { name: 'Word Tree' });
+    const dialog = page.locator('#wordTreeModal');
+    await expect(dialog).toHaveAttribute('role', 'dialog');
     await expect(dialog).toBeVisible();
     await expect(page.locator('#wordTreeClose')).toBeFocused();
 

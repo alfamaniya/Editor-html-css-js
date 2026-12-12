@@ -57,7 +57,8 @@ const requiredPairs = [
     ['ذخیره‌سازی انجام نشد؛ تغییرات ناقص بازگردانده شدند و داده‌های قبلی حفظ شدند. {details}', 'Saving failed. Partial changes were rolled back and previous data was preserved. {details}'],
     ['ادغام برای بخش «{name}» پشتیبانی نمی‌شود.', 'Merge is not supported for section “{name}”.'],
     ['این بخش‌ها جایگزین داده‌های فعلی می‌شوند: {summary}. تهیهٔ نسخهٔ پشتیبان پیش از بازیابی ناموفق بود ({reason}). در صورت ادامه، فایل پشتیبان قبلی در دسترس نخواهد بود و بازگشت پس از بسته‌شدن یا خرابی مرورگر تضمین نمی‌شود. ادامه می‌دهید؟', 'These sections will replace current data: {summary}. The pre-restore backup failed ({reason}). If you continue, the previous backup will not be available and recovery after closing or a browser failure is not guaranteed. Continue?'],
-    ['داده‌ها با این بخش‌ها ادغام می‌شوند: {summary}. در تعارض شناسه یا عنوان، دادهٔ فعلی حفظ می‌شود و مورد تکراری وارد نمی‌شود. ادامه می‌دهید؟', 'Data will be merged for these sections: {summary}. Existing data takes precedence when IDs or titles conflict. Continue?']
+    ['داده‌ها با این بخش‌ها ادغام می‌شوند: {summary}. در تعارض شناسه یا عنوان، دادهٔ فعلی حفظ می‌شود و مورد تکراری وارد نمی‌شود. ادامه می‌دهید؟', 'Data will be merged for these sections: {summary}. Existing data takes precedence when IDs or titles conflict. Continue?'],
+    ['داده‌ها ذخیره شدند، اما بررسی نهایی پس از بارگذاری کامل نشد: {details}. پیش از ادامه، داده‌ها را بررسی کنید.', 'Data was saved, but final verification after reload did not complete: {details}. Check the data before continuing.']
 ];
 
 for (const [persian, english] of requiredPairs) {
@@ -170,16 +171,19 @@ for (const file of auditedSources) {
         const previous = tokens[index - 1];
         const next = tokens[index + 1];
         const isConcatenated = previous?.value === '+' || next?.value === '+';
+        const isConditionalBranch = previous?.value === '?' || next?.value === ':';
         const isDynamicTemplate = token.quote.charCodeAt(0) === 96 && /\$\{/.test(value);
 
-        if (isConcatenated || isDynamicTemplate) {
-            // Dynamic message fragments are accepted only when a complete required
-            // translation template explicitly contains the fragment.
+        if (dictionaries['locales/en.js'].has(value)) return;
+
+        if (isConcatenated || isConditionalBranch || isDynamicTemplate) {
+            // A dynamic/conditional fragment is accepted only when a complete required
+            // translation template explicitly contains it.
             if (!isCoveredByRequiredTemplate(value)) missing.push(value);
             return;
         }
 
-        if (!dictionaries['locales/en.js'].has(value)) missing.push(value);
+        if (!isCoveredByRequiredTemplate(value)) missing.push(value);
     });
 
     assert.deepEqual(

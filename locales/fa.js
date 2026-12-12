@@ -287,5 +287,15 @@
     "Matched by tag and available classes": "تطبیق بر اساس تگ و کلاس‌های موجود",
     "Possible textual reference only; static search cannot prove a runtime relationship": "فقط ارجاع متنی احتمالی؛ جست‌وجوی ایستا ارتباط زمان اجرا را اثبات نمی‌کند",
     "Source changed; matches refreshed.": "سورس تغییر کرد؛ نتایج دوباره بررسی شدند.",
+    "Close quick-insert manager": "بستن پنجرهٔ مدیریت درج سریع",
+    "Close dialog": "بستن پنجره",
+    "Default item": "آیتم پیش‌فرض",
+    "Custom": "سفارشی",
+    "Edit item {name}": "ویرایش آیتم {name}",
+    "Delete item {name}": "حذف آیتم {name}",
+    "Added {name} to the list and saved it.": "{name} به فهرست اضافه و ذخیره شد.",
+    "Preview updated manually.": "پیش‌نمایش با درخواست دستی به‌روزرسانی شد.",
+    "Settings are ready. Changes are saved automatically.": "تنظیمات آماده‌اند؛ تغییرات به‌صورت خودکار ذخیره می‌شوند.",
+    "Automatic saving is off. Use the Save button to keep your changes.": "ذخیره‌سازی خودکار خاموش است؛ برای ثبت تغییرات از دکمهٔ ذخیره استفاده کنید.",
   };
 }());

@@ -51,6 +51,7 @@
 - فایل‌ها:
   - `index.html`
   - `src/features/word-tree/word-tree.js`
+  - `src/features/workspace/toolbar/toolbar-sidebar.js`
   - در صورت نیاز: فایل CSS مرتبط با Word Tree
 - شاهد:
   - پنجرهٔ `wordTreeModal` با `role="dialog"` و `aria-modal="true"` تعریف شده است.
@@ -233,11 +234,11 @@
 - PASS: بررسی نحوی فایل‌های JavaScript اصلی و اسکریپت‌های تست جدید با V8.
 - PASS: اجرای مستقیم توابع اعتبارسنجی مقصد Backup/Restore و Guard مدیریت پیشنهادها از سورس ثبت‌شده.
 - PASS: اجرای مستقیم منطق Focus Trap و قرارداد پیام Preview با ورودی‌های معتبر و نامعتبر.
-- PASS: بررسی ایستای ۱۲ مرجع Action در سه Workflow؛ همه به SHA کامل ۴۰ کاراکتری و نسخهٔ قابل ردیابی متصل‌اند.
+- PASS: بررسی ایستای ۱۳ مرجع Action در سه Workflow؛ همه به SHA کامل ۴۰ کاراکتری و نسخهٔ قابل ردیابی متصل‌اند.
 - PASS: `npm ci` در GitHub Actions؛ وابستگی‌ها با Lockfile نصب شدند.
 - PASS: `npm test` شامل Build مستقل و تمام بررسی‌های Node.
 - PASS: `npm run test:browser` در Chromium؛ ۵ تست از ۵ تست موفق.
-- PASS: Workflow کیفیت، run شمارهٔ 363؛ [مشاهدهٔ اجرای CI](https://github.com/alfamaniya/Editor-html-css-js/actions/runs/48956318343).
+- PASS: Workflow کیفیت، run شمارهٔ 365؛ [مشاهدهٔ اجرای CI](https://github.com/alfamaniya/Editor-html-css-js/actions/runs/48956407190).
 - NOT RUN: آزمون دستی BR-001 تا BR-008 و بررسی صفحه‌خوان (NVDA/VoiceOver).
 
 ### اصلاح دقت ممیزی

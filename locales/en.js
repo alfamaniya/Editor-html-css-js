@@ -833,5 +833,12 @@
     "بخش «{name}»": "Section “{name}”",
     "حذف بانک «{name}» و {count} کلمهٔ آن؟ این کلمات از پیشنهادهای فعال نیز حذف می‌شوند.": "Delete bank “{name}” and its {count} words? These words will also be removed from active suggestions.",
 
+    "بخش تنظیمات درج سریع برای {language} معتبر نیست.": "Quick-insert settings for {language} are invalid.",
+    "ادغام برای بخش «{name}» پشتیبانی نمی‌شود.": "Merge is not supported for section “{name}”.",
+    "این بخش‌ها جایگزین داده‌های فعلی می‌شوند: {summary}. پیش از جایگزینی، درخواست دانلود یک فایل پشتیبان جداگانه از وضعیت فعلی همین بخش‌ها صادر می‌شود. مطمئن شوید مرورگر آن را ذخیره می‌کند.": "These sections will replace current data: {summary}. A separate backup of the current sections will be requested before replacement. Make sure your browser saves it.",
+    "این بخش‌ها جایگزین داده‌های فعلی می‌شوند: {summary}. تهیهٔ نسخهٔ پشتیبان پیش از بازیابی ناموفق بود ({reason}). در صورت ادامه، فایل پشتیبان قبلی در دسترس نخواهد بود و بازگشت پس از بسته‌شدن یا خرابی مرورگر تضمین نمی‌شود. ادامه می‌دهید؟": "These sections will replace current data: {summary}. The pre-restore backup failed ({reason}). If you continue, the previous backup will not be available and recovery after closing or a browser failure is not guaranteed. Continue?",
+    "داده‌ها با این بخش‌ها ادغام می‌شوند: {summary}. در تعارض شناسه یا عنوان، دادهٔ فعلی حفظ می‌شود و مورد تکراری وارد نمی‌شود. ادامه می‌دهید؟": "Data will be merged for these sections: {summary}. Existing data takes precedence when IDs or titles conflict. Continue?",
+    "بخش «{key}» در موتور پیشنهادها بارگذاری نشده است.": "Section “{key}” did not load in the suggestion engine.",
+    "بستن ✕": "Close ✕",
   };
 }());

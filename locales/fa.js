@@ -625,5 +625,16 @@
     "The “{name}” directive is a CSS at-rule used for stylesheet-level behavior such as media rules, feature support, or resource loading.": "دستور «{name}» یک at-rule در CSS است و برای تعریف رفتارهایی در سطح stylesheet، مانند رسانه، پشتیبانی ویژگی یا بارگذاری منابع، کاربرد دارد.",
     "The “{name}” member belongs to the editor's known “{group}” members and APIs. This example shows how to access the member; provide required arguments when calling a method.": "عضو «{name}» در مجموعهٔ «{group}» از اعضا و APIهای شناخته‌شدهٔ ویرایشگر قرار دارد. این نمونه دسترسی به عضو را نشان می‌دهد؛ برای فراخوانی متد باید آرگومان‌های لازم را وارد کنی.",
 
+    "Quick-insert settings for {language} are invalid.": "بخش تنظیمات درج سریع برای {language} معتبر نیست.",
+    "Merge is not supported for section “{name}”.": "ادغام برای بخش «{name}» پشتیبانی نمی‌شود.",
+    "These sections will replace current data: {summary}. A separate backup of the current sections will be requested before replacement. Make sure your browser saves it.": "این بخش‌ها جایگزین داده‌های فعلی می‌شوند: {summary}. پیش از جایگزینی، درخواست دانلود یک فایل پشتیبان جداگانه از وضعیت فعلی همین بخش‌ها صادر می‌شود. مطمئن شوید مرورگر آن را ذخیره می‌کند.",
+    "These sections will replace current data: {summary}. The pre-restore backup failed ({reason}). If you continue, the previous backup will not be available and recovery after closing or a browser failure is not guaranteed. Continue?": "این بخش‌ها جایگزین داده‌های فعلی می‌شوند: {summary}. تهیهٔ نسخهٔ پشتیبان پیش از بازیابی ناموفق بود ({reason}). در صورت ادامه، فایل پشتیبان قبلی در دسترس نخواهد بود و بازگشت پس از بسته‌شدن یا خرابی مرورگر تضمین نمی‌شود. ادامه می‌دهید؟",
+    "Data will be merged for these sections: {summary}. Existing data takes precedence when IDs or titles conflict. Continue?": "داده‌ها با این بخش‌ها ادغام می‌شوند: {summary}. در تعارض شناسه یا عنوان، دادهٔ فعلی حفظ می‌شود و مورد تکراری وارد نمی‌شود. ادامه می‌دهید؟",
+    "Section “{key}” did not load in the suggestion engine.": "بخش «{key}» در موتور پیشنهادها بارگذاری نشده است.",
+    "Directly edit the banks used by autocomplete": "ویرایش مستقیم بانک‌های مورد استفادهٔ تکمیل خودکار",
+    "Custom bank": "بانک سفارشی",
+    "Close ✕": "بستن ✕",
+    "Language": "زبان",
+    "Resize tree panel": "تغییر عرض پنل درخت",
   };
 }());

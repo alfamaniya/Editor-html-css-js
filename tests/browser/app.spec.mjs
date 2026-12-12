@@ -61,6 +61,7 @@ test('switches the interface language and text direction', async ({ page }) => {
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'ltr');
 
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
@@ -97,6 +98,7 @@ test('defaults to English LTR and localizes settings, backup, and Word Tree cont
     await page.locator('#wordTreeClose').click();
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'rtl');
     await page.locator('#btnWordTree').click();
     await expect(page.locator('.word-tree-dialog')).toHaveCSS('direction', 'rtl');
 

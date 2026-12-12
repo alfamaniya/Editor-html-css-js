@@ -508,5 +508,6 @@
     "تطبیق بر اساس شناسه المان": "Matched by element ID",
     "تطبیق بر اساس تگ و کلاس‌های موجود": "Matched by tag and available classes",
     "فقط ارجاع متنی احتمالی؛ جست‌وجوی ایستا ارتباط زمان اجرا را اثبات نمی‌کند": "Possible textual reference only; static search cannot prove a runtime relationship",
+    "سورس تغییر کرد؛ نتایج دوباره بررسی شدند.": "Source changed; matches refreshed.",
   };
 }());

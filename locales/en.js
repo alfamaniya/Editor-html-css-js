@@ -855,12 +855,12 @@
     "واژه‌های زبان و API مرورگر": "Language & Browser API Words",
     "اعضا و متدهای API": "Members & API Methods",
     "اعضا": "Members",
-    "{count} clickable entries · {branches} branches": "{count} clickable entries · {branches} branches",
     "ویژگی‌های <{name}>": "<{name}> Attributes",
     "پس از {context}": "After {context}",
     "قاعدهٔ {index}": "Rule {index}",
     "کد فعلی": "current code",
     "شناسهٔ آیتم پیش‌فرض": "Default item ID",
     "ویرایشگر HTML/CSS/JavaScript": "HTML/CSS/JavaScript Editor",
+    "{count} مورد قابل انتخاب · {branches} شاخه": "{count} clickable entries · {branches} branches",
   };
 }());

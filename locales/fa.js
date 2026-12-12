@@ -651,12 +651,12 @@
     "Language & Browser API Words": "واژه‌های زبان و API مرورگر",
     "Members & API Methods": "اعضا و متدهای API",
     "Members": "اعضا",
-    "{count} clickable entries · {branches} branches": "{count} clickable entries · {branches} branches",
     "<{name}> Attributes": "ویژگی‌های <{name}>",
     "After {context}": "پس از {context}",
     "Rule {index}": "قاعدهٔ {index}",
     "current code": "کد فعلی",
     "Default item ID": "شناسهٔ آیتم پیش‌فرض",
     "HTML/CSS/JavaScript Editor": "ویرایشگر HTML/CSS/JavaScript",
+    "{count} clickable entries · {branches} branches": "{count} مورد قابل انتخاب · {branches} شاخه",
   };
 }());

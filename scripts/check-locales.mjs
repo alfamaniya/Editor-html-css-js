@@ -39,7 +39,7 @@ const requiredPairs = [
     ['بخش «{key}» در موتور پیشنهادها بارگذاری نشده است.', 'Section “{key}” did not load in the suggestion engine.'],
     ['بخش تنظیمات درج سریع برای {language} معتبر نیست.', 'Quick-insert settings for {language} are invalid.'],
     ['نمایش جزئیات و نمونهٔ {name}', 'View details and example for {name}'],
-    ['{count} clickable entries · {branches} branches', '{count} clickable entries · {branches} branches'],
+    ['{count} مورد قابل انتخاب · {branches} شاخه', '{count} clickable entries · {branches} branches'],
     ['کد فعلی', 'current code'],
     ['شناسهٔ آیتم پیش‌فرض', 'Default item ID'],
     ['ویرایشگر HTML/CSS/JavaScript', 'HTML/CSS/JavaScript Editor']

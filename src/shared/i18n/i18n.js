@@ -3,7 +3,7 @@
 
   const LANGUAGE_KEY = "editor-v-language";
   const VALID_LANGUAGES = new Set(["fa", "en"]);
-  const EXCLUDED_CONTENT = ".editor-pane, .code-area, #output, .help-content, pre, code, script, style, textarea";
+  const EXCLUDED_CONTENT = ".editor-pane, .code-area, #output, .help-content, .word-tree-leaf, pre, code, script, style, textarea";
   const root = document.documentElement;
   const locales = window.EditorVLocales || {};
   const languageButton = document.getElementById("languageToggleButton");

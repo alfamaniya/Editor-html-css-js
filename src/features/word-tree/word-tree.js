@@ -472,7 +472,8 @@
             .map(function (node) { return filterTree(node, query); }).filter(Boolean);
         const total = visible.reduce(function (sum, node) { return sum + countWords(node); }, 0);
         const branches = visible.reduce(function (sum, node) { return sum + countBranches(node); }, 0);
-        stats.textContent = total.toLocaleString() + ' clickable entries · ' + branches.toLocaleString() + ' branches';
+        const statsMessage = total.toLocaleString() + ' clickable entries · ' + branches.toLocaleString() + ' branches';
+        stats.textContent = window.ProjectI18n ? window.ProjectI18n.t(statsMessage) : statsMessage;
         if (!visible.length || !total) {
             const empty = document.createElement('p');
             empty.className = 'word-tree-empty';
@@ -482,7 +483,7 @@
         visible.forEach(function (node) { renderNode(node, treeContent, 0, Boolean(query)); });
     }
 
-    function persianDescription(item) {
+    function localizedDescription(item) {
         const name = item.name, key = name.toLowerCase();
         if (item.kind === 'html-element') return 'تگ «' + name + '» بخشی از ساختار سند HTML است. ' + (tagDescriptions[key] || 'برای نمایش یا سازمان‌دهی محتوا در صفحه استفاده می‌شود.') + ' نمونهٔ زیر شکل پایهٔ استفاده از این تگ را نشان می‌دهد.';
         if (item.kind === 'html-attribute' || item.kind === 'html-tag-attribute') return 'ویژگی «' + name + '» اطلاعات یا رفتاری را به عنصر HTML اضافه می‌کند. ' + (attrDescriptions[key] || 'معتبر بودن و معنای دقیق آن به نوع عنصر و قواعد HTML وابسته است.') + ' نمونه از یک عنصر مرتبط ساخته شده است.';
@@ -504,9 +505,9 @@
     }
     function openDetails(item, button) {
         lastWordButton = button || null;
-        detailCategory.textContent = item.language + ' · ' + item.group;
+        detailCategory.textContent = item.language + ' · ' + (window.ProjectI18n ? window.ProjectI18n.t(item.group) : item.group);
         detailTitle.textContent = item.name;
-        detailDescription.textContent = persianDescription(item);
+        detailDescription.textContent = localizedDescription(item);
         detailCode.textContent = item.code || item.raw.insert || item.name;
         detailCopyStatus.textContent = '';
         detailModal.hidden = false;

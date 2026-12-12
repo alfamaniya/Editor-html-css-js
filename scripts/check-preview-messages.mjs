@@ -10,7 +10,7 @@ assert.match(source, /e\.isTrusted/);
 
 const helperStart = source.indexOf('        function hasExactMessageKeys(message, expected) {');
 const listenerStart = source.indexOf("        window.addEventListener('message', function (e) {", helperStart);
-const listenerEnd = source.lastIndexOf('\n        });\n\n        // ==========================================\n        //  Insert / Undo / Redo', listenerStart) + '\n        });'.length;
+const listenerEnd = source.indexOf('\n        });\n\n        // ==========================================\n        //  Insert / Undo / Redo', listenerStart) + '\n        });'.length;
 assert.ok(helperStart >= 0 && listenerStart > helperStart && listenerEnd > listenerStart,
     'Could not locate Preview message validator and listener.');
 const handlerSource = source.slice(helperStart, listenerEnd);

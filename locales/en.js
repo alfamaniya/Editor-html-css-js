@@ -820,5 +820,17 @@
     "ویژگی «{name}» اطلاعات یا رفتاری را به عنصر HTML اضافه می‌کند. {description} نمونه از یک عنصر مرتبط ساخته شده است.": "The “{name}” attribute adds information or behavior to an HTML element. {description} The example is based on a related element.",
     "ویژگی CSS «{name}» بخشی از ظاهر یا چیدمان عنصر را کنترل می‌کند. {description} نمونه از مقادیر موجود در بانک پیشنهادهای پروژه ساخته شده است.": "The CSS property “{name}” controls part of an element's appearance or layout. {description} The example uses values from the project's suggestion bank.",
     "واژه یا شناسهٔ «{name}» در بانک پیشنهادهای JavaScript و APIهای مرورگر پروژه وجود دارد. {description} نمونه یک کاربرد کوتاه را نشان می‌دهد.": "The “{name}” term or identifier is included in the project's JavaScript suggestions and browser APIs. {description} The example shows a short usage.",
+    "حذف": "Delete",
+    "نام بانک": "Bank name",
+    "شناسهٔ جایگزین": "Override ID",
+    "جایگزین آیتم پیش‌فرض": "Default item override",
+    "مقدار جایگزین": "Override value",
+    "ساختار بخش «{name}» معتبر نیست.": "The structure of section “{name}” is invalid.",
+    "ترجیحات محیط": "Workspace preferences",
+    "مشخصات برنامه": "Application metadata",
+    "نام برنامه": "Application name",
+    "دادهٔ ادغام": "Merge data",
+    "بخش «{name}»": "Section “{name}”",
+    "حذف بانک «{name}» و {count} کلمهٔ آن؟ این کلمات از پیشنهادهای فعال نیز حذف می‌شوند.": "Delete bank “{name}” and its {count} words? These words will also be removed from active suggestions.",
   };
 }());

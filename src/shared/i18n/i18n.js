@@ -10,7 +10,7 @@
   const nativeAlert = window.alert.bind(window);
   const nativeConfirm = window.confirm.bind(window);
   const nativePrompt = window.prompt.bind(window);
-  let language = "fa";
+  let language = "en";
   let observer = null;
 
   try {

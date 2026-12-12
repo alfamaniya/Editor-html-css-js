@@ -31,7 +31,18 @@ const requiredPairs = [
     ['حذف بانک «{name}» و {count} کلمهٔ آن؟ این کلمات از پیشنهادهای فعال نیز حذف می‌شوند.', 'Delete bank “{name}” and its {count} words? These words will also be removed from active suggestions.'],
     ['حذف دسته‌بندی «{name}» و {count} کلمهٔ مستقیم آن؟ {banks} بانک سفارشی به این دسته متصل‌اند و به منبع پیش‌فرض زبانشان منتقل می‌شوند.', 'Delete category “{name}” and its {count} direct words? {banks} custom banks are linked to this category and will be moved to their language defaults.'],
     ['تگ «{name}» بخشی از ساختار سند HTML است. {description} نمونهٔ زیر شکل پایهٔ استفاده از این تگ را نشان می‌دهد.', "The “{name}” tag is part of an HTML document's structure. {description} The following example shows the basic form of this tag."],
-    ['ویژگی CSS «{name}» بخشی از ظاهر یا چیدمان عنصر را کنترل می‌کند. {description} نمونه از مقادیر موجود در بانک پیشنهادهای پروژه ساخته شده است.', "The CSS property “{name}” controls part of an element's appearance or layout. {description} The example uses values from the project's suggestion bank."]
+    ['ویژگی CSS «{name}» بخشی از ظاهر یا چیدمان عنصر را کنترل می‌کند. {description} نمونه از مقادیر موجود در بانک پیشنهادهای پروژه ساخته شده است.', "The CSS property “{name}” controls part of an element's appearance or layout. {description} The example uses values from the project's suggestion bank."],
+    ['این بخش‌ها جایگزین داده‌های فعلی می‌شوند: {summary}. پیش از جایگزینی، درخواست دانلود یک فایل پشتیبان جداگانه از وضعیت فعلی همین بخش‌ها صادر می‌شود. مطمئن شوید مرورگر آن را ذخیره می‌کند.', 'These sections will replace current data: {summary}. A separate backup of the current sections will be requested before replacement. Make sure your browser saves it.'],
+    ['{label} دارای فیلد پشتیبانی‌نشدهٔ «{key}» است.', '{label} contains an unsupported field: “{key}”.'],
+    ['{label} دارای کلید ناامن است.', '{label} contains an unsafe key.'],
+    ['{label} بیش از حد تو در تو است.', '{label} is nested too deeply.'],
+    ['بخش «{key}» در موتور پیشنهادها بارگذاری نشده است.', 'Section “{key}” did not load in the suggestion engine.'],
+    ['بخش تنظیمات درج سریع برای {language} معتبر نیست.', 'Quick-insert settings for {language} are invalid.'],
+    ['نمایش جزئیات و نمونهٔ {name}', 'View details and example for {name}'],
+    ['{count} clickable entries · {branches} branches', '{count} clickable entries · {branches} branches'],
+    ['کد فعلی', 'current code'],
+    ['شناسهٔ آیتم پیش‌فرض', 'Default item ID'],
+    ['ویرایشگر HTML/CSS/JavaScript', 'HTML/CSS/JavaScript Editor']
 ];
 
 for (const [persian, english] of requiredPairs) {

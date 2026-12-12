@@ -7,7 +7,10 @@ test('Element Inspector selects a Preview element and opens its information pane
     await expect(toggle).toBeVisible();
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    await page.frameLocator('#output').locator('#inspector-target').click();
+    const target = page.frameLocator('#output').locator('#inspector-target');
+    await target.hover();
+    await expect(page.frameLocator('#output').locator('[data-editor-inspector-overlay]')).toBeVisible();
+    await target.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#elementInspectorPanel')).toBeVisible();
     await expect(page.locator('#elementInspectorSummary')).toContainText('button#inspector-target');
@@ -72,4 +75,16 @@ test('Element Inspector ignores forged Preview selection messages while inactive
     });
     await expect(page.locator('#elementInspectorPanel')).toBeHidden();
     await expect(page.locator('#elementInspectorSummary')).toBeEmpty();
+});
+
+
+test('Element Inspector refreshes source matches when editor content changes', async ({ page }) => {
+    await page.goto('/');
+    const htmlEditor = page.getByRole('textbox', { name: 'Editor html' });
+    await htmlEditor.fill('<button id="inspector-stale-target">Before edit</button>');
+    await page.locator('#elementInspectorToggle').click();
+    await page.frameLocator('#output').locator('#inspector-stale-target').click();
+    await expect(page.locator('#elementInspectorHTMLResults')).toContainText('index.html');
+    await htmlEditor.fill('<p id="replacement-target">After edit</p>');
+    await expect(page.locator('#elementInspectorHTMLResults')).toContainText('No source match found.');
 });

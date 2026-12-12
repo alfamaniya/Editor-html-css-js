@@ -64,6 +64,12 @@ function init(){
             item.appendChild(button);list.appendChild(item);
         });
     }
+    function refreshResults(){
+        if(!selected || panel.hidden) return;
+        var results=window.ElementInspectorSourceResolver.resolve(window.EditorVEditorAPI.getFiles(),selected);
+        renderResults('html',results.html);renderResults('css',results.css);renderResults('js',results.js);
+        status.textContent=t('Source changed; matches refreshed.');
+    }
     function renderSelection(descriptor){
         selected=descriptor;
         var label=descriptor.tag.toLowerCase();
@@ -103,6 +109,7 @@ function init(){
         if(enabled){event.preventDefault();setMode(false);toggle.focus();}
         else if(!panel.hidden){panel.hidden=true;toggle.focus();}
     });
+    window.addEventListener('editor:sourcechange',refreshResults);
     window.addEventListener('message',function(event){
         if(event.source!==frame.contentWindow)return;
         handle(event.data);

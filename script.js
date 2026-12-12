@@ -3224,6 +3224,7 @@
                     }
                 }
 
+                window.dispatchEvent(new Event('editor:sourcechange'));
                 refresh();
                 setDirty(true);
                 if (addedDirtyFile && wasDirty) renderFileExplorer();

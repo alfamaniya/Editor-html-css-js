@@ -83,7 +83,7 @@ test('defaults to English LTR and localizes settings, backup, and Word Tree cont
     await page.locator('#toolbarSidebarOpen').click();
     await page.locator('#btnWordTree').click();
     await page.locator('#wordTreeContent .word-tree-leaf').first().click();
-    await expect(page.locator('#wordDetailDescription')).not.toContainText(/[\\u0600-\\u06FF]/);
+    await expect(page.locator('#wordDetailDescription')).not.toContainText(/[\u0600-\u06FF]/);
     await expect(page.locator('#wordDetailCode')).not.toBeEmpty();
 });
 
@@ -95,6 +95,7 @@ test('Suggestion Manager follows the selected interface direction', async ({ pag
 
     const manager = page.locator('#suggestionManagerModal');
     await expect(manager).toBeVisible();
+    await expect(manager).toContainText('Manage suggestions');
     await expect(manager).toHaveAttribute('dir', 'ltr');
 
     await page.locator('#languageToggleButton').click();

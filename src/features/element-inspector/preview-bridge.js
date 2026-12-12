@@ -77,9 +77,10 @@ function pointerMove(event) {
     pending=true;
     requestAnimationFrame(function(){
         pending=false;
+        if(!active) {hide();return;}
         var element=targetOf(event);
         if(!element) {hide();return;}
-        if(lastElement===element) return;
+        if(lastElement===element) {draw(element);return;}
         draw(element);
         send('inspector:hover',describe(element,false));
     });

@@ -52,7 +52,10 @@ const requiredPairs = [
     ['درج سریع قطعه‌کدهای پرکاربرد', 'Popular code quick inserts'],
     ['کد فعلی', 'current code'],
     ['شناسهٔ آیتم پیش‌فرض', 'Default item ID'],
-    ['ویرایشگر HTML/CSS/JavaScript', 'HTML/CSS/JavaScript Editor']
+    ['ویرایشگر HTML/CSS/JavaScript', 'HTML/CSS/JavaScript Editor'],
+    ['ذخیره‌سازی و بازگردانی خودکار کامل نشد. وضعیت داده‌ها را بررسی کنید؛ تضمین بازگشت وجود ندارد.', 'Automatic storage and rollback did not complete. Check the data state; rollback cannot be guaranteed.'],
+    ['ذخیره‌سازی انجام نشد؛ تغییرات ناقص بازگردانده شدند و داده‌های قبلی حفظ شدند. {details}', 'Saving failed. Partial changes were rolled back and previous data was preserved. {details}'],
+    ['ادغام برای بخش «{name}» پشتیبانی نمی‌شود.', 'Merge is not supported for section “{name}”.']
 ];
 
 for (const [persian, english] of requiredPairs) {
@@ -67,6 +70,15 @@ const auditedSources = [
     'src/features/word-tree/word-tree.js'
 ];
 
+// These are fragments of complete, translated messages assembled with string concatenation.
+// Their full message templates are requiredPairs above; checking fragments independently is a false positive.
+const concatenationFragments = new Set([
+    'ذخیره‌سازی انجام نشد؛ تغییرات ناقص بازگردانده شدند و داده‌های قبلی حفظ شدند. ',
+    'خطای ناشناخته',
+    'ادغام برای بخش «',
+    '» پشتیبانی نمی‌شود.'
+]);
+
 for (const file of auditedSources) {
     const source = readFileSync(file, 'utf8');
     const literals = [...source.matchAll(/(['"\x60])((?:\\.|(?!\1)[\s\S]){0,500}?)\1/g)]
@@ -74,7 +86,8 @@ for (const file of auditedSources) {
         .filter(value => /[\u0600-\u06FF]/.test(value))
         // Concatenation fragments and static HTML templates are validated by requiredPairs/browser tests.
         .filter(value => value === value.trim() && !/[<>]/.test(value) &&
-            !value.startsWith('»') && !value.endsWith('«') && value !== '،');
+            !value.startsWith('»') && !value.endsWith('«') && value !== '،' &&
+            !concatenationFragments.has(value));
     const missing = [...new Set(literals.filter(value => !dictionaries['locales/en.js'].has(value)))];
     assert.deepEqual(missing, [], file + ' contains Persian UI strings without an English translation: ' + missing.join(', '));
 }

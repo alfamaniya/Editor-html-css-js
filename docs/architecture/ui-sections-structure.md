@@ -37,3 +37,11 @@
 - خروجی standalone فقط از فایل‌های فهرست‌شده در manifest ساخته شود.
 - CI باید build و همهٔ checkهای مرتبط را اجرا کند.
 - مستندات باید پس از تغییر ساختار با درخت واقعی Git همگام شوند.
+
+
+## Element Inspector
+
+- دکمهٔ Header و پنل اطلاعات توسط `src/features/element-inspector/element-inspector.js` مدیریت می‌شوند.
+- `preview-bridge.js` کد پل انتخاب را به Preview sandbox‌شده تزریق می‌کند.
+- `source-resolver.js` نتایج HTML/CSS/JavaScript را با سطح اطمینان تفکیک می‌کند.
+- جزئیات قرارداد، محدودیت‌ها و نگهداری در README همان قابلیت ثبت شده است.

@@ -7,6 +7,7 @@
     "check:index": "node scripts/check-index-integrity.mjs",
     "check:main": "node scripts/check-standalone-editor.mjs",
     "build:main": "node scripts/build-test-editor.mjs",
+    "build:pages": "node scripts/build-cloudflare-pages.mjs",
     "test": "node scripts/run-checks.mjs",
     "test:browser": "playwright test"
   },

@@ -6,9 +6,9 @@
 ## فارسی
 
 ### وضعیت
-**تأییدشده برای ثبت مستندات؛ پیاده‌سازی تأیید نشده است.**
+**پیاده‌سازی در شاخهٔ کاری انجام شده و Pull Request شمارهٔ 51 برای بازبینی باز است؛ Merge، انتشار نهایی و حذف شاخهٔ قدیمی همچنان نیازمند تأیید جداگانه هستند.**
 
-این تأیید فقط اجازهٔ ایجاد همین سند Change Request در مخزن را می‌دهد. هیچ کد، رابط کاربری، فایل پیکربندی، تست، شاخهٔ کاری یا تنظیم GitHub در این مرحله تغییر نمی‌کند. اجرای پیاده‌سازی به تأیید جداگانه نیاز دارد.
+تأیید اولیه در زمان ثبت این سند فقط مستندسازی را پوشش می‌داد. پس از آن، مالک پروژه صریحاً ایجاد شاخهٔ اجرایی و پیاده‌سازی کامل CR-2026-002 را تأیید کرد. Merge، انتشار نهایی و حذف شاخهٔ قدیمی همچنان به تأیید صریح جداگانه پس از ارائهٔ شواهد نیاز دارند.
 
 ### مبنای بررسی
 - Repository: `alfamaniya/Editor-html-css-js`
@@ -44,7 +44,7 @@
 ### محدوده اثر
 
 #### معماری و فایل‌های پیشنهادی
-ساختار زیر پیشنهاد اولیه است و در مرحلهٔ پیاده‌سازی پس از بازبینی جزئیات مخزن نهایی می‌شود:
+ساختار اجرایی پیاده‌سازی‌شده در شاخهٔ کاری به شکل زیر است:
 
 ```text
 src/features/element-inspector/
@@ -64,7 +64,7 @@ src/features/element-inspector/
 - `scripts/` و `tests/browser/`: آزمون‌های قراردادی، ایستا و End-to-End.
 - `README.md`، مستندات معماری و `CHANGELOG.md`: مستندسازی پس از پیاده‌سازی.
 
-این فهرست مجوز تغییر این فایل‌ها نیست؛ هر تغییر اجرایی باید در محدودهٔ تأییدشده و پس از بررسی وابستگی‌های واقعی انجام شود.
+تغییرات این شاخه در محدودهٔ تأییدشده انجام شده‌اند؛ تغییرات خارج از دامنه همچنان به CR و تأیید مستقل نیاز دارند.
 
 #### قرارداد ارتباط Preview
 - حفظ sandbox فعلی و عدم افزودن `allow-same-origin`.
@@ -160,9 +160,8 @@ src/features/element-inspector/
 ### تأیید
 - تأییدکننده: مالک پروژه
 - تاریخ تأیید سند: 2026-12-12
-- محدودهٔ تأییدشده: ایجاد همین فایل مستندات در GitHub.
-- محدودهٔ تأییدنشده: ایجاد شاخهٔ اجرایی یا Pull Request، تغییر سورس، پیاده‌سازی، تغییر تنظیمات، Merge و Deployment.
-- وضعیت تست‌ها در زمان ثبت سند: NOT RUN؛ این مرحله صرفاً مستندسازی است.
+- محدودهٔ تأییدشده در ادامهٔ گفتگو: ایجاد Branch اجرایی و پیاده‌سازی CR-2026-002. Merge، انتشار نهایی و حذف Branch قدیمی پس از ارائه شواهد و تأیید صریح جداگانه انجام می‌شوند.
+- وضعیت تست‌ها در زمان ثبت سند: NOT RUN در زمان ثبت سند؛ تست‌های پیاده‌سازی در شاخهٔ کاری اجرا می‌شوند.
 
 ---
 
@@ -170,9 +169,9 @@ src/features/element-inspector/
 ## English
 
 ### Status
-**Approved for documentation only; implementation is not authorized.**
+**Implementation is complete on the working branch and Pull Request #51 is open for review. Merge, final deployment, and deletion of the legacy branch remain separately gated.**
 
-This approval is limited to creating this Change Request document in the repository. No source code, UI, configuration, tests, working branch, or GitHub settings are to be changed at this stage. Implementation requires separate approval.
+The initial approval at the time of this document covered documentation only. The project owner subsequently explicitly approved creating an implementation branch and implementing CR-2026-002. Merge, final deployment, and deletion of the legacy branch remain subject to separate explicit approval after evidence is presented.
 
 ### Baseline
 - Repository: `alfamaniya/Editor-html-css-js`
@@ -208,7 +207,7 @@ Approved UX behavior:
 ### Impact scope
 
 #### Proposed architecture and files
-The following is an initial proposal. Exact boundaries must be confirmed against repository APIs before implementation:
+The following architecture was confirmed against the current repository APIs and introduced on the implementation branch:
 
 ```text
 src/features/element-inspector/
@@ -228,7 +227,7 @@ Potentially affected files and areas:
 - `scripts/` and `tests/browser/`: Contract, static, and end-to-end tests.
 - `README.md`, architecture documentation, and `CHANGELOG.md`: Update after implementation.
 
-This list does not authorize edits to these files. Any implementation must remain within the approved scope and follow a fresh review of actual dependencies.
+Implementation changes are limited to the approved Inspector scope. Any unrelated architecture or dependency changes remain out of scope.
 
 #### Preview communication contract
 - Preserve the current iframe sandbox and do not add `allow-same-origin`.
@@ -324,6 +323,6 @@ Rollback:
 ### Approval
 - Approver: Project owner
 - Document approval date: 2026-12-12
-- Approved scope: Create this documentation file in GitHub.
-- Not approved: Create an implementation branch or Pull Request, change source code, implement the feature, modify settings, merge, or deploy.
+- Subsequently approved scope: Create an implementation branch and implement CR-2026-002; Pull Request #51 is open for review.
+- Merge, production deployment, and deletion of the legacy branch remain subject to separate explicit approval.
 - Test status at document creation: NOT RUN; this step is documentation-only.

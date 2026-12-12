@@ -26,6 +26,12 @@ npm run test:browser
 - چرخهٔ فوکوس و Escape در Word Tree
 - ایجاد فایل از File Manager
 - تغییر زبان و جهت نوشتار
+- فعال‌سازی Inspector، هایلایت Hover و انتخاب المان
+- نمایش تطبیق HTML/CSS و ناوبری به محدودهٔ سورس
+- لغو انتخاب، بستن پنل و انتخاب مجدد
+- تازه‌سازی نتایج پس از تغییر سورس
+- رد پیام جعلی انتخاب در حالت غیرفعال
+- حفظ sandbox بدون `allow-same-origin`
 
 هر تست در Browser Context جدا اجرا می‌شود. تست‌ها از داده‌های موقت استفاده می‌کنند و نباید به حساب یا سرویس بیرونی نیاز داشته باشند.
 
@@ -53,5 +59,11 @@ On Linux/CI, use `npx playwright install --with-deps chromium` when system brows
 - Word Tree focus cycle and Escape behavior
 - File creation through the File Manager
 - Interface language and text-direction switching
+- Inspector activation, hover highlighting, and element selection
+- HTML/CSS source matches and source-range navigation
+- Selection cancellation, panel closing, and re-selection
+- Refreshing results after source edits
+- Rejecting forged selection messages while inactive
+- Preserving the Preview sandbox without `allow-same-origin`
 
 Each test runs in an isolated browser context. Tests use disposable data and must not require external accounts or services.

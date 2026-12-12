@@ -74,3 +74,13 @@
 ## دقت و محدودیت
 
 این سند شرح معماری موجود در snapshot بالاست، نه ادعای تکمیل مهاجرت ماژولار. شماره خطوط و SHAها با هر تغییر فایل عوض می‌شوند. تست مرورگری و کارایی باید جدا از بررسی ایستای سورس انجام شوند.
+
+
+## Element Inspector — CR-2026-002
+
+- پیاده‌سازی در `src/features/element-inspector/` انجام شده است.
+- پل Preview به‌صورت اسکریپت داخلی در `srcdoc` تزریق می‌شود؛ دسترسی مستقیم والد به DOM فریم اضافه نشده است.
+- قرارداد پیام نسخهٔ ۱ و بررسی `event.source` حفظ شده؛ schema احراز هویت فرستنده نیست.
+- sandbox همان `allow-scripts allow-modals allow-forms allow-popups` باقی مانده و `allow-same-origin` اضافه نشده است.
+- API محدود `window.EditorVEditorAPI` فقط snapshot فایل‌ها و ناوبری به محدودهٔ سورس را ارائه می‌کند.
+- تطبیق HTML/CSS تقریبی و ارجاع JavaScript کم‌اطمینان است.

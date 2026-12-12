@@ -1,0 +1,381 @@
+# Change Request CR-2026-001 — Security and Stability Hardening
+
+## فارسی
+
+### وضعیت
+**پیشنهادی — در انتظار تأیید محدودهٔ پیاده‌سازی**
+
+این سند مجوز اجرای خودکار همهٔ موارد نیست. موارد مربوط به تنظیمات امنیتی GitHub، مجوزها و تغییرات زیرساختی باید در زمان اجرا جداگانه تأیید شوند.
+
+### مبنای بررسی
+- Repository: `alfamaniya/Editor-html-css-js`
+- Branch مبنا: `main`
+- Commit مبنا: `26e05a374469e417b776bfe835944c0b45ddd999`
+- تاریخ تهیه: 2026-12-12
+- روش: بررسی ایستای سورس و تنظیمات قابل مشاهدهٔ GitHub؛ بدون تغییر کد و بدون اجرای محلی تست‌ها.
+
+### نیازمندی فعلی و تغییر پیشنهادی
+- فعلی: پروژه دارای Backup/Restore، بانک‌های پیشنهاد سفارشی، Preview مبتنی بر iframe و CI فعال است؛ با این حال چند نقطهٔ مرزی نیازمند سخت‌سازی و تست رگرسیون دقیق‌تر هستند.
+- پیشنهادی: اصلاح اعتبارسنجی مقصد بانک‌های سفارشی، تکمیل رفتار صفحه‌کلید پنجرهٔ Word Tree، بازبینی قرارداد پیام‌های Preview و ارتقای سخت‌گیری CI و GitHub با کنترل تغییرات مجزا.
+
+### دلیل و هدف
+کاهش احتمال فساد داده در ورودی‌های دست‌کاری‌شده، بهبود دسترس‌پذیری تعاملات مودال، روشن‌تر کردن مرز اعتماد Preview و کاهش ریسک زنجیرهٔ تأمین و انتشار.
+
+### یافته‌های مستند و محدودهٔ کار
+
+#### CR-001-A — اعتبارسنجی ناکافی مسیر مقصد بانک سفارشی
+**اولویت پیشنهادی: P2 — Medium**
+
+- فایل‌ها:
+  - `src/features/backup-restore/backup-restore.js`
+  - `src/features/suggestions/manager/suggestion-manager.js`
+  - `scripts/check-backup-restore.mjs`
+- شاهد:
+  - اعتبارسنجی `bank.target` در `normalizeBanks()` یک الگوی کلی برای مسیرهای آغازشونده با `html`، `css` یا `js` می‌پذیرد.
+  - در `targetList()`، بخش `cssValues.<property>` مستقیماً به‌عنوان کلید روی `data.cssValues` نوشته می‌شود.
+  - ترکیب این دو مسیر، مقدارهایی مانند `cssValues.__proto__` را از مسیر Import قابل بررسی می‌کند و می‌تواند prototype شیء محلی `cssValues` را تغییر دهد. این یافته به معنی اثبات prototype pollution سراسری در `Object.prototype` نیست.
+- تغییر پیشنهادی:
+  1. تعریف allowlist دقیق برای مقصدهای قابل پشتیبانی یا اعتبارسنجی جداگانهٔ نام property.
+  2. رد کلیدهای رزروشده مانند `__proto__`، `prototype` و `constructor` در تمام مسیرهای مقصد، نه فقط در کلیدهای داده.
+  3. جلوگیری از assignment ناامن به کلیدهای ویژه؛ در صورت نیاز استفاده از ساختار دادهٔ بدون prototype.
+  4. افزودن تست منفی برای Import فایل پشتیبان دست‌کاری‌شده و اطمینان از عدم تغییر دادهٔ معتبر موجود.
+- معیار پذیرش:
+  - [ ] مقصدهای معتبر فعلی بدون تغییر رفتار کار کنند.
+  - [ ] مقصدهای دارای کلید رزروشده رد شوند.
+  - [ ] پس از Import نامعتبر، prototype و داده‌های بانک‌های اصلی و سفارشی دست‌نخورده بمانند.
+  - [ ] `npm test` پس از افزودن تست‌ها موفق باشد.
+
+#### CR-001-B — تکمیل مدیریت فوکوس در Word Tree
+**اولویت پیشنهادی: P2 — Medium**
+
+- فایل‌ها:
+  - `index.html`
+  - `src/features/word-tree/word-tree.js)
+  - در صورت نیاز: فایل CSS مرتبط با Word Tree
+- شاهد:
+  - پنجرهٔ `wordTreeModal` با `role="dialog"` و `aria-modal="true"` تعریف شده است.
+  - هنگام بازشدن، فوکوس به دکمهٔ بستن منتقل و هنگام بسته‌شدن به عنصر فراخوان بازگردانده می‌شود.
+  - در منطق صفحه‌کلید بررسی‌شده، Escape مدیریت می‌شود؛ چرخهٔ فوکوس Tab/Shift+Tab در محدودهٔ مودال به‌صورت صریح پیاده‌سازی نشده است.
+- تغییر پیشنهادی:
+  1. افزودن Focus Trap برای پنجرهٔ درخت.
+  2. مدیریت درست مودال جزئیاتِ تو در تو؛ هنگام باز بودن جزئیات، فوکوس نباید به محتوای پشت آن منتقل شود.
+  3. حفظ رفتار فعلی Escape و بازگرداندن فوکوس به عنصر مناسب.
+  4. جلوگیری از فوکوس روی عناصر پنهان یا غیرفعال.
+- معیار پذیرش:
+  - [ ] Tab و Shift+Tab در هر دو جهت داخل مودال فعال باقی بمانند.
+  - [ ] در مودال جزئیات، فوکوس در همان لایه محدود باشد.
+  - [ ] Escape مودال بالایی را ببندد و فوکوس را به عنصر قبلی بازگرداند.
+  - [ ] باز و بسته کردن مکرر مودال listener تکراری ایجاد نکند.
+  - [ ] بررسی دستی با صفحه‌کلید و صفحه‌خوان در محیط قابل دسترس انجام و نتیجه ثبت شود.
+
+#### CR-001-C — بازبینی قرارداد پیام‌های Preview و iframe
+**اولویت پیشنهادی: P2 — Review required**
+
+- فایل‌ها:
+  - `script.js`
+  - در صورت نیاز: تست‌های مرتبط در `scripts/`
+- شاهد:
+  - Preview با `iframe.srcdoc` ساخته می‌شود و iframe دارای sandbox است.
+  - Listener صفحهٔ اصلی، `event.source` را با `outputFrame.contentWindow` تطبیق می‌دهد؛ پیام‌های خطا و ذخیره را بر اساس فیلدهای `editorError` و `editorSave` پردازش می‌کند.
+  - کد داخل Preview از `parent.postMessage(..., "*")` استفاده می‌کند. به‌دلیل sandbox و opaque origin، افزودن یک بررسی سادهٔ `event.origin` به‌تنهایی راهکار قابل اتکایی نیست.
+- تغییر پیشنهادی:
+  1. قرارداد پیام‌ها به شکل صریح و محدود تعریف شود؛ نوع، فیلدها، نوع داده و طول پیام اعتبارسنجی شود.
+  2. پیام‌های غیرشناخته‌شده، داده‌های غیرمتنی و payloadهای بیش از حد بزرگ نادیده گرفته شوند.
+  3. بررسی شود آیا پیام `editorSave` باید از Preview قابل درخواست باشد یا می‌توان رفتار ذخیره را با مسیر کم‌اختیارتر پیاده کرد.
+  4. راهکار انتخابی باید با اجرای JavaScript دلخواه کاربر در Preview سازگار باشد و نباید ادعای جداسازی امنیتی کامل ایجاد کند.
+- معیار پذیرش:
+  - [ ] فقط پیام‌های مستند و موردنیاز پردازش شوند.
+  - [ ] پیام نامعتبر یا ناشناخته باعث خطای صفحهٔ اصلی نشود.
+  - [ ] نمایش خطا و میان‌بر ذخیرهٔ مورد انتظار همچنان کار کنند.
+  - [ ] محدودیت‌های امنیتی Preview در مستندات روشن بیان شوند.
+- یادداشت ریسک: اجرای کد کاربر در Preview یک قابلیت عمدی محصول است؛ این CR نباید بدون تصمیم معماری جداگانه، قابلیت اجرای کد یا رفتار سازگار با آن را حذف کند.
+
+#### CR-001-D — به‌روزرسانی Runtime و سخت‌سازی GitHub Actions
+**اولویت پیشنهادی: P2 — Supply-chain / CI**
+
+- فایل‌ها:
+  - `.github/workflows/check-index.yml`
+  - `.github/workflows/deploy-pages.yml`
+  - `.github/workflows/company-delivery.yml`
+- شاهد:
+  - Workflow کیفیت از `actions/checkout@v4` و `actions/setup-node@v4` استفاده می‌کند و Node.js را روی نسخهٔ 20 تنظیم کرده است.
+  - Workflowهای دیگر نیز از Actionهای نسخه‌بندی‌شده با Tag استفاده می‌کنند.
+- تغییر پیشنهادی:
+  1. انتقال Node.js به نسخهٔ LTS پشتیبانی‌شده در زمان اجرا، پس از بررسی سازگاری Runner و ابزارهای موجود.
+  2. بررسی نسخه و وضعیت نگهداری هر Action و Pin کردن Actionهای ثالث به SHA کامل commit معتبر.
+  3. حفظ کمترین سطح دسترسی ممکن برای هر Workflow و بررسی مجدد permissionهای موجود.
+  4. حفظ ترتیب Build، Quality Checks و Deploy؛ تغییر رفتار انتشار خارج از این CR است مگر با تأیید جداگانه.
+- معیار پذیرش:
+  - [ ] نسخهٔ Node انتخاب‌شده در زمان اجرا پشتیبانی‌شده باشد.
+  - [ ] Actionهای ثالث به SHA کامل و نسخهٔ قابل ردیابی متصل باشند.
+  - [ ] همهٔ Workflowهای متأثر با موفقیت اجرا شوند.
+  - [ ] هیچ Secret یا مقدار حساس وارد فایل یا Log نشود.
+
+#### CR-001-E — حفاظت شاخهٔ اصلی و کنترل Merge
+**اولویت پیشنهادی: P1 — Repository governance**
+
+- محدوده: تنظیمات Repository در GitHub؛ فایل سورس ندارد.
+- شاهد: در زمان تهیهٔ این سند، شاخهٔ `main` محافظت‌شده نبود و Ruleset فعالی مشاهده نشد.
+- تغییر پیشنهادی:
+  1. الزام Pull Request برای تغییرات `main).
+  2. الزام موفقیت Quality Checks پیش از Merge.
+  3. جلوگیری از Force Push و حذف شاخهٔ اصلی.
+  4. تعیین تعداد Review موردنیاز متناسب با شیوهٔ نگهداری پروژه.
+- معیار پذیرش:
+  - [ ] تنظیمات پیشنهادی با مالک Repository بررسی شوند.
+  - [ ] کاربر صریحاً تنظیمات Branch Protection/Ruleset را تأیید کند.
+  - [ ] پس از تأیید، یک PR آزمایشی بدون Merge برای بررسی اثر قواعد استفاده شود.
+- محدودیت اختیار: تغییر Branch Protection، Ruleset یا مجوزهای Repository در این CR صرفاً پیشنهاد است و به تأیید جداگانه و صریح نیاز دارد. هیچ تنظیمی با ایجاد این سند تغییر نمی‌کند.
+
+#### CR-001-F — افزایش اطمینان تست‌های مرورگری
+**اولویت پیشنهادی: P2 — Verification**
+
+- فایل‌های احتمالی:
+  - `scripts/`
+  - `.github/workflows/check-index.yml`
+  - مستندات تست
+- وضعیت فعلی: تست‌های موجود عمدتاً checkهای Node/static هستند؛ اجرای واقعی مرورگر در ممیزی انجام نشده است.
+- تغییر پیشنهادی:
+  1. تعریف سناریوهای دستی/مرورگری برای Preview، Import/Restore، Word Tree، File Manager و تغییر زبان.
+  2. ابتدا بررسی امکان استفاده از ابزارهای موجود؛ افزودن Dependency یا سرویس جدید فقط پس از پیشنهاد و تأیید.
+  3. افزودن تست خودکار مرورگر فقط در صورت تصویب ابزار و هزینهٔ نگهداری آن.
+- معیار پذیرش:
+  - [ ] سناریوهای حیاتی و مراحل بازتولید مستند شوند.
+  - [ ] نتایج PASS/FAIL/SKIPPED/NOT RUN همراه با محیط اجرا ثبت شوند.
+  - [ ] تست جدید در CI قابل تکرار باشد یا دلیل اجرای دستی آن مستند شود.
+
+### خارج از محدوده
+- بازنویسی معماری `script.js` یا مهاجرت موتور ویرایش.
+- تغییر طراحی کلی UI یا افزودن قابلیت محصول.
+- افزودن Framework، Dependency یا سرویس تست جدید بدون تأیید.
+- تغییر Secrets، دسترسی‌ها، محیط‌های Deployment یا تنظیمات حساس GitHub.
+- Merge، Release یا Deploy.
+- تغییرات گستردهٔ SEO، License و مستندسازی عمومی؛ این موارد می‌توانند Change Request مستقل داشته باشند.
+
+### ترتیب اجرای پیشنهادی
+1. CR-001-A: اصلاح مسیر مقصد بانک سفارشی و تست منفی.
+2. CR-001-B: تکمیل Focus Management و تست صفحه‌کلید.
+3. CR-001-C: تثبیت قرارداد پیام Preview پس از تصمیم فنی.
+4. CR-001-D: ارتقای Node و سخت‌سازی Workflowها.
+5. CR-001-F: تکمیل سناریوهای تست مرورگر و اجرای Regression.
+6. CR-001-E: تنظیم Branch Protection فقط پس از تأیید جداگانهٔ مالک Repository.
+
+### مزایا، معایب و جایگزین‌ها
+- مزایا: کاهش ریسک فساد داده، تعامل قابل دسترس‌تر، قرارداد ارتباطی روشن‌تر و CI قابل اتکاتر.
+- معایب/هزینه: نیاز به تست رگرسیون برای Backup/Restore و Preview؛ احتمال تغییر رفتار کلیدهای سفارشی قدیمی؛ هزینهٔ نگهداری تست مرورگری.
+- جایگزین: فقط اجرای CR-001-A و CR-001-B به‌عنوان بستهٔ حداقلی، سپس ارزیابی مجدد سایر موارد.
+
+### ریسک، هزینه و برنامهٔ بازگشت
+- ریسک اصلی: رد شدن بانک‌های سفارشی قدیمی که از مسیر مقصد نامعتبر استفاده می‌کنند؛ پیش از رد، باید امکان مهاجرت امن یا پیام خطای قابل فهم بررسی شود.
+- ریسک Preview: تغییر قرارداد پیام ممکن است میان‌بر Ctrl+S یا گزارش خطا را مختل کند؛ تست رگرسیون لازم است.
+- ریسک CI: ارتقای Node/Actions ممکن است با Runner یا Workflowهای جانبی ناسازگار باشد.
+- برآورد effort: متوسط؛ برآورد دقیق پس از طراحی جزئی هر مورد.
+- Rollback: هر دسته در Commit مستقل؛ در صورت شکست تست یا رفتار محصول، Revert همان Commit و بازاجرای CI. تغییرات Repository Settings باید جداگانه قابل بازگردانی و مستند باشند.
+
+### معیارهای پذیرش کلی
+- [ ] هر یافته با تست بازتولیدپذیر یا بررسی مستند تأیید شود.
+- [ ] تغییرات در واحدهای کوچک و قابل بازبینی انجام شوند.
+- [ ] هیچ Dependency جدید بدون تأیید اضافه نشود.
+- [ ] تست‌های موجود و جدید اجرا و نتیجهٔ هرکدام گزارش شود.
+- [ ] خروجی standalone با manifest فعلی ساخته و بررسی شود.
+- [ ] مستندات مرتبط با تغییرات به‌روز شوند.
+- [ ] هیچ Merge، Release، Deploy یا تغییر تنظیمات حساس بدون تأیید جداگانه انجام نشود.
+
+### اصلاح دقت ممیزی
+در بازبینی مجدد سورس فعلی، ادعای قبلی دربارهٔ نبود کامل محافظت از کلیدهای رزروشده در Backup/Restore تأیید نشد: تابع `safeKey()` و بررسی ساختار تو در تو وجود دارند. یافتهٔ CR-001-A محدودتر است و مشخصاً به ترکیب اعتبارسنجی `bank.target` با مسیر `cssValues.<property>` مربوط می‌شود. همچنین برای Word Tree، بازگرداندن فوکوس و Escape وجود دارد؛ مسئلهٔ ثبت‌شده صرفاً نبود چرخهٔ صریح Tab/Shift+Tab است.
+
+### تأیید
+- تأییدکننده: در انتظار کاربر
+- محدودهٔ تأیید: در انتظار
+- تاریخ: در انتظار
+
+---
+
+## English
+
+### Status
+**Proposed — awaiting approval of the implementation scope**
+
+This document does not authorize automatic execution of every item. GitHub security settings, repository permissions, and other sensitive infrastructure changes require separate explicit approval at execution time.
+
+### Baseline
+- Repository: `alfamaniya/Editor-html-css-js`
+- Base branch: `main`
+- Base commit: `26e05a374469e417b776bfe835944c0b45ddd999`
+- Prepared: 2026-12-12
+- Method: static source and observable GitHub configuration review; no code changes and no local test execution.
+
+### Current requirement and proposed change
+- Current: The project has Backup/Restore, custom suggestion banks, an iframe-based Preview, and active CI. Several trust boundaries need additional hardening and regression coverage.
+- Proposed: Tighten custom-bank target validation, complete Word Tree keyboard focus management, review the Preview message contract, and improve CI/GitHub hardening under explicit change controls.
+
+### Rationale and goal
+Reduce malformed-import data corruption risks, improve modal keyboard accessibility, clarify the Preview trust boundary, and reduce CI and software supply-chain risks.
+
+### Findings and work items
+
+#### CR-001-A — Insufficient validation of custom-bank target paths
+**Proposed priority: P2 — Medium**
+
+- Files:
+  - `src/features/backup-restore/backup-restore.js`
+  - `src/features/suggestions/manager/suggestion-manager.js`
+  - `scripts/check-backup-restore.mjs`
+- Evidence:
+  - `normalizeBanks()` accepts a broad target pattern beginning with `html`, `css`, or `js`.
+  - `targetList()` writes `cssValues.<property>` directly as a key on `data.cssValues`.
+  - Together, these paths warrant rejecting values such as `cssValues.__proto__` during import. This is a mutation of the local `cssValues` object's prototype; it is not evidence of global `Object.prototype` pollution.
+- Proposed change:
+  1. Use an exact allowlist for supported targets or validate property names independently.
+  2. Reject reserved keys such as `__proto__`, `prototype`, and `constructor` in every target path.
+  3. Avoid unsafe assignment to special keys; use null-prototype data structures where appropriate.
+  4. Add negative tests for crafted backup imports and verify existing valid data remains unchanged.
+- Acceptance:
+  - [ ] Existing valid targets continue to work.
+  - [ ] Targets containing reserved keys are rejected.
+  - [ ] Invalid imports do not mutate prototypes or existing suggestion data.
+  - [ ] `npm test` passes with the new tests.
+
+#### CR-001-B — Complete Word Tree focus management
+**Proposed priority: P2 — Medium**
+
+- Files:
+  - `index.html`
+  - `src/features/word-tree/word-tree.js`
+  - Related Word Tree CSS if needed.
+- Evidence:
+  - `wordTreeModal` uses `role="dialog"` and `aria-modal="true"`.
+  - Opening moves focus to the close button and closing restores focus to the invoking element.
+  - Escape is handled; an explicit Tab/Shift+Tab focus cycle was not found in the reviewed keyboard logic.
+- Proposed change:
+  1. Add a focus trap to the tree dialog.
+  2. Manage the nested detail dialog so focus cannot move to the underlying dialog while details are open.
+  3. Preserve Escape behavior and restore focus to the correct element.
+  4. Exclude hidden and disabled elements from focus navigation.
+- Acceptance:
+  - [ ] Tab and Shift+Tab remain within the active dialog.
+  - [ ] Focus stays within the detail layer while it is open.
+  - [ ] Escape closes the topmost dialog and restores focus.
+  - [ ] Repeated open/close cycles do not add duplicate listeners.
+  - [ ] Keyboard and screen-reader checks are performed and recorded where an environment is available.
+
+#### CR-001-C — Review the Preview iframe message contract
+**Proposed priority: P2 — Review required**
+
+- Files:
+  - `script.js`
+  - Related tests under `scripts/`, if needed.
+- Evidence:
+  - Preview is created using `iframe.srcdoc` with a sandboxed iframe.
+  - The parent listener checks `event.source` against `outputFrame.contentWindow`, then handles `editorError` and `editorSave` fields.
+  - The child uses `parent.postMessage(..., "*")`. Because sandboxing may produce an opaque origin, a simple `event.origin` check alone is not a reliable fix.
+- Proposed change:
+  1. Define a narrow message contract and validate message type, fields, types, and length.
+  2. Ignore unknown messages, non-text data, and oversized payloads.
+  3. Decide whether Preview should be able to request `editorSave`, or whether a lower-privilege flow is feasible.
+  4. Preserve intentional user-code execution in Preview and do not claim complete isolation.
+- Acceptance:
+  - [ ] Only documented, required messages are processed.
+  - [ ] Invalid or unknown messages cannot break the parent page.
+  - [ ] Expected error reporting and save shortcut behavior remain functional.
+  - [ ] Preview security limitations are documented.
+- Risk note: Running user-authored JavaScript in Preview is an intentional product capability. This CR must not remove it without a separate architecture decision.
+
+#### CR-001-D — Update runtime and harden GitHub Actions
+**Proposed priority: P2 — Supply chain / CI**
+
+- Files:
+  - `.github/workflows/check-index.yml`
+  - `.github/workflows/deploy-pages.yml`
+  - `.github/workflows/company-delivery.yml`
+- Evidence:
+  - The quality workflow uses `actions/checkout@v4` and `actions/setup-node@v4`, with Node.js set to version 20.
+  - Other workflows also reference Actions by version tags.
+- Proposed change:
+  1. Move to a currently supported Node.js LTS version after checking runner and tooling compatibility.
+  2. Verify every Action's release and maintenance status and pin third-party Actions to full commit SHAs.
+  3. Preserve least-privilege permissions for each workflow.
+  4. Preserve build, quality-check, and deployment behavior; deployment changes are out of scope unless separately approved.
+- Acceptance:
+  - [ ] The selected Node.js version is supported at implementation time.
+  - [ ] Third-party Actions are pinned to traceable full SHAs.
+  - [ ] All affected workflows pass.
+  - [ ] No secrets or sensitive values appear in files or logs.
+
+#### CR-001-E — Protect the default branch and control merges
+**Proposed priority: P1 — Repository governance**
+
+- Scope: GitHub repository settings; no source file.
+- Evidence: At preparation time, `main` was not protected and no active ruleset was observed.
+- Proposed change:
+  1. Require pull requests for changes to `main`.
+  2. Require successful Quality Checks before merge.
+  3. Prevent force pushes and deletion of the default branch.
+  4. Choose an appropriate review requirement for the repository's maintenance model.
+- Acceptance:
+  - [ ] Proposed settings are reviewed with the repository owner.
+  - [ ] The user explicitly approves Branch Protection/Ruleset changes.
+  - [ ] A test pull request is used to verify the rules without merging it.
+- Permission boundary: Branch Protection, Rulesets, and repository permission changes are proposals only and require separate explicit approval. Creating this document does not change any setting.
+
+#### CR-001-F — Improve browser-level verification
+**Proposed priority: P2 — Verification**
+
+- Potential files:
+  - `scripts/`
+  - `.github/workflows/check-index.yml`
+  - Test documentation.
+- Current state: Existing tests are primarily Node/static checks; real browser execution was not performed during the audit.
+- Proposed change:
+  1. Define browser/manual scenarios for Preview, Import/Restore, Word Tree, File Manager, and language switching.
+  2. First evaluate existing tooling; add dependencies or services only after proposal and approval.
+  3. Add automated browser tests only if the tooling and maintenance cost are approved.
+- Acceptance:
+  - [ ] Critical scenarios and reproduction steps are documented.
+  - [ ] PASS/FAIL/SKIPPED/NOT RUN results include the execution environment.
+  - [ ] New tests are repeatable in CI, or manual execution is justified and documented.
+
+### Out of scope
+- Rewriting `script.js` architecture or migrating the editor engine.
+- Broad UI redesign or new product features.
+- Adding frameworks, dependencies, or test services without approval.
+- Changing secrets, access, deployment environments, or sensitive GitHub settings.
+- Merge, release, or deployment.
+- Broad SEO, licensing, and general documentation work; these may require separate Change Requests.
+
+### Proposed implementation order
+1. CR-001-A: Validate custom-bank targets and add negative tests.
+2. CR-001-B: Complete focus management and keyboard tests.
+3. CR-001-C: Finalize the Preview message contract after a technical decision.
+4. CR-001-D: Upgrade Node.js and harden workflows.
+5. CR-001-F: Add browser scenarios and run regression checks.
+6. CR-001-E: Configure branch protection only after separate explicit approval.
+
+### Benefits, drawbacks, and alternatives
+- Benefits: Lower data-corruption risk, more accessible dialogs, a clearer messaging contract, and more reliable CI.
+- Drawbacks/cost: Regression testing is required for Backup/Restore and Preview; older custom banks may need migration or clearer validation errors; browser tests add maintenance cost.
+- Alternative: Implement only CR-001-A and CR-001-B as a minimum hardening package, then reassess the remaining items.
+
+### Risk, effort, and rollback
+- Main risk: Older custom banks may contain unsupported target paths. Before rejecting them, assess safe migration and actionable error messaging.
+- Preview risk: Message-contract changes may break Ctrl+S or error reporting; regression tests are required.
+- CI risk: Node/Action upgrades may be incompatible with runners or adjacent workflows.
+- Effort: Medium; refine estimates after detailed design.
+- Rollback: Keep each work item in a separate commit. Revert the affected commit and rerun CI if behavior or tests regress. Repository-setting changes must have a separately documented rollback.
+
+### Overall acceptance criteria
+- [ ] Every finding is supported by a reproducible test or documented verification.
+- [ ] Changes are delivered in small, reviewable units.
+- [ ] No new dependency is added without approval.
+- [ ] Existing and new tests are run and individually reported.
+- [ ] The standalone output is built and verified against the current manifest.
+- [ ] Relevant documentation is updated.
+- [ ] No merge, release, deployment, or sensitive settings change occurs without separate approval.
+
+### Audit precision note
+A previous broad concern about missing reserved-key protection in Backup/Restore was not confirmed: the current source includes `safeKey()` and recursive structure checks. CR-001-A is narrower and concerns the combination of `bank.target` validation and the `cssValues.<property>` write path. Word Tree already restores focus and handles Escape; the recorded gap is specifically the missing explicit Tab/Shift+Tab cycle.
+
+### Approval
+- Approver: Awaiting user
+- Approved scope: Pending
+- Date: Pending

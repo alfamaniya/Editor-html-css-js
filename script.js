@@ -1747,10 +1747,6 @@
                 saveCode();
                 return;
             }
-            if (message.type.indexOf('inspector:') === 0 && window.ElementInspector &&
-                typeof window.ElementInspector.handlePreviewMessage === 'function') {
-                window.ElementInspector.handlePreviewMessage(message);
-            }
         });
 
         // ==========================================

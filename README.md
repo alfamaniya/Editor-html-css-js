@@ -202,3 +202,7 @@ npm run check:main
 ## Element Inspector
 
 The Preview Element Inspector lets users pick an element, review approximate HTML/CSS/JavaScript source matches, and navigate to the related editor range. See [CR-2026-002](docs/CR-2026-002-element-inspector.md) and [feature documentation](src/features/element-inspector/README.md).
+
+## بازرس المان
+
+قابلیت Element Inspector امکان انتخاب المان در Preview، مشاهدهٔ تطبیق‌های تقریبی HTML/CSS/JavaScript و رفتن به محدودهٔ مرتبط در Editor را فراهم می‌کند. جزئیات در [CR-2026-002](docs/CR-2026-002-element-inspector.md) و [مستندات قابلیت](src/features/element-inspector/README.md) آمده است.

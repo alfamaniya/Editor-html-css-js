@@ -8,7 +8,7 @@
 ### وضعیت
 **تأییدشده برای پیاده‌سازی؛ مجوز اجرای مرحله‌ای ثبت شده است.**
 
-این تأیید فقط اجازهٔ ایجاد همین سند Change Request در مخزن را می‌دهد. هیچ کد، رابط کاربری، فایل پیکربندی، تست، شاخهٔ کاری یا تنظیم GitHub در این مرحله تغییر نمی‌کند. اجرای پیاده‌سازی به تأیید جداگانه نیاز دارد.
+تأیید اولیه در زمان ثبت این سند فقط مستندسازی را پوشش می‌داد. پس از آن، مالک پروژه صریحاً ایجاد شاخهٔ اجرایی و پیاده‌سازی کامل CR-2026-002 را تأیید کرد. Merge، انتشار نهایی و حذف شاخهٔ قدیمی همچنان به تأیید صریح جداگانه پس از ارائهٔ شواهد نیاز دارند.
 
 ### مبنای بررسی
 - Repository: `alfamaniya/Editor-html-css-js`
@@ -171,7 +171,7 @@ src/features/element-inspector/
 ### Status
 **Approved for implementation; staged execution authorization has been recorded.**
 
-This approval is limited to creating this Change Request document in the repository. No source code, UI, configuration, tests, working branch, or GitHub settings are to be changed at this stage. Implementation requires separate approval.
+The initial approval at the time of this document covered documentation only. The project owner subsequently explicitly approved creating an implementation branch and implementing CR-2026-002. Merge, final deployment, and deletion of the legacy branch remain subject to separate explicit approval after evidence is presented.
 
 ### Baseline
 - Repository: `alfamaniya/Editor-html-css-js`
@@ -207,7 +207,7 @@ Approved UX behavior:
 ### Impact scope
 
 #### Proposed architecture and files
-The following is an initial proposal. Exact boundaries must be confirmed against repository APIs before implementation:
+The following architecture was confirmed against the current repository APIs and introduced on the implementation branch:
 
 ```text
 src/features/element-inspector/
@@ -227,7 +227,7 @@ Potentially affected files and areas:
 - `scripts/` and `tests/browser/`: Contract, static, and end-to-end tests.
 - `README.md`, architecture documentation, and `CHANGELOG.md`: Update after implementation.
 
-This list does not authorize edits to these files. Any implementation must remain within the approved scope and follow a fresh review of actual dependencies.
+Implementation changes are limited to the approved Inspector scope. Any unrelated architecture or dependency changes remain out of scope.
 
 #### Preview communication contract
 - Preserve the current iframe sandbox and do not add `allow-same-origin`.

@@ -263,7 +263,7 @@
     "Application menu": "منوی برنامه",
     "Open file manager": "باز کردن فایل‌منیجر",
     "Open settings sidebar": "باز کردن سایدبار تنظیمات",
-    "Close settings sidebar": "بستن سایدبار تنظیمات"
+    "Close settings sidebar": "بستن سایدبار تنظیمات",
     "Inspect element": "بررسی المان",
     "Stop selecting": "پایان انتخاب",
     "Element Inspector": "بازرس المان",

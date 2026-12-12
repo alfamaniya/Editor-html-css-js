@@ -486,7 +486,7 @@
     "Switch language to English": "Switch language to English",
     "جزئی با این عبارت پیدا نشد.": "No elements match your search.",
     "ویرایشگر اصلی": "Code Editor",
-    "تغییر زبان به فارسی": "Switch language to Persian"
+    "تغییر زبان به فارسی": "Switch language to Persian",
     "بررسی المان": "Inspect element",
     "پایان انتخاب": "Stop selecting",
     "بازرس المان": "Element Inspector",

@@ -4,6 +4,15 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync('src/features/word-tree/word-tree.js', 'utf8');
+const toolbarSource = readFileSync('src/features/workspace/toolbar/toolbar-sidebar.js', 'utf8');
+const sidebarKeydownStart = toolbarSource.indexOf("document.addEventListener('keydown'");
+const activeModalGuard = toolbarSource.indexOf('const hasActiveModal', sidebarKeydownStart);
+const sidebarEscapeHandler = toolbarSource.indexOf("if (event.key === 'Escape')", sidebarKeydownStart);
+assert.ok(sidebarKeydownStart >= 0 && activeModalGuard > sidebarKeydownStart &&
+    sidebarEscapeHandler > activeModalGuard &&
+    toolbarSource.slice(activeModalGuard, sidebarEscapeHandler).includes('if (hasActiveModal) return;'),
+    'The toolbar sidebar must defer keyboard handling to an active modal dialog.');
+
 assert.match(source, /button, summary, iframe/,
     'Native details summary controls must be included in the focus sequence.');
 const helperStart = source.indexOf('    function getFocusableElements(container) {');

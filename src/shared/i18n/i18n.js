@@ -111,7 +111,7 @@
     // MutationObserver can deliver a characterData record after its text node
     // has already been detached from the document. Skip detached nodes safely.
     const parent = node.parentElement;
-    if (!(parent instanceof Element) || !parent.isConnected || isExcluded(parent) || parent.closest(".word-tree-leaf")) return;
+    if (!(parent instanceof Element) || !parent.isConnected || isExcluded(parent) || parent.closest(".word-tree-leaf, .word-tree-branch-code-label")) return;
 
     const value = node.nodeValue;
     const trimmed = value.trim();

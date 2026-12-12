@@ -1559,6 +1559,7 @@ input {
     font-size: 12px; overflow-wrap: anywhere;
 }
 .word-tree-branch > summary::-webkit-details-marker { display: none; }
+.word-tree-branch-code-label { direction: ltr; unicode-bidi: isolate; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .word-tree-branch > summary::before { content: "▸"; display: inline-block; color: #75b8c4; flex: 0 0 10px; }
 .word-tree-branch[open] > summary::before { content: "▾"; }
 .word-tree-branch > summary:hover { border-color: rgb(113 166 196 / 35%); background: rgb(48 78 104 / 34%); }

@@ -381,7 +381,7 @@
         const css = [];
         addGroup(css, 'Properties', wordItems(data.cssProperties, 'CSS', 'css', 'Properties', 'css-property', {}, data), 'CSS', 'css');
         const valueGroups = Object.keys(data.cssValues || {}).sort().map(function (property) {
-            return branch(property, wordItems(data.cssValues[property], 'CSS', 'css', 'Property Values', 'css-value', {context:property}, data), {language:'CSS', languageKey:'css', group:'Property Values'});
+            return branch(property, wordItems(data.cssValues[property], 'CSS', 'css', 'Property Values', 'css-value', {context:property}, data), {language:'CSS', languageKey:'css', group:'Property Values', kind:'code-group'});
         });
         addGroup(css, 'Property Values', valueGroups, 'CSS', 'css');
         addGroup(css, 'At-Rules', wordItems(data.cssAtRules, 'CSS', 'css', 'At-Rules', 'css-at-rule', {}, data), 'CSS', 'css');
@@ -397,7 +397,7 @@
         const js = [];
         addGroup(js, 'Language & Browser API Words', wordItems(data.jsWords, 'JavaScript', 'js', 'Language & Browser API Words', 'js-word', {}, data), 'JavaScript', 'js');
         const memberGroups = Object.keys(data.jsMembers || {}).sort().map(function (root) {
-            return branch(root, wordItems(data.jsMembers[root], 'JavaScript', 'js', 'Members', 'js-member', {context:root}, data), {language:'JavaScript', languageKey:'js', group:'Members'});
+            return branch(root, wordItems(data.jsMembers[root], 'JavaScript', 'js', 'Members', 'js-member', {context:root}, data), {language:'JavaScript', languageKey:'js', group:'Members', kind:'code-group'});
         });
         addGroup(js, 'Members & API Methods', memberGroups, 'JavaScript', 'js');
         addGroup(js, 'Snippets', wordItems(data.snippets && data.snippets.js, 'JavaScript', 'js', 'Snippets', 'js-snippet', {}, data), 'JavaScript', 'js');
@@ -442,6 +442,7 @@
         details.open = depth === 0 || expandAll || searching;
         const summary = document.createElement('summary');
         const label = document.createElement('span');
+        if (node.kind === 'code-group') label.className = 'word-tree-branch-code-label';
         label.textContent = node.name;
         const count = document.createElement('span');
         count.className = 'word-tree-branch-count'; count.textContent = countWords(node).toLocaleString();

@@ -12,6 +12,7 @@
   const nativePrompt = window.prompt.bind(window);
   let language = "en";
   let observer = null;
+  const templateCache = new WeakMap();
 
   try {
     const saved = window.localStorage.getItem(LANGUAGE_KEY);
@@ -23,31 +24,34 @@
   function translateFromDictionary(value, dictionary, reverse) {
     if (!dictionary || typeof value !== "string") return null;
     if (!reverse && Object.prototype.hasOwnProperty.call(dictionary, value)) return dictionary[value];
-    let bestMatch = null;
-    for (const template of Object.keys(dictionary)) {
-      if (!template.includes("{") || !template.includes("}")) continue;
-      const sourceTemplate = reverse ? dictionary[template] : template;
-      const targetTemplate = reverse ? template : dictionary[template];
-      const names = [];
-      const pattern = new RegExp("^" + sourceTemplate.split(/(\{[a-zA-Z][\w]*\})/).map((part) => {
-        if (/^\{[a-zA-Z][\w]*\}$/.test(part)) {
-          names.push(part.slice(1, -1));
-          return "([\\s\\S]*?)";
-        }
-        return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      }).join("") + "$");
-      const match = value.match(pattern);
-      if (!match) continue;
-      const literalLength = sourceTemplate.replace(/\{[a-zA-Z][\w]*\}/g, "").length;
-      const score = literalLength * 100 - names.length;
-      if (!bestMatch || score > bestMatch.score) {
-        bestMatch = { targetTemplate, names, values: match.slice(1), score };
-      }
+    let cache = templateCache.get(dictionary);
+    if (!cache) {
+      cache = Object.create(null);
+      templateCache.set(dictionary, cache);
     }
-    if (bestMatch) {
-      let translated = bestMatch.targetTemplate;
-      bestMatch.names.forEach((name, index) => {
-        let replacement = bestMatch.values[index];
+    const direction = reverse ? "reverse" : "forward";
+    if (!cache[direction]) {
+      cache[direction] = Object.keys(dictionary).filter((template) => template.includes("{") && template.includes("}")).map((template) => {
+        const sourceTemplate = reverse ? dictionary[template] : template;
+        const targetTemplate = reverse ? template : dictionary[template];
+        const names = [];
+        const pattern = new RegExp("^" + sourceTemplate.split(/(\{[a-zA-Z][\w]*\})/).map((part) => {
+          if (/^\{[a-zA-Z][\w]*\}$/.test(part)) {
+            names.push(part.slice(1, -1));
+            return "([\\s\\S]*?)";
+          }
+          return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        }).join("") + "$");
+        const literalLength = sourceTemplate.replace(/\{[a-zA-Z][\w]*\}/g, "").length;
+        return { targetTemplate, names, pattern, score: literalLength * 100 - names.length };
+      }).sort((left, right) => right.score - left.score);
+    }
+    for (const candidate of cache[direction]) {
+      const match = value.match(candidate.pattern);
+      if (!match) continue;
+      let translated = candidate.targetTemplate;
+      candidate.names.forEach((name, index) => {
+        let replacement = match[index + 1];
         if (["description", "label", "details", "reason", "section"].includes(name)) {
           replacement = translateText(replacement);
         } else if (name === "summary") {

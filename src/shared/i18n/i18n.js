@@ -23,6 +23,7 @@
   function translateFromDictionary(value, dictionary, reverse) {
     if (!dictionary || typeof value !== "string") return null;
     if (!reverse && Object.prototype.hasOwnProperty.call(dictionary, value)) return dictionary[value];
+    let bestMatch = null;
     for (const template of Object.keys(dictionary)) {
       if (!template.includes("{") || !template.includes("}")) continue;
       const sourceTemplate = reverse ? dictionary[template] : template;
@@ -37,9 +38,16 @@
       }).join("") + "$");
       const match = value.match(pattern);
       if (!match) continue;
-      let translated = targetTemplate;
-      names.forEach((name, index) => {
-        let replacement = match[index + 1];
+      const literalLength = sourceTemplate.replace(/\{[a-zA-Z][\w]*\}/g, "").length;
+      const score = literalLength * 100 - names.length;
+      if (!bestMatch || score > bestMatch.score) {
+        bestMatch = { targetTemplate, names, values: match.slice(1), score };
+      }
+    }
+    if (bestMatch) {
+      let translated = bestMatch.targetTemplate;
+      bestMatch.names.forEach((name, index) => {
+        let replacement = bestMatch.values[index];
         if (["description", "label", "details", "reason", "section"].includes(name)) {
           replacement = translateText(replacement);
         } else if (name === "summary") {

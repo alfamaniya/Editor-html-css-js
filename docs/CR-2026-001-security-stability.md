@@ -3,7 +3,7 @@
 ## فارسی
 
 ### وضعیت
-**پیشنهادی — در انتظار تأیید محدودهٔ پیاده‌سازی**
+**تأییدشده — پیاده‌سازی در حال انجام؛ راستی‌آزمایی در انتظار**
 
 این سند مجوز اجرای خودکار همهٔ موارد نیست. موارد مربوط به تنظیمات امنیتی GitHub، مجوزها و تغییرات زیرساختی باید در زمان اجرا جداگانه تأیید شوند.
 
@@ -181,20 +181,28 @@
 - [ ] مستندات مرتبط با تغییرات به‌روز شوند.
 - [ ] هیچ Merge، Release، Deploy یا تغییر تنظیمات حساس بدون تأیید جداگانه انجام نشود.
 
+### وضعیت اجرای CR-001-A
+- [x] اعتبارسنجی مقصد بانک سفارشی در Import با allowlist مسیرهای پشتیبانی‌شده و تطبیق زبان
+- [x] رد کلیدهای رزروشده و مسیرهای چندبخشی/نامعتبر
+- [x] سخت‌سازی resolve مقصد در مدیریت پیشنهادها و حذف assignment مستقیم به کلید ورودی CSS
+- [x] افزودن تست‌های منفی برای `__proto__`، `prototype`، `constructor`، ناسازگاری زبان و مسیرهای چندبخشی
+- [ ] اجرای `npm test` و بررسی خروجی Build — هنوز اجرا نشده؛ محیط اجرا به GitHub دسترسی شبکه ندارد
+- وضعیت کد: پیاده‌سازی ثبت شده روی شاخهٔ کاری؛ تأیید نهایی پس از اجرای تست‌ها
+
 ### اصلاح دقت ممیزی
 در بازبینی مجدد سورس فعلی، ادعای قبلی دربارهٔ نبود کامل محافظت از کلیدهای رزروشده در Backup/Restore تأیید نشد: تابع `safeKey()` و بررسی ساختار تو در تو وجود دارند. یافتهٔ CR-001-A محدودتر است و مشخصاً به ترکیب اعتبارسنجی `bank.target` با مسیر `cssValues.<property>` مربوط می‌شود. همچنین برای Word Tree، بازگرداندن فوکوس و Escape وجود دارد؛ مسئلهٔ ثبت‌شده صرفاً نبود چرخهٔ صریح Tab/Shift+Tab است.
 
 ### تأیید
-- تأییدکننده: در انتظار کاربر
-- محدودهٔ تأیید: در انتظار
-- تاریخ: در انتظار
+- تأییدکننده: کاربر، در گفتگو تأیید کرد
+- محدودهٔ تأیید: اجرای Change Request شماره CR-2026-001
+- تاریخ: 2026-12-12
 
 ---
 
 ## English
 
 ### Status
-**Proposed — awaiting approval of the implementation scope**
+**Approved — implementation in progress; verification pending**
 
 This document does not authorize automatic execution of every item. GitHub security settings, repository permissions, and other sensitive infrastructure changes require separate explicit approval at execution time.
 
@@ -371,6 +379,14 @@ Reduce malformed-import data corruption risks, improve modal keyboard accessibil
 - [ ] The standalone output is built and verified against the current manifest.
 - [ ] Relevant documentation is updated.
 - [ ] No merge, release, deployment, or sensitive settings change occurs without separate approval.
+
+### CR-001-A implementation status
+- [x] Validate imported custom-bank targets against supported path patterns and matching language
+- [x] Reject reserved keys and malformed/multi-segment paths
+- [x] Harden target resolution in the suggestion manager and remove direct assignment to input-derived CSS keys
+- [x] Add negative tests for `__proto__`, `prototype`, `constructor`, language mismatches, and malformed paths
+- [ ] Run `npm test` and inspect the standalone build — not yet run; the execution environment cannot reach GitHub over the network
+- Code status: implementation committed on the working branch; final verification remains pending
 
 ### Audit precision note
 A previous broad concern about missing reserved-key protection in Backup/Restore was not confirmed: the current source includes `safeKey()` and recursive structure checks. CR-001-A is narrower and concerns the combination of `bank.target` validation and the `cssValues.<property>` write path. Word Tree already restores focus and handles Escape; the recorded gap is specifically the missing explicit Tab/Shift+Tab cycle.

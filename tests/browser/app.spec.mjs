@@ -92,6 +92,18 @@ test('defaults to English LTR and localizes settings, backup, and Word Tree cont
     await expect(page.locator('#wordDetailDescription')).not.toContainText(/[\u0600-\u06FF]/);
     await expect(page.locator('#wordDetailDescription')).toHaveCSS('direction', 'ltr');
     await expect(page.locator('#wordDetailCode')).not.toBeEmpty();
+
+    await page.locator('#wordDetailClose').click();
+    await page.locator('#wordTreeClose').click();
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await page.locator('#btnWordTree').click();
+
+    const firstLeaf = page.locator('#wordTreeContent .word-tree-leaf').first();
+    const leafCodeLabel = await firstLeaf.textContent();
+    await expect(page.locator('#wordTreeContent')).toContainText('عناصر');
+    await expect(firstLeaf).toHaveText(leafCodeLabel);
+    await expect(firstLeaf).toHaveAttribute('title', /نمایش جزئیات و نمونه/);
 });
 
 test('Suggestion Manager follows the selected interface direction', async ({ page }) => {

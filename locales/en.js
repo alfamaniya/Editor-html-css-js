@@ -499,7 +499,6 @@
     "تطبیق سورسی پیدا نشد.": "No source match found.",
     "ارجاع قابل اتکایی در JavaScript پیدا نشد.": "No reliable JavaScript reference found.",
     "زیاد": "High",
-    "متوسط": "Medium",
     "کم": "Low",
     "خطوط": "Lines",
     "محل سورس در ویرایشگر باز شد.": "Opened source location in the editor.",

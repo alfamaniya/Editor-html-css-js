@@ -50,7 +50,7 @@
 - CR-2026-004 در Branch `feature/cr-2026-004-localization` در حال اجرا است؛ Merge و انتشار Production انجام نشده‌اند.
 - Cloudflare Preview برای Branch فعلی: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`.
 - آخرین Deployment موفق: `e32a6e66-84e0-4ee6-801e-275325457c31`؛ URL ثابت: `https://e32a6e66.editor-html-css-js-preview.pages.dev`؛ Build و Deploy هر دو موفق‌اند.
-- آخرین Commit ثبت‌شده در زمان به‌روزرسانی این سند: `6b2ff3cbdc13d54df11632a56f14b970bf981903`.
+- آخرین Commit اجرایی CR-2026-004: `6b2ff3cbdc13d54df11632a56f14b970bf981903`.
 - تست‌های Playwright و `npm test` برای تغییرات CR-2026-004 هنوز اجرا نشده‌اند؛ وضعیت آن‌ها NOT RUN است.
 
 <a id="english"></a>
@@ -101,5 +101,5 @@ A web-based HTML, CSS, and JavaScript editor with live Preview, multi-file manag
 - CR-2026-004 is in progress on `feature/cr-2026-004-localization`; it has not been merged or production-deployed.
 - Current branch Preview: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`.
 - Latest successful deployment: `e32a6e66-84e0-4ee6-801e-275325457c31`; immutable URL: `https://e32a6e66.editor-html-css-js-preview.pages.dev`; both Build and Deploy succeeded.
-- Latest recorded branch commit at this update: `6b2ff3cbdc13d54df11632a56f14b970bf981903`.
+- Latest CR-2026-004 implementation commit: `6b2ff3cbdc13d54df11632a56f14b970bf981903`.
 - Playwright and `npm test` for CR-2026-004 have not yet been run; both are NOT RUN.

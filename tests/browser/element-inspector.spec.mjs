@@ -23,7 +23,8 @@ test('Element Inspector resolves CSS selectors and navigates to the matching sou
     await page.locator('#elementInspectorToggle').click();
     await page.frameLocator('#output').locator('#inspector-css-target').click();
     const result = page.locator('#elementInspectorCSSResults').getByRole('button').first();
-    await expect(result).toContainText('Lines');
+    await expect(result).toContainText('style.css');
+    await expect(result).toContainText('#inspector-css-target');
     await result.click();
     const cssEditor = page.getByRole('textbox', { name: 'Editor css' });
     await expect(cssEditor).toBeFocused();

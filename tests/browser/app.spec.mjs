@@ -171,3 +171,18 @@ test('does not translate user-authored editor code', async ({ page }) => {
     await page.locator('#languageToggleButton').click();
     await expect(editor).toHaveValue(userCode);
 });
+
+test('matches specific templates and translates nested dynamic placeholders', async ({ page }) => {
+    await page.goto('/');
+    const wordTreeDescription = await page.evaluate(() => window.ProjectI18n.t(
+        'تگ «a» بخشی از ساختار سند HTML است. برای ایجاد پیوند به بخش دیگری از صفحه یا یک نشانی اینترنتی استفاده می‌شود. نمونهٔ زیر شکل پایهٔ استفاده از این تگ را نشان می‌دهد.'
+    ));
+    expect(wordTreeDescription).toContain('The “a” tag is part of an HTML document');
+    expect(wordTreeDescription).not.toMatch(/[\u0600-\u06FF]/);
+
+    await page.locator('#languageToggleButton').click();
+    const restorePrompt = await page.evaluate(() => window.ProjectI18n.t(
+        'These sections will replace current data: Workspace settings and preferences, Project and editor files. A separate backup of the current sections will be requested before replacement. Make sure your browser saves it.'
+    ));
+    expect(restorePrompt).toContain('این بخش‌ها جایگزین داده‌های فعلی می‌شوند: تنظیمات و ترجیحات محیط، پروژه و فایل‌های ویرایشگر');
+});

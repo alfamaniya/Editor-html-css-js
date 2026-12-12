@@ -78,6 +78,12 @@ test('defaults to English LTR and localizes settings, backup, and Word Tree cont
     await page.locator('[data-settings-nav="settingsBackupRestoreCard"]').click();
     await expect(page.locator('#settingsBackupRestoreTitle')).toHaveText('Backup and restore');
     await expect(page.locator('#backupRestoreStatus')).toHaveText('Ready to create or restore a backup.');
+    await page.locator('#backupRestoreFile').setInputFiles({
+        name: 'invalid.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from('not-json')
+    });
+    await expect(page.locator('#backupRestoreStatus')).toHaveText('The JSON file is invalid or incomplete.');
 
     await page.locator('#btnSettingsSaveReturn').click();
     await page.locator('#toolbarSidebarOpen').click();

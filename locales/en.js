@@ -876,5 +876,7 @@
     "تنظیمات ویرایشگر": "Editor settings",
     "اندازه قلم کد": "Code font size",
     "وقفه پیش‌نمایش": "Preview delay",
+    "دسته‌بندی": "Category",
+    "کلمه": "Word",
   };
 }());

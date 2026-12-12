@@ -40,6 +40,8 @@ const requiredPairs = [
     ['بخش تنظیمات درج سریع برای {language} معتبر نیست.', 'Quick-insert settings for {language} are invalid.'],
     ['نمایش جزئیات و نمونهٔ {name}', 'View details and example for {name}'],
     ['{count} مورد قابل انتخاب · {branches} شاخه', '{count} clickable entries · {branches} branches'],
+    ['دسته‌بندی', 'Category'],
+    ['کلمه', 'Word'],
     ['کد فعلی', 'current code'],
     ['شناسهٔ آیتم پیش‌فرض', 'Default item ID'],
     ['ویرایشگر HTML/CSS/JavaScript', 'HTML/CSS/JavaScript Editor']

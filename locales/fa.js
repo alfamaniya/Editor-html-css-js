@@ -672,5 +672,6 @@
     "Editor settings": "تنظیمات ویرایشگر",
     "Code font size": "اندازه قلم کد",
     "Preview delay": "وقفه پیش‌نمایش",
+
   };
 }());

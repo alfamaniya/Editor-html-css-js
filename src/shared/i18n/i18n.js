@@ -3,7 +3,7 @@
 
   const LANGUAGE_KEY = "editor-v-language";
   const VALID_LANGUAGES = new Set(["fa", "en"]);
-  const EXCLUDED_CONTENT = ".editor-pane, .code-area, #output, .help-content, .word-tree-leaf, pre, code, script, style, textarea";
+  const EXCLUDED_CONTENT = ".editor-pane, .code-area, #output, .help-content, pre, code, script, style, textarea";
   const root = document.documentElement;
   const locales = window.EditorVLocales || {};
   const languageButton = document.getElementById("languageToggleButton");
@@ -110,7 +110,7 @@
     // MutationObserver can deliver a characterData record after its text node
     // has already been detached from the document. Skip detached nodes safely.
     const parent = node.parentElement;
-    if (!(parent instanceof Element) || !parent.isConnected || isExcluded(parent)) return;
+    if (!(parent instanceof Element) || !parent.isConnected || isExcluded(parent) || parent.closest(".word-tree-leaf")) return;
 
     const value = node.nodeValue;
     const trimmed = value.trim();

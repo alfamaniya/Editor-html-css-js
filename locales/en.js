@@ -832,5 +832,6 @@
     "دادهٔ ادغام": "Merge data",
     "بخش «{name}»": "Section “{name}”",
     "حذف بانک «{name}» و {count} کلمهٔ آن؟ این کلمات از پیشنهادهای فعال نیز حذف می‌شوند.": "Delete bank “{name}” and its {count} words? These words will also be removed from active suggestions.",
+
   };
 }());

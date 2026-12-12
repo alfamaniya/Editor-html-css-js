@@ -624,5 +624,6 @@
     "This value is taken from the values listed for “{name}”. Use it with that property and consider target-browser support.": "این مقدار از فهرست مقدارهای ویژگی «{name}» استخراج شده است. آن را در همان ویژگی به کار ببر و پشتیبانی مرورگر هدف را در نظر بگیر.",
     "The “{name}” directive is a CSS at-rule used for stylesheet-level behavior such as media rules, feature support, or resource loading.": "دستور «{name}» یک at-rule در CSS است و برای تعریف رفتارهایی در سطح stylesheet، مانند رسانه، پشتیبانی ویژگی یا بارگذاری منابع، کاربرد دارد.",
     "The “{name}” member belongs to the editor's known “{group}” members and APIs. This example shows how to access the member; provide required arguments when calling a method.": "عضو «{name}» در مجموعهٔ «{group}» از اعضا و APIهای شناخته‌شدهٔ ویرایشگر قرار دارد. این نمونه دسترسی به عضو را نشان می‌دهد؛ برای فراخوانی متد باید آرگومان‌های لازم را وارد کنی.",
+
   };
 }());

@@ -86,5 +86,5 @@ test('Element Inspector refreshes source matches when editor content changes', a
     await page.frameLocator('#output').locator('#inspector-stale-target').click();
     await expect(page.locator('#elementInspectorHTMLResults')).toContainText('index.html');
     await htmlEditor.fill('<p id="replacement-target">After edit</p>');
-    await expect(page.locator('#elementInspectorHTMLResults')).toContainText('No source match found.');
+    await expect(page.locator('#elementInspectorHTMLResults .ei-empty')).toBeVisible();
 });

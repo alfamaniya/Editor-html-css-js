@@ -13,8 +13,8 @@
             wrapper.classList.add('is-expanded');
             panel.hidden = false;
             toggle.setAttribute('aria-expanded', 'true');
-            toggle.setAttribute('aria-label', 'بستن جست‌وجو');
-            toggle.title = 'بستن جست‌وجو';
+            toggle.setAttribute('aria-label', window.ProjectI18n ? window.ProjectI18n.t('Close search') : 'Close search');
+            toggle.title = window.ProjectI18n ? window.ProjectI18n.t('Close search') : 'Close search';
             if (settings.focus !== false) input.focus();
             if (settings.select === true) input.select();
         }
@@ -23,8 +23,8 @@
             wrapper.classList.remove('is-expanded');
             panel.hidden = true;
             toggle.setAttribute('aria-expanded', 'false');
-            toggle.setAttribute('aria-label', 'باز کردن جست‌وجو');
-            toggle.title = 'جست‌وجو در کد';
+            toggle.setAttribute('aria-label', window.ProjectI18n ? window.ProjectI18n.t('Open search') : 'Open search');
+            toggle.title = window.ProjectI18n ? window.ProjectI18n.t('Search in code') : 'Search in code';
             if (settings.focus !== false) toggle.focus();
         }
         toggle.addEventListener('click', function () {

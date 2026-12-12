@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync(new URL('../src/features/backup-restore/backup-restore.js', import.meta.url), 'utf8');
+const managerSource = readFileSync(new URL('../src/features/suggestions/manager/suggestion-manager.js', import.meta.url), 'utf8');
 const editorSource = readFileSync(new URL('../script.js', import.meta.url), 'utf8');
 const indexSource = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const filenameRule = readFileSync(new URL('../src/shared/validation/file-name.js', import.meta.url), 'utf8');
@@ -22,6 +23,11 @@ const sandbox = {
 vm.runInNewContext(source, sandbox, { filename: 'backup-restore.js' });
 const tools = exposedWindow.EditorBackupTools;
 assert.ok(tools, 'ابزارهای اعتبارسنجی پشتیبان باید در دسترس باشند.');
+assert.match(managerSource, /function isSafeBankTarget\(target, lang\)/);
+assert.match(managerSource, /if \(!isSafeBankTarget\(target, lang\)\) return null;/);
+assert.match(managerSource, /targetList\(target, bank\.lang\)/);
+assert.doesNotMatch(managerSource, /data\.cssValues\[property\]\s*=/,
+    'مقصد CSS نباید با assignment مستقیم به کلید ورودی نوشته شود.');
 
 const settings = {
     theme: 'dark', accentColor: 'blue', density: 'normal', autoSaveSettings: 'on',

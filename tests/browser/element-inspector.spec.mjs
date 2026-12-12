@@ -16,7 +16,7 @@ test('Element Inspector selects a Preview element and opens its information pane
 
 test('Element Inspector resolves CSS selectors and navigates to the matching source range', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('textbox', { name: 'Editor html' }).fill('<div id="inspector-css-target" class="card">Card</div>');
+    await page.getByRole('textbox', { name: 'Editor html' }).fill('<link rel="stylesheet" href="style.css"><div id="inspector-css-target" class="card">Card</div>');
     await page.locator('#tab-css').click();
     await page.getByRole('textbox', { name: 'Editor css' }).fill('#inspector-css-target { color: rgb(255, 0, 0); }');
     await page.locator('#elementInspectorToggle').click();

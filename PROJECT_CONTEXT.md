@@ -49,8 +49,8 @@
 - آخرین تغییر ادغام‌شدهٔ Element Inspector در PR #51 با Merge commit `3152e6ac3f693028ed12b4a2e47763a5d8f55be6` قرار دارد.
 - CR-2026-004 در Branch `feature/cr-2026-004-localization` در حال اجرا است؛ Merge و انتشار Production انجام نشده‌اند.
 - Cloudflare Preview برای Branch فعلی: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`.
-- آخرین Deployment موفق: `e32a6e66-84e0-4ee6-801e-275325457c31`؛ URL ثابت: `https://e32a6e66.editor-html-css-js-preview.pages.dev`؛ Build و Deploy هر دو موفق‌اند.
-- آخرین Commit اجرایی CR-2026-004: `6b2ff3cbdc13d54df11632a56f14b970bf981903`.
+- آخرین Preview بررسی‌شده برای Commit تست `e95551d7d164d4806f488db672ad90d0ea4785cd` با Deployment `972298ab-2a25-4ff4-90bf-15eab3a82600` موفق است؛ URL ثابت: `https://972298ab.editor-html-css-js-preview.pages.dev`؛ Build و Deploy هر دو موفق‌اند.
+- آخرین Commit اجرایی CR-2026-004: `c188cbcf13b70253f6917e5629021596724d3ab7`؛ آخرین به‌روزرسانی تست‌ها: `e95551d7d164d4806f488db672ad90d0ea4785cd`.
 - تست‌های Playwright و `npm test` برای تغییرات CR-2026-004 هنوز اجرا نشده‌اند؛ وضعیت آن‌ها NOT RUN است.
 
 <a id="english"></a>
@@ -100,6 +100,6 @@ A web-based HTML, CSS, and JavaScript editor with live Preview, multi-file manag
 - The Element Inspector changes were merged through PR #51 with merge commit `3152e6ac3f693028ed12b4a2e47763a5d8f55be6`.
 - CR-2026-004 is in progress on `feature/cr-2026-004-localization`; it has not been merged or production-deployed.
 - Current branch Preview: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`.
-- Latest successful deployment: `e32a6e66-84e0-4ee6-801e-275325457c31`; immutable URL: `https://e32a6e66.editor-html-css-js-preview.pages.dev`; both Build and Deploy succeeded.
-- Latest CR-2026-004 implementation commit: `6b2ff3cbdc13d54df11632a56f14b970bf981903`.
+- Latest verified Preview for test commit `e95551d7d164d4806f488db672ad90d0ea4785cd` succeeded as deployment `972298ab-2a25-4ff4-90bf-15eab3a82600`; immutable URL: `https://972298ab.editor-html-css-js-preview.pages.dev`; both Build and Deploy succeeded.
+- Latest CR-2026-004 implementation commit: `c188cbcf13b70253f6917e5629021596724d3ab7`; latest test update: `e95551d7d164d4806f488db672ad90d0ea4785cd`.
 - Playwright and `npm test` for CR-2026-004 have not yet been run; both are NOT RUN.

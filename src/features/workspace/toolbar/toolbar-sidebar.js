@@ -21,7 +21,7 @@
             document.body.classList.toggle('toolbar-sidebar-active', isOpen);
             sidebar.setAttribute('aria-hidden', String(!isOpen));
             openButton.setAttribute('aria-expanded', String(isOpen));
-            openButton.setAttribute('aria-label', isOpen ? 'بستن سایدبار تنظیمات' : 'باز کردن سایدبار تنظیمات');
+            openButton.setAttribute('aria-label', window.ProjectI18n ? window.ProjectI18n.t(isOpen ? 'Close tools sidebar' : 'Open tools sidebar') : (isOpen ? 'Close tools sidebar' : 'Open tools sidebar'));
             openButton.title = isOpen ? 'بستن سایدبار تنظیمات' : 'باز کردن سایدبار تنظیمات';
 
             if (isOpen) {

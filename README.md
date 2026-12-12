@@ -6,7 +6,7 @@
 
 ## ساختار مخزن
 
-درخت زیر از ساختار واقعی شاخه `main` تولید شده است. فایل‌های `.gitkeep` و گزارش ممیزی نیز نمایش داده شده‌اند.
+درخت زیر ساختار شاخهٔ جاری Change Request را نشان می‌دهد. فایل‌های `.gitkeep` و ابزارهای تست نیز نمایش داده شده‌اند.
 
 ```text
 Editor-html-css-js/
@@ -19,12 +19,16 @@ Editor-html-css-js/
 ├── README.md
 ├── REPOSITORY_AUDIT.txt
 ├── docs
+│   ├── CR-2026-001-security-stability.md
 │   ├── architecture
 │   │   ├── .gitkeep
 │   │   ├── main-files-audit.md
 │   │   └── ui-sections-structure.md
-│   └── suggestions
-│       └── tree-world-suggestion.md
+│   ├── suggestions
+│   │   └── tree-world-suggestion.md
+│   └── testing
+│       ├── README.md
+│       └── browser-regression-checklist.md
 ├── index.html
 ├── locales
 │   ├── en.js
@@ -36,6 +40,7 @@ Editor-html-css-js/
 ├── scripts
 │   ├── build
 │   │   └── .gitkeep
+│   ├── README.md
 │   ├── build-test-editor.mjs
 │   ├── check-backup-restore.mjs
 │   ├── check-color-picker.mjs
@@ -44,12 +49,20 @@ Editor-html-css-js/
 │   ├── check-index-integrity.mjs
 │   ├── check-layout-responsive.mjs
 │   ├── check-locales.mjs
+│   ├── check-preview-messages.mjs
 │   ├── check-settings-button-placement.mjs
 │   ├── check-settings-dialog-keyboard.mjs
 │   ├── check-standalone-editor.mjs
+│   ├── check-word-tree-keyboard.mjs
+│   ├── check-workflow-security.mjs
 │   ├── checks
 │   │   └── .gitkeep
-│   └── run-checks.mjs
+│   ├── run-checks.mjs
+│   └── serve-browser-tests.mjs
+├── tests
+│   └── browser
+│       ├── README.md
+│       └── app.spec.mjs
 ├── src
 │   ├── app
 │   │   └── .gitkeep

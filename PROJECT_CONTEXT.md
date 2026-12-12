@@ -76,4 +76,5 @@ A web-based HTML, CSS, and JavaScript editor with live Preview, multi-file manag
 ### Current state
 - Working branch: `feature/rebuild-element-inspector`.
 - Baseline: commit `cc39e6d84caafb2b0588612e0015981561b5e5d7`.
-- CR-2026-002 implementation is in progress.
+- CR-2026-002 implementation is complete on `feature/rebuild-element-inspector`.
+- Pull Request #51 is open for review; merge and production deployment have not been performed.

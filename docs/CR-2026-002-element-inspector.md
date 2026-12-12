@@ -6,7 +6,7 @@
 ## فارسی
 
 ### وضعیت
-**تأییدشده برای پیاده‌سازی؛ مجوز اجرای مرحله‌ای ثبت شده است.**
+**پیاده‌سازی در شاخهٔ کاری انجام شده و Pull Request شمارهٔ 51 برای بازبینی باز است؛ Merge، انتشار نهایی و حذف شاخهٔ قدیمی همچنان نیازمند تأیید جداگانه هستند.**
 
 تأیید اولیه در زمان ثبت این سند فقط مستندسازی را پوشش می‌داد. پس از آن، مالک پروژه صریحاً ایجاد شاخهٔ اجرایی و پیاده‌سازی کامل CR-2026-002 را تأیید کرد. Merge، انتشار نهایی و حذف شاخهٔ قدیمی همچنان به تأیید صریح جداگانه پس از ارائهٔ شواهد نیاز دارند.
 
@@ -44,7 +44,7 @@
 ### محدوده اثر
 
 #### معماری و فایل‌های پیشنهادی
-ساختار زیر پیشنهاد اولیه است و در مرحلهٔ پیاده‌سازی پس از بازبینی جزئیات مخزن نهایی می‌شود:
+ساختار اجرایی پیاده‌سازی‌شده در شاخهٔ کاری به شکل زیر است:
 
 ```text
 src/features/element-inspector/
@@ -64,7 +64,7 @@ src/features/element-inspector/
 - `scripts/` و `tests/browser/`: آزمون‌های قراردادی، ایستا و End-to-End.
 - `README.md`، مستندات معماری و `CHANGELOG.md`: مستندسازی پس از پیاده‌سازی.
 
-این فهرست مجوز تغییر این فایل‌ها نیست؛ هر تغییر اجرایی باید در محدودهٔ تأییدشده و پس از بررسی وابستگی‌های واقعی انجام شود.
+تغییرات این شاخه در محدودهٔ تأییدشده انجام شده‌اند؛ تغییرات خارج از دامنه همچنان به CR و تأیید مستقل نیاز دارند.
 
 #### قرارداد ارتباط Preview
 - حفظ sandbox فعلی و عدم افزودن `allow-same-origin`.
@@ -169,7 +169,7 @@ src/features/element-inspector/
 ## English
 
 ### Status
-**Approved for implementation; staged execution authorization has been recorded.**
+**Implementation is complete on the working branch and Pull Request #51 is open for review. Merge, final deployment, and deletion of the legacy branch remain separately gated.**
 
 The initial approval at the time of this document covered documentation only. The project owner subsequently explicitly approved creating an implementation branch and implementing CR-2026-002. Merge, final deployment, and deletion of the legacy branch remain subject to separate explicit approval after evidence is presented.
 
@@ -323,6 +323,6 @@ Rollback:
 ### Approval
 - Approver: Project owner
 - Document approval date: 2026-12-12
-- Approved scope: Create this documentation file in GitHub.
-- Not approved: Create an implementation branch or Pull Request, change source code, implement the feature, modify settings, merge, or deploy.
+- Subsequently approved scope: Create an implementation branch and implement CR-2026-002; Pull Request #51 is open for review.
+- Merge, production deployment, and deletion of the legacy branch remain subject to separate explicit approval.
 - Test status at document creation: NOT RUN; this step is documentation-only.

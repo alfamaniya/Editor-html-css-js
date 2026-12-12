@@ -10,7 +10,7 @@
 ### فایل‌ها
 - `preview-bridge.js`: تولید پل پیام‌رسانی تزریق‌شده در سند sandbox‌شده.
 - `source-resolver.js`: تطبیق تقریبی HTML، قواعد CSS و ارجاع‌های احتمالی JavaScript.
-- `element-inspector.js`: کنترل انتخاب، پنل نتایج، اعتبارسنجی پیام و ناوبری Editor.
+- `element-inspector.js`: کنترل انتخاب، پنل نتایج، اعتبارسنجی پیام، تازه‌سازی نتایج هنگام تغییر سورس و ناوبری Editor.
 - `element-inspector.css`: استایل دکمه و پنل.
 
 ### قرارداد و محدودیت
@@ -31,7 +31,7 @@ This directory implements Preview element picking and source navigation.
 ### Files
 - `preview-bridge.js`: Generates the bridge injected into the sandboxed Preview document.
 - `source-resolver.js`: Approximate HTML mapping, matched CSS rules, and possible JavaScript references.
-- `element-inspector.js`: Picking state, result panel, message validation, and Editor navigation.
+- `element-inspector.js`: Picking state, result panel, message validation, source-change refresh, and Editor navigation.
 - `element-inspector.css`: Header control and panel styles.
 
 ### Contract and limitations

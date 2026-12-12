@@ -50,3 +50,23 @@ test('Element Inspector can be closed and reactivated for another selection', as
     await page.keyboard.press('Escape');
     await expect(page.locator('#elementInspectorToggle')).toHaveAttribute('aria-pressed', 'false');
 });
+
+test('Element Inspector ignores forged Preview selection messages while inactive', async ({ page }) => {
+    await page.goto('/');
+    await page.frameLocator('#output').locator('body').evaluate(() => {
+        parent.postMessage({
+            version: 1,
+            type: 'inspector:select',
+            element: {
+                tag: 'button',
+                id: 'forged',
+                classes: [],
+                path: 'button#forged',
+                text: 'forged',
+                matchedSelectors: []
+            }
+        }, '*');
+    });
+    await expect(page.locator('#elementInspectorPanel')).toBeHidden();
+    await expect(page.locator('#elementInspectorSummary')).toBeEmpty();
+});

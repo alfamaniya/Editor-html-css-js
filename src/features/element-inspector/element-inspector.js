@@ -76,6 +76,7 @@ function init(){
     }
     function handle(message){
         if(!message || typeof message!=='object' || message.version!==1 || typeof message.type!=='string') return false;
+        if(!enabled) return false;
         if(message.type==='inspector:hover'){
             if(!exact(message,['version','type','element']) || !validDescriptor(message.element)) return false;
             var label=message.element.tag+(message.element.id?'#'+message.element.id:'');

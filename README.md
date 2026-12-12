@@ -206,3 +206,54 @@ The Preview Element Inspector lets users pick an element, review approximate HTM
 ## بازرس المان
 
 قابلیت Element Inspector امکان انتخاب المان در Preview، مشاهدهٔ تطبیق‌های تقریبی HTML/CSS/JavaScript و رفتن به محدودهٔ مرتبط در Editor را فراهم می‌کند. جزئیات در [CR-2026-002](docs/CR-2026-002-element-inspector.md) و [مستندات قابلیت](src/features/element-inspector/README.md) آمده است.
+
+
+## Cloudflare Pages — PR Preview
+
+[فارسی](#پیش-نمایش-کلادفلر) | [English](#cloudflare-pages-pr-preview)
+
+<a id="پیش-نمایش-کلادفلر"></a>
+### فارسی
+
+برای ساخت Preview مستقل هر Pull Request، مخزن را از طریق Git integration به Cloudflare Pages متصل کنید. کد منبع همچنان در GitHub باقی می‌ماند و Cloudflare فقط بستهٔ Runtime را منتشر می‌کند.
+
+تنظیمات Build در Cloudflare Pages:
+
+| گزینه | مقدار |
+|---|---|
+| Production branch | main |
+| Build command | npm run build:pages |
+| Build output directory | dist |
+| Root directory | / (ریشهٔ مخزن) |
+| Framework preset | None |
+
+پس از اتصال GitHub:
+1. دسترسی Cloudflare Workers & Pages GitHub App را فقط به همین مخزن بدهید.
+2. در Branch control، Preview deployments را برای Branchهای موردنظر فعال کنید.
+3. برای PRها، Cloudflare یک URL مستقل ایجاد می‌کند و با Commitهای جدید همان PR آن را به‌روز می‌کند.
+4. اگر نمی‌خواهید نسخهٔ main در Cloudflare به‌صورت Production منتشر شود، پس از ایجاد پروژه، انتشار خودکار Production branch را در Branch control غیرفعال کنید؛ Preview branchها را فعال نگه دارید.
+
+اتصال Cloudflare و مجوز GitHub App باید توسط مالک حساب انجام شود. GitHub Pages فعلی تغییر نمی‌کند. راهنمای کامل در docs/CR-2026-003-cloudflare-preview.md است.
+
+<a id="cloudflare-pages-pr-preview"></a>
+### English
+
+Connect this repository to Cloudflare Pages using Git integration to create an isolated Preview for each pull request. Source code remains in GitHub; Cloudflare publishes only the runtime package.
+
+Cloudflare Pages build settings:
+
+| Setting | Value |
+|---|---|
+| Production branch | main |
+| Build command | npm run build:pages |
+| Build output directory | dist |
+| Root directory | / (repository root) |
+| Framework preset | None |
+
+After connecting GitHub:
+1. Grant the Cloudflare Workers & Pages GitHub App access only to this repository.
+2. In Branch control, enable Preview deployments for the required branches.
+3. Cloudflare creates a unique URL for each PR and updates it when new commits are pushed to that PR.
+4. If you do not want main deployed as Cloudflare Production, disable automatic production-branch deployments in Branch control after project creation; keep Preview branches enabled.
+
+The account owner must authorize the Cloudflare connection and GitHub App. The existing GitHub Pages deployment remains unchanged. See docs/CR-2026-003-cloudflare-preview.md for the full setup guide.

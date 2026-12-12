@@ -31,6 +31,9 @@ jobs:
       - name: Run complete test suite
         run: npm test
 
+      - name: Verify Cloudflare Pages deployment package
+        run: npm run build:pages
+
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 

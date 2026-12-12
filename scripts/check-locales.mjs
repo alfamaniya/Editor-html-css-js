@@ -6,8 +6,8 @@ for (const file of ['locales/en.js', 'locales/fa.js']) {
     const source = readFileSync(file, 'utf8');
     const keys = new Set();
     const duplicates = [];
-    for (const [index, line] of source.split(/\\r?\\n/).entries()) {
-        const match = line.match(/^\\s*"((?:[^"\\\\]|\\\\.)+)"\\s*:/);
+    for (const [index, line] of source.split(/\r?\n/).entries()) {
+        const match = line.match(/^\s*"((?:[^"\\]|\\.)+)"\s*:/);
         if (!match) continue;
         const key = JSON.parse('"'+match[1]+'"');
         if (keys.has(key)) duplicates.push({ key, line: index + 1 });

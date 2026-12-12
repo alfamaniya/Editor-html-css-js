@@ -197,20 +197,33 @@
     function defaultTarget(lang) {
         return lang === 'css' ? 'cssProperties' : lang === 'js' ? 'jsWords' : 'htmlTags';
     }
-    function targetList(target) {
-        if (!target || typeof target !== 'string') return null;
-        if (target.indexOf('snippets.') === 0) {
-            var snippetLang = target.split('.')[1];
-            if (['html', 'css', 'js'].indexOf(snippetLang) === -1) return null;
-            data.snippets = data.snippets || {};
-            data.snippets[snippetLang] = Array.isArray(data.snippets[snippetLang]) ? data.snippets[snippetLang] : [];
-            return data.snippets[snippetLang];
+    function isReservedTargetKey(key) {
+        return key === '__proto__' || key === 'prototype' || key === 'constructor';
+    }
+    function isSafeBankTarget(target, lang) {
+        if (typeof target !== 'string' || ['html', 'css', 'js'].indexOf(lang) === -1 || !target || target.length > 250) return false;
+        if (target === 'snippets.' + lang) return true;
+        var parts = target.split('.');
+        if (parts.length === 1) return !isReservedTargetKey(target) && languageForKey(target) === lang && /^[A-Za-z][A-Za-z0-9_-]*$/.test(target);
+        if (parts.length !== 2 || isReservedTargetKey(parts[1])) return false;
+        var root = parts[0], key = parts[1];
+        if (root === 'cssValues') return lang === 'css' && /^(?:[A-Za-z][A-Za-z0-9_-]*|--[A-Za-z0-9_-]+)$/.test(key);
+        if (root === 'htmlAttrsByTag') return lang === 'html' && /^[A-Za-z][A-Za-z0-9-]*$/.test(key);
+        if (root === 'jsMembers') return lang === 'js' && /^[A-Za-z_$][A-Za-z0-9_$-]*$/.test(key);
+        return false;
+    }
+    function targetList(target, lang) {
+        if (!isSafeBankTarget(target, lang)) return null;
+        if (target === 'snippets.' + lang) {
+            if (!data.snippets || typeof data.snippets !== 'object' || Array.isArray(data.snippets)) data.snippets = {};
+            if (!Object.prototype.hasOwnProperty.call(data.snippets, lang)) Object.defineProperty(data.snippets, lang, { value: [], writable: true, enumerable: true, configurable: true });
+            return Array.isArray(data.snippets[lang]) ? data.snippets[lang] : null;
         }
         if (target.indexOf('cssValues.') === 0) {
-            data.cssValues = data.cssValues || {};
+            if (!data.cssValues || typeof data.cssValues !== 'object' || Array.isArray(data.cssValues)) data.cssValues = {};
             var property = target.slice('cssValues.'.length);
-            data.cssValues[property] = Array.isArray(data.cssValues[property]) ? data.cssValues[property] : [];
-            return data.cssValues[property];
+            if (!Object.prototype.hasOwnProperty.call(data.cssValues, property)) Object.defineProperty(data.cssValues, property, { value: [], writable: true, enumerable: true, configurable: true });
+            return Array.isArray(data.cssValues[property]) ? data.cssValues[property] : null;
         }
         var list = listForKey(target);
         return Array.isArray(list) ? list : null;
@@ -230,7 +243,7 @@
         customBanks.forEach(function (bank) {
             if (!bank || !bank.id || !bank.lang || !Array.isArray(bank.words)) return;
             var target = bank.target || defaultTarget(bank.lang);
-            var list = targetList(target);
+            var list = targetList(target, bank.lang);
             if (!list) return;
             bank.words.forEach(function (word) {
                 if (!word || word.active === false || !String(word.label || '').trim() || !String(word.insert || '').trim()) return;

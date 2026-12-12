@@ -198,6 +198,16 @@
 - [ ] اجرای تست خودکار و بررسی دستی صفحه‌کلید/صفحه‌خوان — هنوز اجرا نشده؛ محدودیت دسترسی شبکه مانع دریافت مخزن برای اجرای محلی است
 - وضعیت کد: پیاده‌سازی ثبت شده روی شاخهٔ کاری؛ راستی‌آزمایی نهایی در انتظار
 
+### وضعیت اجرای CR-001-C
+- [x] تعریف قرارداد پیام نسخه‌دار برای `editor:error` و `editor:save`
+- [x] بررسی منبع پیام با `event.source` و رد منبع دیگر
+- [x] اعتبارسنجی نوع، نسخه، فیلدهای دقیق و طول پیام خطا
+- [x] حفظ میان‌بر Ctrl/Cmd+S با ارسال پیام فقط برای رویداد صفحه‌کلید trusted
+- [x] افزودن تست رگرسیون قرارداد پیام و اتصال آن به `npm test`
+- [x] مستندسازی محدودیت opaque origin و این واقعیت که JavaScript کاربر می‌تواند مستقیماً `parent.postMessage` را فراخوانی کند
+- [ ] اجرای تست خودکار و بررسی دستی Preview — هنوز اجرا نشده؛ محدودیت دسترسی شبکه مانع اجرای محلی است
+- تصمیم فنی: درخواست ذخیره حفظ شد تا میان‌بر Ctrl/Cmd+S هنگام فوکوس Preview کار کند؛ این پیام فقط `saveCode()` را روی محتوای فعلی ویرایشگر اجرا می‌کند و نباید مرز امنیتی مستقل تلقی شود.
+
 ### اصلاح دقت ممیزی
 در بازبینی مجدد سورس فعلی، ادعای قبلی دربارهٔ نبود کامل محافظت از کلیدهای رزروشده در Backup/Restore تأیید نشد: تابع `safeKey()` و بررسی ساختار تو در تو وجود دارند. یافتهٔ CR-001-A محدودتر است و مشخصاً به ترکیب اعتبارسنجی `bank.target` با مسیر `cssValues.<property>` مربوط می‌شود. همچنین برای Word Tree، بازگرداندن فوکوس و Escape وجود دارد؛ مسئلهٔ ثبت‌شده صرفاً نبود چرخهٔ صریح Tab/Shift+Tab است.
 
@@ -405,6 +415,16 @@ Reduce malformed-import data corruption risks, improve modal keyboard accessibil
 - [x] Add a dedicated regression test and include it in `npm test`
 - [ ] Run automated checks and manually verify keyboard/screen-reader behavior — not yet run; network access prevented a local repository checkout
 - Code status: implementation committed on the working branch; final verification remains pending
+
+### CR-001-C implementation status
+- [x] Define a versioned message contract for `editor:error` and `editor:save`
+- [x] Check message source with `event.source` and reject other sources
+- [x] Validate message type, version, exact keys, and error-message length
+- [x] Preserve Ctrl/Cmd+S while requiring a trusted keyboard event for the generated shortcut hook
+- [x] Add a regression test for the message contract and include it in `npm test`
+- [x] Document opaque-origin limitations and that user JavaScript can directly call `parent.postMessage`
+- [ ] Run automated checks and manually verify Preview — not yet run; network access prevented local execution
+- Technical decision: retain the save request to preserve Ctrl/Cmd+S while Preview has focus; it only invokes `saveCode()` for the current editor contents and is not an independent security boundary.
 
 ### Audit precision note
 A previous broad concern about missing reserved-key protection in Backup/Restore was not confirmed: the current source includes `safeKey()` and recursive structure checks. CR-001-A is narrower and concerns the combination of `bank.target` validation and the `cssValues.<property>` write path. Word Tree already restores focus and handles Escape; the recorded gap is specifically the missing explicit Tab/Shift+Tab cycle.

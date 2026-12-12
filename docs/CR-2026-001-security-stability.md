@@ -193,7 +193,7 @@
 - [x] افزودن Focus Trap برای مودال اصلی Word Tree با پشتیبانی از Tab و Shift+Tab
 - [x] محدود کردن فوکوس به مودال جزئیات هنگام باز بودن لایهٔ تو در تو
 - [x] حفظ رفتار Escape و ترتیب بستن مودال بالایی پیش از مودال اصلی
-- [x] نادیده گرفتن کنترل‌های غیرفعال، پنهان، خارج از ترتیب Tab و فاقد layout در فهرست فوکوس
+- [x] نادیده گرفتن کنترل‌های غیرفعال، پنهان، خارج از ترتیب Tab و فاقد layout؛ پشتیبانی از عنصر بومی `summary` نیز در ترتیب فوکوس لحاظ شد
 - [x] افزودن تست رگرسیون مستقل و اتصال آن به `npm test`
 - [ ] اجرای تست خودکار و بررسی دستی صفحه‌کلید/صفحه‌خوان — هنوز اجرا نشده؛ محدودیت دسترسی شبکه مانع دریافت مخزن برای اجرای محلی است
 - وضعیت کد: پیاده‌سازی ثبت شده روی شاخهٔ کاری؛ راستی‌آزمایی نهایی در انتظار
@@ -436,7 +436,7 @@ Reduce malformed-import data corruption risks, improve modal keyboard accessibil
 - [x] Add a Tab/Shift+Tab focus trap to the main Word Tree dialog
 - [x] Keep focus inside the nested details dialog while it is open
 - [x] Preserve Escape behavior and close the topmost dialog before the underlying dialog
-- [x] Exclude disabled, hidden, out-of-tab-order, and non-rendered controls from the focus sequence
+- [x] Exclude disabled, hidden, out-of-tab-order, and non-rendered controls; include native `summary` disclosures in the focus sequence
 - [x] Add a dedicated regression test and include it in `npm test`
 - [ ] Run automated checks and manually verify keyboard/screen-reader behavior — not yet run; network access prevented a local repository checkout
 - Code status: implementation committed on the working branch; final verification remains pending

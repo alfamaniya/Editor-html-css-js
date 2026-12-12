@@ -189,6 +189,15 @@
 - [ ] اجرای `npm test` و بررسی خروجی Build — هنوز اجرا نشده؛ محیط اجرا به GitHub دسترسی شبکه ندارد
 - وضعیت کد: پیاده‌سازی ثبت شده روی شاخهٔ کاری؛ تأیید نهایی پس از اجرای تست‌ها
 
+### وضعیت اجرای CR-001-B
+- [x] افزودن Focus Trap برای مودال اصلی Word Tree با پشتیبانی از Tab و Shift+Tab
+- [x] محدود کردن فوکوس به مودال جزئیات هنگام باز بودن لایهٔ تو در تو
+- [x] حفظ رفتار Escape و ترتیب بستن مودال بالایی پیش از مودال اصلی
+- [x] نادیده گرفتن کنترل‌های غیرفعال، پنهان، خارج از ترتیب Tab و فاقد layout در فهرست فوکوس
+- [x] افزودن تست رگرسیون مستقل و اتصال آن به `npm test`
+- [ ] اجرای تست خودکار و بررسی دستی صفحه‌کلید/صفحه‌خوان — هنوز اجرا نشده؛ محدودیت دسترسی شبکه مانع دریافت مخزن برای اجرای محلی است
+- وضعیت کد: پیاده‌سازی ثبت شده روی شاخهٔ کاری؛ راستی‌آزمایی نهایی در انتظار
+
 ### اصلاح دقت ممیزی
 در بازبینی مجدد سورس فعلی، ادعای قبلی دربارهٔ نبود کامل محافظت از کلیدهای رزروشده در Backup/Restore تأیید نشد: تابع `safeKey()` و بررسی ساختار تو در تو وجود دارند. یافتهٔ CR-001-A محدودتر است و مشخصاً به ترکیب اعتبارسنجی `bank.target` با مسیر `cssValues.<property>` مربوط می‌شود. همچنین برای Word Tree، بازگرداندن فوکوس و Escape وجود دارد؛ مسئلهٔ ثبت‌شده صرفاً نبود چرخهٔ صریح Tab/Shift+Tab است.
 
@@ -386,6 +395,15 @@ Reduce malformed-import data corruption risks, improve modal keyboard accessibil
 - [x] Harden target resolution in the suggestion manager and remove direct assignment to input-derived CSS keys
 - [x] Add negative tests for `__proto__`, `prototype`, `constructor`, language mismatches, and malformed paths
 - [ ] Run `npm test` and inspect the standalone build — not yet run; the execution environment cannot reach GitHub over the network
+- Code status: implementation committed on the working branch; final verification remains pending
+
+### CR-001-B implementation status
+- [x] Add a Tab/Shift+Tab focus trap to the main Word Tree dialog
+- [x] Keep focus inside the nested details dialog while it is open
+- [x] Preserve Escape behavior and close the topmost dialog before the underlying dialog
+- [x] Exclude disabled, hidden, out-of-tab-order, and non-rendered controls from the focus sequence
+- [x] Add a dedicated regression test and include it in `npm test`
+- [ ] Run automated checks and manually verify keyboard/screen-reader behavior — not yet run; network access prevented a local repository checkout
 - Code status: implementation committed on the working branch; final verification remains pending
 
 ### Audit precision note

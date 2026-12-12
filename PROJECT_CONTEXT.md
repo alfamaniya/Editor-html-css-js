@@ -36,7 +36,8 @@
 - Preview پیام‌ها را با event.source و schema نسخه‌دار اعتبارسنجی می‌کند؛ این سازوکار احراز هویت کامل نیست.
 - Element Inspector به‌صورت ماژول مستقل پیاده‌سازی شده است؛ تطبیق HTML/CSS تقریبی و ارجاع JavaScript کم‌اطمینان است.
 - بستهٔ Cloudflare Pages با npm run build:pages در dist/ ساخته می‌شود و فقط منابع Runtime لازم را شامل می‌شود.
-- GitHub Pages همچنان مسیر انتشار فعلی سایت اصلی است؛ Cloudflare Git integration برای Previewهای PR در نظر گرفته شده و به اتصال حساب Cloudflare توسط مالک مخزن نیاز دارد.
+- GitHub Pages مسیر انتشار اصلی سایت است؛ Cloudflare Pages به GitHub متصل است و برای Branchها Preview می‌سازد. انتشار Production در Cloudflare غیرفعال است.
+- برای هر Pull Request، آدرس Preview موفق و اختصاصی همان Branch باید پیش از محتوای اصلی در ابتدای `README.md` ریشه درج شود. URL باید پس از موفقیت Deploy بررسی شود؛ از لینک Preview قدیمی یا Branch دیگر استفاده نشود.
 
 ### تست‌ها
 - npm test: checkهای ایستا و قراردادی.
@@ -45,10 +46,11 @@
 - npm run build:pages: ساخت بستهٔ ایزولهٔ Cloudflare Pages.
 
 ### وضعیت جاری
-- شاخهٔ کاری: feature/rebuild-element-inspector.
-- پیاده‌سازی CR-2026-002 در شاخهٔ کاری تکمیل شده است.
-- Pull Request شمارهٔ 51 برای بازبینی باز است؛ Merge و انتشار نهایی انجام نشده‌اند.
-- اتصال Cloudflare Pages هنوز توسط مالک حساب انجام نشده است؛ پس از اتصال، باید Preview deployment مربوط به PR #51 بررسی شود.
+- آخرین تغییر ادغام‌شدهٔ Element Inspector در PR #51 با Merge commit `3152e6ac3f693028ed12b4a2e47763a5d8f55be6` قرار دارد.
+- CR-2026-004 در Branch `feature/cr-2026-004-localization` در حال اجرا است؛ Merge و انتشار Production انجام نشده‌اند.
+- Cloudflare Preview برای Branch فعلی: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`.
+- آخرین Commit ثبت‌شده در زمان به‌روزرسانی این سند: `e6730ca993e293f8172483032e42aff29985a8c2`.
+- تست‌های Playwright و `npm test` برای تغییرات CR-2026-004 هنوز اجرا نشده‌اند؛ وضعیت آن‌ها NOT RUN است.
 
 <a id="english"></a>
 ## English
@@ -84,7 +86,8 @@ A web-based HTML, CSS, and JavaScript editor with live Preview, multi-file manag
 - Preview messages use event.source and a versioned schema; this is not full sender authentication.
 - Element Inspector is a modular feature; HTML/CSS mapping is approximate and JavaScript references are low-confidence.
 - The Cloudflare Pages package is built into dist/ with npm run build:pages and contains only required runtime assets.
-- GitHub Pages remains the existing production publishing path; Cloudflare Git integration is intended for PR previews and requires authorization by the repository owner.
+- GitHub Pages remains the primary production publishing path. Cloudflare Pages is connected to GitHub and creates branch previews; Cloudflare production deployment is disabled.
+- For every pull request, place the successful Preview URL for that exact branch at the very top of the root `README.md`, before the main content. Verify the deployment succeeded and never reuse a stale URL or another branch's Preview.
 
 ### Tests
 - npm test: static and contract checks.
@@ -93,7 +96,8 @@ A web-based HTML, CSS, and JavaScript editor with live Preview, multi-file manag
 - npm run build:pages: isolated Cloudflare Pages package.
 
 ### Current state
-- Working branch: feature/rebuild-element-inspector.
-- CR-2026-002 implementation is complete on the working branch.
-- Pull Request #51 is open for review; merge and production deployment have not been performed.
-- Cloudflare Pages has not yet been connected by the account owner; the PR #51 preview deployment must be verified after connection.
+- The Element Inspector changes were merged through PR #51 with merge commit `3152e6ac3f693028ed12b4a2e47763a5d8f55be6`.
+- CR-2026-004 is in progress on `feature/cr-2026-004-localization`; it has not been merged or production-deployed.
+- Current branch Preview: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`.
+- Latest recorded branch commit at this update: `e6730ca993e293f8172483032e42aff29985a8c2`.
+- Playwright and `npm test` for CR-2026-004 have not yet been run; both are NOT RUN.

@@ -50,7 +50,7 @@
 
 - فایل‌ها:
   - `index.html`
-  - `src/features/word-tree/word-tree.js)
+  - `src/features/word-tree/word-tree.js`
   - در صورت نیاز: فایل CSS مرتبط با Word Tree
 - شاهد:
   - پنجرهٔ `wordTreeModal` با `role="dialog"` و `aria-modal="true"` تعریف شده است.
@@ -217,6 +217,21 @@
 - [x] افزودن تست قراردادی برای pin کامل SHA، نسخه Node و مجوزهای Workflow و اتصال آن به `npm test`
 - [ ] اجرای تست‌ها و CI — هنوز اجرا نشده است
 - وضعیت اثر جانبی: هیچ ایمیلی ارسال و هیچ انتشار Pages انجام نشده است.
+
+### وضعیت اجرای CR-001-E و CR-001-F
+- CR-001-E: [ ] تنظیمات Branch Protection/Ruleset تغییر نکرده‌اند؛ این اقدام طبق سند به تأیید جداگانه و صریح مالک Repository نیاز دارد.
+- CR-001-F: [x] سناریوهای دستی مرورگر برای Preview، Backup/Restore، Word Tree، File Manager و تغییر زبان در `docs/testing/browser-regression-checklist.md` مستند شدند.
+- CR-001-F: [x] راهنمای پوشهٔ تست و فهرست تست‌های Node در `scripts/README.md` و `docs/testing/README.md` اضافه شد.
+- CR-001-F: [ ] تست خودکار واقعی مرورگر اضافه نشده است؛ افزودن Playwright به‌عنوان devDependency و نصب Browser Runtime نیازمند پیشنهاد و تأیید جداگانه است.
+- وضعیت اجرای مرورگر و صفحه‌خوان: NOT RUN.
+
+### شواهد راستی‌آزمایی فعلی
+- PASS: بررسی نحوی فایل‌های JavaScript اصلی و اسکریپت‌های تست جدید با V8.
+- PASS: اجرای مستقیم توابع اعتبارسنجی مقصد Backup/Restore و Guard مدیریت پیشنهادها از سورس ثبت‌شده.
+- PASS: اجرای مستقیم منطق Focus Trap و قرارداد پیام Preview با ورودی‌های معتبر و نامعتبر.
+- PASS: بررسی ایستای ۱۲ مرجع Action در سه Workflow؛ همه به SHA کامل ۴۰ کاراکتری و نسخهٔ قابل ردیابی متصل‌اند.
+- NOT RUN: اجرای کامل `npm test`، Build نهایی و GitHub Actions؛ محیط فعلی امکان Clone مخزن از GitHub را ندارد و Workflow به‌صورت دستی اجرا نشده است.
+- NOT RUN: بررسی واقعی مرورگر و صفحه‌خوان.
 
 ### اصلاح دقت ممیزی
 در بازبینی مجدد سورس فعلی، ادعای قبلی دربارهٔ نبود کامل محافظت از کلیدهای رزروشده در Backup/Restore تأیید نشد: تابع `safeKey()` و بررسی ساختار تو در تو وجود دارند. یافتهٔ CR-001-A محدودتر است و مشخصاً به ترکیب اعتبارسنجی `bank.target` با مسیر `cssValues.<property>` مربوط می‌شود. همچنین برای Word Tree، بازگرداندن فوکوس و Escape وجود دارد؛ مسئلهٔ ثبت‌شده صرفاً نبود چرخهٔ صریح Tab/Shift+Tab است.
@@ -446,10 +461,25 @@ Reduce malformed-import data corruption risks, improve modal keyboard accessibil
 - [ ] Run the test suite and CI — not yet run
 - Side-effect status: no email was sent and no Pages deployment was performed.
 
+### CR-001-E and CR-001-F implementation status
+- CR-001-E: [ ] No Branch Protection/Ruleset settings have been changed; this requires separate explicit approval from the repository owner.
+- CR-001-F: [x] Manual browser scenarios for Preview, Backup/Restore, Word Tree, File Manager, and language switching are documented in `docs/testing/browser-regression-checklist.md`.
+- CR-001-F: [x] Added test-directory guidance and a Node test inventory in `scripts/README.md` and `docs/testing/README.md`.
+- CR-001-F: [ ] No real automated browser test has been added; adding Playwright as a devDependency and installing its browser runtime requires a separate proposal and approval.
+- Browser and screen-reader execution status: NOT RUN.
+
+### Current verification evidence
+- PASS: Syntax compilation of the main JavaScript files and new test scripts with V8.
+- PASS: Direct execution of the committed Backup/Restore target validator and suggestion-manager guard.
+- PASS: Direct execution of the committed Focus Trap and Preview message-contract logic with valid and invalid inputs.
+- PASS: Static inspection of all 12 Action references across the three workflows; every reference uses a full 40-character SHA with a traceable version comment.
+- NOT RUN: Full `npm test`, final build, and GitHub Actions; the current environment cannot clone the repository from GitHub and no workflow was manually dispatched.
+- NOT RUN: Real browser and screen-reader verification.
+
 ### Audit precision note
 A previous broad concern about missing reserved-key protection in Backup/Restore was not confirmed: the current source includes `safeKey()` and recursive structure checks. CR-001-A is narrower and concerns the combination of `bank.target` validation and the `cssValues.<property>` write path. Word Tree already restores focus and handles Escape; the recorded gap is specifically the missing explicit Tab/Shift+Tab cycle.
 
 ### Approval
-- Approver: Awaiting user
-- Approved scope: Pending
-- Date: Pending
+- Approver: User approval received in conversation
+- Approved scope: Implementation of Change Request CR-2026-001, excluding separately gated repository settings and new dependencies
+- Date: 2026-12-12

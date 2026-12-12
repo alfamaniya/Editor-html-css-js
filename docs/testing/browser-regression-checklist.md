@@ -4,13 +4,23 @@
 
 ### اطلاعات اجرای آزمون
 
-- وضعیت فعلی همهٔ سناریوها: **NOT RUN**
+- وضعیت اجرای دستی همهٔ سناریوها: **NOT RUN**
+- وضعیت تست خودکار E2E: **PASS — 5/5** (شواهد بالا)
 - تاریخ اجرا: ثبت نشده
 - مرورگر و نسخه: ثبت نشده
 - سیستم‌عامل: ثبت نشده
 - Commit مورد آزمون: پس از آماده‌شدن اجرای مرورگر ثبت شود
 
 > از داده‌های آزمایشی و فایل‌های موقت استفاده کنید. برای آزمون Import/Restore، پیش از شروع از داده‌های فعلی نسخهٔ پشتیبان تهیه کنید.
+
+### شواهد تست خودکار
+
+- Workflow: [Quality checks — Run #363](https://github.com/alfamaniya/Editor-html-css-js/actions/runs/48956318343)
+- تاریخ: 2026-12-12
+- محیط: GitHub Actions / Ubuntu / Chromium / Node.js 26
+- نتیجه: **PASS — 5/5 تست Playwright**
+- سناریوهای پوشش‌داده‌شده: بارگذاری Workspace، Preview، Focus Trap و Escape در Word Tree، ایجاد فایل در File Manager، تغییر زبان و جهت نوشتار.
+- آزمون‌های دستی BR-001 تا BR-008 و بررسی صفحه‌خوان همچنان **NOT RUN** هستند؛ موفقیت تست E2E جایگزین آن‌ها نیست.
 
 ### سناریوها
 
@@ -37,13 +47,23 @@
 
 ### Execution metadata
 
-- Current status for all scenarios: **NOT RUN**
+- Manual scenario status: **NOT RUN**
+- Automated E2E status: **PASS — 5/5** (evidence above)
 - Execution date: Not recorded
 - Browser and version: Not recorded
 - Operating system: Not recorded
 - Tested commit: Record when browser execution becomes available
 
 > Use disposable test data and temporary files. Back up existing data before testing Import/Restore.
+
+### Automated test evidence
+
+- Workflow: [Quality checks — Run #363](https://github.com/alfamaniya/Editor-html-css-js/actions/runs/48956318343)
+- Date: 2026-12-12
+- Environment: GitHub Actions / Ubuntu / Chromium / Node.js 26
+- Result: **PASS — 5/5 Playwright tests**
+- Covered scenarios: workspace startup, Preview, Word Tree focus trap and Escape, File Manager file creation, language and text-direction switching.
+- Manual scenarios BR-001 to BR-008 and screen-reader verification remain **NOT RUN**; E2E success does not replace them.
 
 ### Scenarios
 

@@ -58,7 +58,6 @@ test('creates a file through the File Manager', async ({ page }) => {
 
 test('switches the interface language and text direction', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'ltr');
@@ -66,6 +65,12 @@ test('switches the interface language and text direction', async ({ page }) => {
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'rtl');
+
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'ltr');
 });
 
 test('defaults to English LTR and localizes settings, backup, and Word Tree content', async ({ page }) => {

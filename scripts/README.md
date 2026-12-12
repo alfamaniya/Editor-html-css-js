@@ -24,7 +24,16 @@ npm test
 | `check-preview-messages.mjs` | قرارداد پیام‌های نسخه‌دار Preview |
 | `check-workflow-security.mjs` | Pin کامل SHA برای Actions، نسخهٔ Node و حداقل مجوزها |
 
-تست‌های ایستا یا شبیه‌سازی‌شده جایگزین بررسی واقعی مرورگر، صفحه‌خوان یا اجرای Workflow در GitHub Actions نیستند. نتیجهٔ هر تست باید با وضعیت واقعی اجرا گزارش شود.
+### تست واقعی مرورگر با Playwright
+
+```bash
+npx playwright install chromium
+npm run test:browser
+```
+
+در CI لینوکس، مرورگر و وابستگی‌های سیستمی با `npx playwright install --with-deps chromium` نصب می‌شوند. پیکربندی در `playwright.config.mjs` و تست‌ها در `tests/browser/` قرار دارند؛ سرور ایستای مخصوص تست در `serve-browser-tests.mjs` است.
+
+تست‌های ایستا یا شبیه‌سازی‌شده جایگزین بررسی واقعی صفحه‌خوان نیستند. نتیجهٔ هر تست باید با وضعیت واقعی اجرا گزارش شود.
 
 ## English
 
@@ -50,4 +59,13 @@ npm test
 | `check-preview-messages.mjs` | Versioned Preview message contract |
 | `check-workflow-security.mjs` | Full-SHA Action pins, Node version, and least-privilege permissions |
 
-Static and simulated checks do not replace real-browser, screen-reader, or GitHub Actions workflow verification. Report each result according to its actual execution status.
+### Real browser tests with Playwright
+
+```bash
+npx playwright install chromium
+npm run test:browser
+```
+
+On Linux CI, install the browser and system dependencies with `npx playwright install --with-deps chromium`. Configuration lives in `playwright.config.mjs`, tests in `tests/browser/`, and the test-only static server in `serve-browser-tests.mjs`.
+
+Static and simulated checks do not replace screen-reader verification. Report each result according to its actual execution status.

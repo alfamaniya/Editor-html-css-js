@@ -49,7 +49,7 @@ const requiredPairs = [
     ['بازگشت (Ctrl+Z)', 'Undo (Ctrl+Z)'],
     ['انجام دوباره (Ctrl+Y)', 'Redo (Ctrl+Y)'],
     ['جست‌وجوی فایل‌ها…', 'Search files…'],
-    ['درج سریع قطعه‌کدهای پرکاربرد', 'Popular code quick inserts']
+    ['درج سریع قطعه‌کدهای پرکاربرد', 'Popular code quick inserts'],
     ['کد فعلی', 'current code'],
     ['شناسهٔ آیتم پیش‌فرض', 'Default item ID'],
     ['ویرایشگر HTML/CSS/JavaScript', 'HTML/CSS/JavaScript Editor']
@@ -69,9 +69,9 @@ const auditedSources = [
 
 for (const file of auditedSources) {
     const source = readFileSync(file, 'utf8');
-    const literals = [...source.matchAll(/(['"`])((?:\\.|(?!\\1)[\\s\\S]){0,500}?)\\1/g)]
+    const literals = [...source.matchAll(/(['"\x60])((?:\\.|(?!\1)[\s\S]){0,500}?)\1/g)]
         .map(match => match[2])
-        .filter(value => /[\\u0600-\\u06FF]/.test(value))
+        .filter(value => /[\u0600-\u06FF]/.test(value))
         // Concatenation fragments and static HTML templates are validated by requiredPairs/browser tests.
         .filter(value => value === value.trim() && !/[<>]/.test(value) &&
             !value.startsWith('»') && !value.endsWith('«') && value !== '،');

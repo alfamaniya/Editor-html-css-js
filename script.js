@@ -3774,7 +3774,7 @@
                 textarea.focus();
                 textarea.setSelectionRange(safeStart, safeEnd);
                 const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight) || 20;
-                const lineNumber = textarea.value.slice(0, safeStart).split('\\n').length;
+                const lineNumber = textarea.value.slice(0, safeStart).split('\n').length;
                 textarea.scrollTop = Math.max(0, (lineNumber - 2) * lineHeight);
                 editor.syncScroll();
                 return true;

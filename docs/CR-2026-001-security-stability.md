@@ -208,6 +208,15 @@
 - [ ] اجرای تست خودکار و بررسی دستی Preview — هنوز اجرا نشده؛ محدودیت دسترسی شبکه مانع اجرای محلی است
 - تصمیم فنی: درخواست ذخیره حفظ شد تا میان‌بر Ctrl/Cmd+S هنگام فوکوس Preview کار کند؛ این پیام فقط `saveCode()` را روی محتوای فعلی ویرایشگر اجرا می‌کند و نباید مرز امنیتی مستقل تلقی شود.
 
+### وضعیت اجرای CR-001-D
+- [x] بررسی چرخهٔ پشتیبانی Node.js؛ نسخهٔ 26 در تاریخ اجرای این CR شاخهٔ Active LTS است.
+- [x] ارتقای Workflow کنترل کیفیت به Node.js 26 و pin کردن `actions/checkout` و `actions/setup-node` با SHA کامل
+- [x] ارتقای Workflow تحویل ایمیل به Node.js 26 و pin کردن Checkout، Setup Node، Upload/Download Artifact و Send Mail با SHA کامل
+- [ ] تکمیل pin و ارتقای Workflow انتشار Pages
+- [ ] بررسی نهایی مجوزهای حداقلی و اجرای CI/Workflowها
+- مانع تأیید: نسخهٔ فعلی Deploy Pages برای دریافت Artifact به مجوز `actions: read` نیاز دارد؛ افزودن این permission به Workflow یک تغییر مجوز GitHub است و طبق قواعد پروژه به تأیید جداگانه نیاز دارد.
+- وضعیت تست: Workflowها هنوز اجرا نشده‌اند؛ هیچ ایمیلی ارسال و هیچ انتشار Pages انجام نشده است.
+
 ### اصلاح دقت ممیزی
 در بازبینی مجدد سورس فعلی، ادعای قبلی دربارهٔ نبود کامل محافظت از کلیدهای رزروشده در Backup/Restore تأیید نشد: تابع `safeKey()` و بررسی ساختار تو در تو وجود دارند. یافتهٔ CR-001-A محدودتر است و مشخصاً به ترکیب اعتبارسنجی `bank.target` با مسیر `cssValues.<property>` مربوط می‌شود. همچنین برای Word Tree، بازگرداندن فوکوس و Escape وجود دارد؛ مسئلهٔ ثبت‌شده صرفاً نبود چرخهٔ صریح Tab/Shift+Tab است.
 
@@ -425,6 +434,15 @@ Reduce malformed-import data corruption risks, improve modal keyboard accessibil
 - [x] Document opaque-origin limitations and that user JavaScript can directly call `parent.postMessage`
 - [ ] Run automated checks and manually verify Preview — not yet run; network access prevented local execution
 - Technical decision: retain the save request to preserve Ctrl/Cmd+S while Preview has focus; it only invokes `saveCode()` for the current editor contents and is not an independent security boundary.
+
+### CR-001-D implementation status
+- [x] Review the Node.js support lifecycle; Node.js 26 is the Active LTS line at the time of this CR.
+- [x] Upgrade the quality-check workflow to Node.js 26 and pin `actions/checkout` and `actions/setup-node` to full commit SHAs
+- [x] Upgrade the email-delivery workflow to Node.js 26 and pin Checkout, Setup Node, Upload/Download Artifact, and Send Mail to full commit SHAs
+- [ ] Complete pinning/upgrading the GitHub Pages deployment workflow
+- [ ] Finalize least-privilege permissions and run CI/workflows
+- Approval blocker: the current Deploy Pages version requires `actions: read` to retrieve the artifact; adding this workflow permission is a GitHub permission change and requires separate approval under the project rules.
+- Test status: workflows have not been run; no email was sent and no Pages deployment was performed.
 
 ### Audit precision note
 A previous broad concern about missing reserved-key protection in Backup/Restore was not confirmed: the current source includes `safeKey()` and recursive structure checks. CR-001-A is narrower and concerns the combination of `bank.target` validation and the `cssValues.<property>` write path. Word Tree already restores focus and handles Escape; the recorded gap is specifically the missing explicit Tab/Shift+Tab cycle.

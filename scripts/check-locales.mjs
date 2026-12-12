@@ -42,6 +42,7 @@ const requiredPairs = [
     ['{count} مورد قابل انتخاب · {branches} شاخه', '{count} clickable entries · {branches} branches'],
     ['دسته‌بندی', 'Category'],
     ['کلمه', 'Word'],
+    ['بستن درخت واژگان', 'Close Word Tree'],
     ['کد فعلی', 'current code'],
     ['شناسهٔ آیتم پیش‌فرض', 'Default item ID'],
     ['ویرایشگر HTML/CSS/JavaScript', 'HTML/CSS/JavaScript Editor']

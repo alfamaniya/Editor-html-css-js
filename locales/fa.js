@@ -673,5 +673,6 @@
     "Code font size": "اندازه قلم کد",
     "Preview delay": "وقفه پیش‌نمایش",
 
+    "Close Word Tree": "بستن درخت واژگان",
   };
 }());

@@ -10,7 +10,7 @@ function init(){
     var status=document.getElementById('elementInspectorStatus');
     var frame=document.getElementById('output');
     if(!toggle || !panel || !frame || !window.ElementInspectorSourceResolver || !window.EditorVEditorAPI) return;
-    var enabled=false,selected=null,lastHover='';
+    var enabled=false,selected=null,lastHover='',refreshPending=false;
     function t(value){return window.ProjectI18n&&window.ProjectI18n.t?window.ProjectI18n.t(value):value;}
     function exact(value,keys){
         if(!value || typeof value!=='object' || Array.isArray(value)) return false;
@@ -70,6 +70,11 @@ function init(){
         renderResults('html',results.html);renderResults('css',results.css);renderResults('js',results.js);
         status.textContent=t('Source changed; matches refreshed.');
     }
+    function scheduleResultsRefresh(){
+        if(refreshPending) return;
+        refreshPending=true;
+        requestAnimationFrame(function(){refreshPending=false;refreshResults();});
+    }
     function renderSelection(descriptor){
         selected=descriptor;
         var label=descriptor.tag.toLowerCase();
@@ -109,7 +114,7 @@ function init(){
         if(enabled){event.preventDefault();setMode(false);toggle.focus();}
         else if(!panel.hidden){panel.hidden=true;toggle.focus();}
     });
-    window.addEventListener('editor:sourcechange',refreshResults);
+    window.addEventListener('editor:sourcechange',scheduleResultsRefresh);
     window.addEventListener('message',function(event){
         if(event.source!==frame.contentWindow)return;
         handle(event.data);

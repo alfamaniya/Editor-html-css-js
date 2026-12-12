@@ -1,19 +1,42 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+const dictionaries = {};
 for (const file of ['locales/en.js', 'locales/fa.js']) {
     const source = readFileSync(file, 'utf8');
     const keys = new Set();
     const duplicates = [];
-    for (const [index, line] of source.split(/\r?\n/).entries()) {
-        const match = line.match(/^\s*"((?:[^"\\]|\\.)+)"\s*:/);
+    for (const [index, line] of source.split(/\\r?\\n/).entries()) {
+        const match = line.match(/^\\s*"((?:[^"\\\\]|\\\\.)+)"\\s*:/);
         if (!match) continue;
-        const key = match[1];
+        const key = JSON.parse('"'+match[1]+'"');
         if (keys.has(key)) duplicates.push({ key, line: index + 1 });
         keys.add(key);
     }
     assert.deepEqual(duplicates, [], file + ' contains duplicate translation keys: ' +
         duplicates.map(item => item.key + ' (line ' + item.line + ')').join(', '));
+    dictionaries[file] = keys;
 }
 
-console.log('Locale files contain no duplicate translation keys.');
+const requiredPairs = [
+    ['بستن پنجره مدیریت فهرست درج سریع', 'Close quick-insert manager'],
+    ['ویرایش آیتم {name}', 'Edit item {name}'],
+    ['حذف آیتم {name}', 'Delete item {name}'],
+    ['پیش‌نمایش با درخواست دستی به‌روزرسانی شد.', 'Preview updated manually.'],
+    ['ذخیره‌سازی خودکار خاموش است؛ برای ثبت تغییرات از دکمهٔ ذخیره استفاده کنید.', 'Automatic saving is off. Use the Save button to keep your changes.'],
+    ['بانک «{key}»', 'Bank “{key}”'],
+    ['ساختار فایل شمارهٔ {index} معتبر نیست.', 'The structure of file {index} is invalid.'],
+    ['فایل پشتیبان ساخته شد و درخواست دانلود آن ارسال شد. فایل را در محل امن نگهداری کنید.', 'Backup created and download requested. Store the file somewhere safe.'],
+    ['بانک‌های سفارشی ({count})', 'Custom banks ({count})'],
+    ['حذف بانک «{name}» و {count} کلمهٔ آن؟ این کلمات از پیشنهادهای فعال نیز حذف می‌شوند.', 'Delete bank “{name}” and its {count} words? These words will also be removed from active suggestions.'],
+    ['حذف دسته‌بندی «{name}» و {count} کلمهٔ مستقیم آن؟ {banks} بانک سفارشی به این دسته متصل‌اند و به منبع پیش‌فرض زبانشان منتقل می‌شوند.', 'Delete category “{name}” and its {count} direct words? {banks} custom banks are linked to this category and will be moved to their language defaults.'],
+    ['تگ «{name}» بخشی از ساختار سند HTML است. {description} نمونهٔ زیر شکل پایهٔ استفاده از این تگ را نشان می‌دهد.', "The “{name}” tag is part of an HTML document's structure. {description} The following example shows the basic form of this tag."],
+    ['ویژگی CSS «{name}» بخشی از ظاهر یا چیدمان عنصر را کنترل می‌کند. {description} نمونه از مقادیر موجود در بانک پیشنهادهای پروژه ساخته شده است.', "The CSS property “{name}” controls part of an element's appearance or layout. {description} The example uses values from the project's suggestion bank."]
+];
+
+for (const [persian, english] of requiredPairs) {
+    assert.ok(dictionaries['locales/en.js'].has(persian), 'Missing English translation source key: ' + persian);
+    assert.ok(dictionaries['locales/fa.js'].has(english), 'Missing Persian translation source key: ' + english);
+}
+
+console.log('Locale dictionaries contain no duplicate keys and required feature translations are present.');

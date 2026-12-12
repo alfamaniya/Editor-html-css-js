@@ -66,3 +66,42 @@ test('switches the interface language and text direction', async ({ page }) => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 });
+
+test('defaults to English LTR and localizes settings, backup, and Word Tree content', async ({ page }) => {
+    await page.addInitScript(() => localStorage.removeItem('editor-v-language'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+
+    await page.locator('#btnSettings').click();
+    await expect(page.locator('#settingsTitle')).toHaveText('Application settings');
+    await page.locator('[data-settings-nav="settingsBackupRestoreCard"]').click();
+    await expect(page.locator('#settingsBackupRestoreTitle')).toHaveText('Backup and restore');
+    await expect(page.locator('#backupRestoreStatus')).toHaveText('Ready to create or restore a backup.');
+
+    await page.locator('#btnSettingsSaveReturn').click();
+    await page.locator('#toolbarSidebarOpen').click();
+    await page.locator('#btnWordTree').click();
+    await page.locator('#wordTreeContent .word-tree-leaf').first().click();
+    await expect(page.locator('#wordDetailDescription')).not.toContainText(/[\\u0600-\\u06FF]/);
+    await expect(page.locator('#wordDetailCode')).not.toBeEmpty();
+});
+
+test('Suggestion Manager follows the selected interface direction', async ({ page }) => {
+    await page.addInitScript(() => localStorage.removeItem('editor-v-language'));
+    await page.goto('/');
+    await page.locator('#btnSettings').click();
+    await page.locator('#btnSuggestionManager').click();
+
+    const manager = page.locator('#suggestionManagerModal');
+    await expect(manager).toBeVisible();
+    await expect(manager).toHaveAttribute('dir', 'ltr');
+
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(manager).toHaveAttribute('dir', 'rtl');
+
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(manager).toHaveAttribute('dir', 'ltr');
+});

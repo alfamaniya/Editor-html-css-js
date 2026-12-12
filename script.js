@@ -1655,9 +1655,10 @@
             const js = buildUniqueAssetCode(html,'js',jsFiles,libJs);
             const errorHook = forExport ? '' : [
                 '<script>',
-                'window.addEventListener("error",function(e){ parent.postMessage({editorError:true,message:String(e.message)},"*"); });',
-                'window.addEventListener("unhandledrejection",function(e){ var r=e.reason; parent.postMessage({editorError:true,message:"Promise: "+String(r&&r.message?r.message:r)},"*"); });',
-                'window.addEventListener("keydown",function(e){ if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="s"){ e.preventDefault(); parent.postMessage({editorSave:true},"*"); } });',
+                'function sendEditorMessage(type,message){ var payload={version:1,type:type}; if(typeof message==="string") payload.message=message.slice(0,2000); parent.postMessage(payload,"*"); }',
+                'window.addEventListener("error",function(e){ sendEditorMessage("editor:error",String(e.message||"Unknown error")); });',
+                'window.addEventListener("unhandledrejection",function(e){ var r=e.reason; var message; try { message=String(r&&r.message?r.message:r); } catch(error) { message="Unhandled promise rejection"; } sendEditorMessage("editor:error","Promise: "+message); });',
+                'window.addEventListener("keydown",function(e){ if(e.isTrusted&&(e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="s"){ e.preventDefault(); sendEditorMessage("editor:save"); } });',
                 '<\/script>'
             ].join('\n');
             const safeTitle = String(project.documentTitle || 'My Page')
@@ -1718,10 +1719,30 @@
             previewTimer = setTimeout(updatePreviewNow, previewDelayMs);
         }
 
+        function hasExactMessageKeys(message, expected) {
+            if (!message || typeof message !== 'object' || Array.isArray(message)) return false;
+            const keys = Object.keys(message);
+            return keys.length === expected.length && expected.every(function (key) {
+                return Object.prototype.hasOwnProperty.call(message, key);
+            });
+        }
+
         window.addEventListener('message', function (e) {
-            if (e.source !== outputFrame.contentWindow || !e.data) return;
-            if (e.data.editorError) showToast('JS error: ' + e.data.message, 'error');
-            if (e.data.editorSave) saveCode();
+            // The sandboxed srcdoc has an opaque origin; source identity and a strict schema are used instead of event.origin.
+            if (e.source !== outputFrame.contentWindow) return;
+            const message = e.data;
+            if (!message || typeof message !== 'object' || Array.isArray(message) || message.version !== 1) return;
+
+            if (message.type === 'editor:error') {
+                if (!hasExactMessageKeys(message, ['version', 'type', 'message']) || typeof message.message !== 'string') return;
+                const detail = message.message.trim().slice(0, 2000);
+                if (detail) showToast('JS error: ' + detail, 'error');
+                return;
+            }
+            if (message.type === 'editor:save') {
+                if (!hasExactMessageKeys(message, ['version', 'type'])) return;
+                saveCode();
+            }
         });
 
         // ==========================================

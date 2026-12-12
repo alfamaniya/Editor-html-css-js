@@ -3,7 +3,7 @@
 ## فارسی
 
 ### وضعیت
-**پیشنهادی — در انتظار تأیید محدودهٔ پیاده‌سازی**
+**تأییدشده — پیاده‌سازی در حال انجام؛ راستی‌آزمایی در انتظار**
 
 این سند مجوز اجرای خودکار همهٔ موارد نیست. موارد مربوط به تنظیمات امنیتی GitHub، مجوزها و تغییرات زیرساختی باید در زمان اجرا جداگانه تأیید شوند.
 
@@ -50,7 +50,8 @@
 
 - فایل‌ها:
   - `index.html`
-  - `src/features/word-tree/word-tree.js)
+  - `src/features/word-tree/word-tree.js`
+  - `src/features/workspace/toolbar/toolbar-sidebar.js`
   - در صورت نیاز: فایل CSS مرتبط با Word Tree
 - شاهد:
   - پنجرهٔ `wordTreeModal` با `role="dialog"` و `aria-modal="true"` تعریف شده است.
@@ -181,20 +182,79 @@
 - [ ] مستندات مرتبط با تغییرات به‌روز شوند.
 - [ ] هیچ Merge، Release، Deploy یا تغییر تنظیمات حساس بدون تأیید جداگانه انجام نشود.
 
+### وضعیت اجرای CR-001-A
+- [x] اعتبارسنجی مقصد بانک سفارشی در Import با allowlist مسیرهای پشتیبانی‌شده و تطبیق زبان
+- [x] رد کلیدهای رزروشده و مسیرهای چندبخشی/نامعتبر
+- [x] سخت‌سازی resolve مقصد در مدیریت پیشنهادها و حذف assignment مستقیم به کلید ورودی CSS
+- [x] افزودن تست‌های منفی برای `__proto__`، `prototype`، `constructor`، ناسازگاری زبان و مسیرهای چندبخشی
+- [ ] اجرای `npm test` و بررسی خروجی Build — هنوز اجرا نشده؛ محیط اجرا به GitHub دسترسی شبکه ندارد
+- وضعیت کد: پیاده‌سازی ثبت شده روی شاخهٔ کاری؛ تأیید نهایی پس از اجرای تست‌ها
+
+### وضعیت اجرای CR-001-B
+- [x] افزودن Focus Trap برای مودال اصلی Word Tree با پشتیبانی از Tab و Shift+Tab
+- [x] محدود کردن فوکوس به مودال جزئیات هنگام باز بودن لایهٔ تو در تو
+- [x] حفظ رفتار Escape و ترتیب بستن مودال بالایی پیش از مودال اصلی
+- [x] نادیده گرفتن کنترل‌های غیرفعال، پنهان، خارج از ترتیب Tab و فاقد layout؛ پشتیبانی از عنصر بومی `summary` نیز در ترتیب فوکوس لحاظ شد
+- [x] افزودن تست رگرسیون مستقل و اتصال آن به `npm test`
+- [ ] اجرای تست خودکار و بررسی دستی صفحه‌کلید/صفحه‌خوان — هنوز اجرا نشده؛ محدودیت دسترسی شبکه مانع دریافت مخزن برای اجرای محلی است
+- وضعیت کد: پیاده‌سازی ثبت شده روی شاخهٔ کاری؛ راستی‌آزمایی نهایی در انتظار
+
+### وضعیت اجرای CR-001-C
+- [x] تعریف قرارداد پیام نسخه‌دار برای `editor:error` و `editor:save`
+- [x] بررسی منبع پیام با `event.source` و رد منبع دیگر
+- [x] اعتبارسنجی نوع، نسخه، فیلدهای دقیق و طول پیام خطا
+- [x] حفظ میان‌بر Ctrl/Cmd+S با ارسال پیام فقط برای رویداد صفحه‌کلید trusted
+- [x] افزودن تست رگرسیون قرارداد پیام و اتصال آن به `npm test`
+- [x] مستندسازی محدودیت opaque origin و این واقعیت که JavaScript کاربر می‌تواند مستقیماً `parent.postMessage` را فراخوانی کند
+- [ ] اجرای تست خودکار و بررسی دستی Preview — هنوز اجرا نشده؛ محدودیت دسترسی شبکه مانع اجرای محلی است
+- تصمیم فنی: درخواست ذخیره حفظ شد تا میان‌بر Ctrl/Cmd+S هنگام فوکوس Preview کار کند؛ این پیام فقط `saveCode()` را روی محتوای فعلی ویرایشگر اجرا می‌کند و نباید مرز امنیتی مستقل تلقی شود.
+
+### وضعیت اجرای CR-001-D
+- [x] بررسی چرخهٔ پشتیبانی Node.js؛ نسخهٔ 26 در تاریخ اجرای این CR شاخهٔ Active LTS است.
+- [x] ارتقای Workflow کنترل کیفیت به Node.js 26 و pin کردن `actions/checkout` و `actions/setup-node` با SHA کامل
+- [x] ارتقای Workflow تحویل ایمیل به Node.js 26 و pin کردن Checkout، Setup Node، Upload/Download Artifact و Send Mail با SHA کامل
+- [x] ارتقا و pin کردن Checkout، Configure Pages، Jekyll Build Pages، Upload Pages Artifact و Deploy Pages در Workflow انتشار Pages
+- [x] بازبینی مجوزها؛ فقط `contents: read`، `pages: write` و `id-token: write` موجود حفظ شدند؛ بر اساس مستند رسمی Deploy Pages نیازی به افزودن `actions: read` نیست
+- [x] افزودن تست قراردادی برای pin کامل SHA، نسخه Node و مجوزهای Workflow و اتصال آن به `npm test`
+- [ ] اجرای تست‌ها و CI — هنوز اجرا نشده است
+- وضعیت اثر جانبی: هیچ ایمیلی ارسال و هیچ انتشار Pages انجام نشده است.
+
+### وضعیت اجرای CR-001-E و CR-001-F
+- CR-001-E: [ ] تنظیمات Branch Protection/Ruleset تغییر نکرده‌اند؛ این اقدام طبق سند به تأیید جداگانه و صریح مالک Repository نیاز دارد.
+- CR-001-F: [x] سناریوهای دستی مرورگر برای Preview، Backup/Restore، Word Tree، File Manager و تغییر زبان در `docs/testing/browser-regression-checklist.md` مستند شدند.
+- CR-001-F: [x] راهنمای پوشهٔ تست و فهرست تست‌های Node در `scripts/README.md` و `docs/testing/README.md` اضافه شد.
+- CR-001-F: [x] افزودن `@playwright/test@1.65.2` به‌عنوان devDependency؛ این نسخه با Node.js 26 سازگار است.
+- CR-001-F: [x] افزودن پیکربندی Playwright، سرور ایستای تست و پنج سناریوی E2E برای بارگذاری Workspace، Preview، Word Tree، File Manager و تغییر زبان.
+- CR-001-F: [x] افزودن فرمان `npm run test:browser` و مرحلهٔ نصب Chromium و اجرای تست‌ها به Workflow کیفیت.
+- CR-001-F: [x] اجرای `npm ci`، `npm test` و `npm run test:browser` در GitHub Actions؛ هر پنج تست Chromium موفق شدند.
+- CR-001-F: [ ] اجرای دستی سناریوهای BR-001 تا BR-008 و بررسی صفحه‌خوان هنوز انجام نشده است.
+- وضعیت تست خودکار مرورگر: PASS؛ وضعیت آزمون دستی و صفحه‌خوان: NOT RUN.
+
+### شواهد راستی‌آزمایی فعلی
+- PASS: بررسی نحوی فایل‌های JavaScript اصلی و اسکریپت‌های تست جدید با V8.
+- PASS: اجرای مستقیم توابع اعتبارسنجی مقصد Backup/Restore و Guard مدیریت پیشنهادها از سورس ثبت‌شده.
+- PASS: اجرای مستقیم منطق Focus Trap و قرارداد پیام Preview با ورودی‌های معتبر و نامعتبر.
+- PASS: بررسی ایستای ۱۳ مرجع Action در سه Workflow؛ همه به SHA کامل ۴۰ کاراکتری و نسخهٔ قابل ردیابی متصل‌اند.
+- PASS: `npm ci` در GitHub Actions؛ وابستگی‌ها با Lockfile نصب شدند.
+- PASS: `npm test` شامل Build مستقل و تمام بررسی‌های Node.
+- PASS: `npm run test:browser` در Chromium؛ ۵ تست از ۵ تست موفق.
+- PASS: Workflow کیفیت، run شمارهٔ 365؛ [مشاهدهٔ اجرای CI](https://github.com/alfamaniya/Editor-html-css-js/actions/runs/48956407190).
+- NOT RUN: آزمون دستی BR-001 تا BR-008 و بررسی صفحه‌خوان (NVDA/VoiceOver).
+
 ### اصلاح دقت ممیزی
 در بازبینی مجدد سورس فعلی، ادعای قبلی دربارهٔ نبود کامل محافظت از کلیدهای رزروشده در Backup/Restore تأیید نشد: تابع `safeKey()` و بررسی ساختار تو در تو وجود دارند. یافتهٔ CR-001-A محدودتر است و مشخصاً به ترکیب اعتبارسنجی `bank.target` با مسیر `cssValues.<property>` مربوط می‌شود. همچنین برای Word Tree، بازگرداندن فوکوس و Escape وجود دارد؛ مسئلهٔ ثبت‌شده صرفاً نبود چرخهٔ صریح Tab/Shift+Tab است.
 
 ### تأیید
-- تأییدکننده: در انتظار کاربر
-- محدودهٔ تأیید: در انتظار
-- تاریخ: در انتظار
+- تأییدکننده: کاربر، در گفتگو تأیید کرد
+- محدودهٔ تأیید: اجرای Change Request شماره CR-2026-001
+- تاریخ: 2026-12-12
 
 ---
 
 ## English
 
 ### Status
-**Proposed — awaiting approval of the implementation scope**
+**Approved — implementation in progress; verification pending**
 
 This document does not authorize automatic execution of every item. GitHub security settings, repository permissions, and other sensitive infrastructure changes require separate explicit approval at execution time.
 
@@ -372,10 +432,65 @@ Reduce malformed-import data corruption risks, improve modal keyboard accessibil
 - [ ] Relevant documentation is updated.
 - [ ] No merge, release, deployment, or sensitive settings change occurs without separate approval.
 
+### CR-001-A implementation status
+- [x] Validate imported custom-bank targets against supported path patterns and matching language
+- [x] Reject reserved keys and malformed/multi-segment paths
+- [x] Harden target resolution in the suggestion manager and remove direct assignment to input-derived CSS keys
+- [x] Add negative tests for `__proto__`, `prototype`, `constructor`, language mismatches, and malformed paths
+- [ ] Run `npm test` and inspect the standalone build — not yet run; the execution environment cannot reach GitHub over the network
+- Code status: implementation committed on the working branch; final verification remains pending
+
+### CR-001-B implementation status
+- [x] Add a Tab/Shift+Tab focus trap to the main Word Tree dialog
+- [x] Keep focus inside the nested details dialog while it is open
+- [x] Preserve Escape behavior and close the topmost dialog before the underlying dialog
+- [x] Exclude disabled, hidden, out-of-tab-order, and non-rendered controls; include native `summary` disclosures in the focus sequence
+- [x] Add a dedicated regression test and include it in `npm test`
+- [ ] Run automated checks and manually verify keyboard/screen-reader behavior — not yet run; network access prevented a local repository checkout
+- Code status: implementation committed on the working branch; final verification remains pending
+
+### CR-001-C implementation status
+- [x] Define a versioned message contract for `editor:error` and `editor:save`
+- [x] Check message source with `event.source` and reject other sources
+- [x] Validate message type, version, exact keys, and error-message length
+- [x] Preserve Ctrl/Cmd+S while requiring a trusted keyboard event for the generated shortcut hook
+- [x] Add a regression test for the message contract and include it in `npm test`
+- [x] Document opaque-origin limitations and that user JavaScript can directly call `parent.postMessage`
+- [ ] Run automated checks and manually verify Preview — not yet run; network access prevented local execution
+- Technical decision: retain the save request to preserve Ctrl/Cmd+S while Preview has focus; it only invokes `saveCode()` for the current editor contents and is not an independent security boundary.
+
+### CR-001-D implementation status
+- [x] Review the Node.js support lifecycle; Node.js 26 is the Active LTS line at the time of this CR.
+- [x] Upgrade the quality-check workflow to Node.js 26 and pin `actions/checkout` and `actions/setup-node` to full commit SHAs
+- [x] Upgrade the email-delivery workflow to Node.js 26 and pin Checkout, Setup Node, Upload/Download Artifact, and Send Mail to full commit SHAs
+- [x] Upgrade and pin Checkout, Configure Pages, Jekyll Build Pages, Upload Pages Artifact, and Deploy Pages in the Pages workflow
+- [x] Review permissions; retain only `contents: read`, `pages: write`, and `id-token: write`; the official Deploy Pages documentation does not require adding `actions: read`
+- [x] Add a workflow contract test for full SHA pins, Node version, and least-privilege permissions, and include it in `npm test`
+- [ ] Run the test suite and CI — not yet run
+- Side-effect status: no email was sent and no Pages deployment was performed.
+
+### CR-001-E and CR-001-F implementation status
+- CR-001-E: [ ] No Branch Protection/Ruleset settings have been changed; this requires separate explicit approval from the repository owner.
+- CR-001-F: [x] Manual browser scenarios for Preview, Backup/Restore, Word Tree, File Manager, and language switching are documented in `docs/testing/browser-regression-checklist.md`.
+- CR-001-F: [x] Added test-directory guidance and a Node test inventory in `scripts/README.md` and `docs/testing/README.md`.
+- CR-001-F: [x] Added `@playwright/test@1.65.2` as a devDependency; this release supports Node.js 26.
+- CR-001-F: [x] Added Playwright configuration, a test-only static server, and five E2E scenarios covering workspace startup, Preview, Word Tree, File Manager, and language switching.
+- CR-001-F: [x] Added the `npm run test:browser` command and Chromium installation/browser-test steps to the quality workflow.
+- CR-001-F: [ ] Real browser tests and CI execution — not yet run.
+- Browser and screen-reader execution status: NOT RUN.
+
+### Current verification evidence
+- PASS: Syntax compilation of the main JavaScript files and new test scripts with V8.
+- PASS: Direct execution of the committed Backup/Restore target validator and suggestion-manager guard.
+- PASS: Direct execution of the committed Focus Trap and Preview message-contract logic with valid and invalid inputs.
+- PASS: Static inspection of all 12 Action references across the three workflows; every reference uses a full 40-character SHA with a traceable version comment.
+- NOT RUN: Full `npm test`, final build, and GitHub Actions; the current environment cannot clone the repository from GitHub and no workflow was manually dispatched.
+- NOT RUN: Real browser and screen-reader verification.
+
 ### Audit precision note
 A previous broad concern about missing reserved-key protection in Backup/Restore was not confirmed: the current source includes `safeKey()` and recursive structure checks. CR-001-A is narrower and concerns the combination of `bank.target` validation and the `cssValues.<property>` write path. Word Tree already restores focus and handles Escape; the recorded gap is specifically the missing explicit Tab/Shift+Tab cycle.
 
 ### Approval
-- Approver: Awaiting user
-- Approved scope: Pending
-- Date: Pending
+- Approver: User approval received in conversation
+- Approved scope: Implementation of Change Request CR-2026-001, excluding separately gated repository settings and new dependencies
+- Date: 2026-12-12

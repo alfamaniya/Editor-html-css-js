@@ -11,7 +11,7 @@
 |---|---:|---:|---|---|
 | `index.html` | 753 | 65,652 | `21a0512e52dc7b761efb066d40450387804a54b9` | ساختار صفحه، پنل‌ها، تب‌ها، پیش‌نمایش و اتصال منابع |
 | `style.css` | 2,074 | 75,257 | `aa83280a5cd255c211aa299dc441485e8b082338` | استایل عمومی، editor overlay، پنل‌ها، layout و responsive |
-| `script.js` | 3,751 | 205,809 | `82ccbfa464b39868561cbfaf3a12f1adf2b0cd70` | مدل پروژه، فایل‌منیجر، libraries، paste/import، preview، editor commands، autocomplete، color picker و search |
+| `script.js` | 3,772 | 207,148 | `197cf9e2373bdf44cfbf37fbb1c5da39830f940c` | مدل پروژه، فایل‌منیجر، libraries، paste/import، preview، editor commands، autocomplete، color picker و search |
 
 ## وضعیت معماری واقعی
 
@@ -59,6 +59,17 @@
 4. افزودن تست برای هر قرارداد بین ماژول‌ها.
 5. بازسازی standalone از روی manifest به‌روز و بررسی تطابق کامل منابع.
 6. به‌روزرسانی README، این سند و درخت مخزن در هر تغییر ساختاری.
+
+## قرارداد امنیتی Preview و iframe
+
+- پیش‌نمایش از `iframe.srcdoc` و sandbox با مجوزهای `allow-scripts allow-modals allow-forms allow-popups` استفاده می‌کند؛ `allow-same-origin` فعال نیست و محتوای frame دارای opaque origin است.
+- به همین دلیل، `event.origin` معیار قابل اتکایی برای شناسایی پیام این frame نیست. صفحهٔ اصلی ابتدا `event.source === outputFrame.contentWindow` را بررسی می‌کند و سپس فقط پیام‌های نسخهٔ ۱ با ساختار دقیق را می‌پذیرد.
+- قرارداد مجاز:
+  - `{ version: 1, type: "editor:error", message: string }`؛ متن خطا پس از trim حداکثر ۲۰۰۰ نویسه است.
+  - `{ version: 1, type: "editor:save" }`؛ فقط درخواست ذخیرهٔ محتوای فعلی ویرایشگر را فعال می‌کند.
+- فیلد اضافه، نوع ناشناخته، نسخهٔ نامعتبر، پیام از منبع دیگر و payload با نوع دادهٔ نادرست نادیده گرفته می‌شود.
+- میان‌بر Ctrl/Cmd+S در Preview فقط برای رویداد صفحه‌کلید trusted پیام می‌فرستد. با این حال، JavaScript دلخواه کاربر در همان realm اجرا می‌شود و همچنان می‌تواند مستقیماً `parent.postMessage` را فراخوانی کند؛ بنابراین schema یک محدودکنندهٔ سطح پیام است، نه احراز هویت فرستنده یا تضمین جداسازی کامل.
+- Preview محیط اجرای کد کاربر است؛ کد مخربِ نوشته‌شده یا واردشده توسط خود کاربر در محدودهٔ اختیار Preview قرار دارد. این سازوکار نباید به‌عنوان sandbox امنیتی کامل برای اجرای کد غیرقابل‌اعتماد معرفی شود.
 
 ## دقت و محدودیت
 

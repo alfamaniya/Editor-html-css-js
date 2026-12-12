@@ -559,9 +559,47 @@
     $('wordTreeCollapse').addEventListener('click', function () { expandAll = false; renderTree(); });
     treeModal.addEventListener('click', function (event) { if (event.target === treeModal) closeTree(); });
     detailModal.addEventListener('click', function (event) { if (event.target === detailModal) closeDetails(); });
+    function getFocusableElements(container) {
+        const selector = 'a[href], area[href], input:not([type="hidden"]), select, textarea, button, summary, iframe, object, embed, [contenteditable="true"], [tabindex]';
+        return Array.prototype.slice.call(container.querySelectorAll(selector)).filter(function (element) {
+            return !element.disabled &&
+                element.getAttribute('aria-hidden') !== 'true' &&
+                !element.closest('[hidden], [inert], [aria-hidden="true"]') &&
+                element.tabIndex >= 0 &&
+                element.getClientRects().length > 0;
+        });
+    }
+
     document.addEventListener('keydown', function (event) {
-        if (event.key !== 'Escape') return;
-        if (!detailModal.hidden) { event.stopPropagation(); closeDetails(); }
-        else if (!treeModal.hidden) { event.stopPropagation(); closeTree(); }
+        const activeModal = !detailModal.hidden ? detailModal : !treeModal.hidden ? treeModal : null;
+        if (!activeModal) return;
+
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            if (activeModal === detailModal) closeDetails();
+            else closeTree();
+            return;
+        }
+        if (event.key !== 'Tab') return;
+
+        const focusable = getFocusableElements(activeModal);
+        if (!focusable.length) {
+            event.preventDefault();
+            return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const focusIsOutside = !activeModal.contains(document.activeElement);
+
+        if (event.shiftKey && (document.activeElement === first || focusIsOutside)) {
+            event.preventDefault();
+            event.stopPropagation();
+            last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || focusIsOutside)) {
+            event.preventDefault();
+            event.stopPropagation();
+            first.focus();
+        }
     });
 })();

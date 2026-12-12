@@ -6,7 +6,7 @@
 
 ## ساختار مخزن
 
-درخت زیر از ساختار واقعی شاخه `main` تولید شده است. فایل‌های `.gitkeep` و گزارش ممیزی نیز نمایش داده شده‌اند.
+درخت زیر ساختار شاخهٔ جاری Change Request را نشان می‌دهد. فایل‌های `.gitkeep` و ابزارهای تست نیز نمایش داده شده‌اند.
 
 ```text
 Editor-html-css-js/
@@ -19,22 +19,28 @@ Editor-html-css-js/
 ├── README.md
 ├── REPOSITORY_AUDIT.txt
 ├── docs
+│   ├── CR-2026-001-security-stability.md
 │   ├── architecture
 │   │   ├── .gitkeep
 │   │   ├── main-files-audit.md
 │   │   └── ui-sections-structure.md
-│   └── suggestions
-│       └── tree-world-suggestion.md
+│   ├── suggestions
+│   │   └── tree-world-suggestion.md
+│   └── testing
+│       ├── README.md
+│       └── browser-regression-checklist.md
 ├── index.html
 ├── locales
 │   ├── en.js
 │   └── fa.js
 ├── package-lock.json
 ├── package.json
+├── playwright.config.mjs
 ├── script.js
 ├── scripts
 │   ├── build
 │   │   └── .gitkeep
+│   ├── README.md
 │   ├── build-test-editor.mjs
 │   ├── check-backup-restore.mjs
 │   ├── check-color-picker.mjs
@@ -43,12 +49,20 @@ Editor-html-css-js/
 │   ├── check-index-integrity.mjs
 │   ├── check-layout-responsive.mjs
 │   ├── check-locales.mjs
+│   ├── check-preview-messages.mjs
 │   ├── check-settings-button-placement.mjs
 │   ├── check-settings-dialog-keyboard.mjs
 │   ├── check-standalone-editor.mjs
+│   ├── check-word-tree-keyboard.mjs
+│   ├── check-workflow-security.mjs
 │   ├── checks
 │   │   └── .gitkeep
-│   └── run-checks.mjs
+│   ├── run-checks.mjs
+│   └── serve-browser-tests.mjs
+├── tests
+│   └── browser
+│       ├── README.md
+│       └── app.spec.mjs
 ├── src
 │   ├── app
 │   │   └── .gitkeep
@@ -140,19 +154,26 @@ Editor-html-css-js/
 
 ## نصب و فرمان‌ها
 
-پیش‌نیاز: Node.js و npm.
+پیش‌نیاز: Node.js 26 و npm. Playwright فقط وابستگی توسعه‌ای است و در Runtime محصول بارگذاری نمی‌شود.
 
 ```bash
-npm install
+npm ci
 npm test
+npx playwright install chromium
+npm run test:browser
 ```
 
 | فرمان | عملکرد |
 |---|---|
-| `npm test` | ساخت خروجی مستقل و اجرای همهٔ بررسی‌های کیفیت |
+| `npm test` | ساخت خروجی مستقل و اجرای بررسی‌های کیفیت و تست‌های Node |
+| `npm run test:browser` | اجرای تست‌های End-to-End با Playwright در Chromium |
 | `npm run check:index` | بررسی یکپارچگی `index.html` |
 | `npm run build:main` | تولید خروجی مستقل با اسکریپت `build-test-editor.mjs` |
 | `npm run check:main` | اعتبارسنجی خروجی مستقل |
+
+## تست‌های مرورگر
+
+تست‌های واقعی مرورگر در `tests/browser/` قرار دارند. راهنمای اجرا و پوشش فعلی در [tests/browser/README.md](tests/browser/README.md) آمده است. اجرای محلی به نصب Chromium با Playwright نیاز دارد؛ CI این مرحله را خودکار انجام می‌دهد.
 
 ## ساخت خروجی مستقل
 

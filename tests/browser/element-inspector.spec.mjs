@@ -19,6 +19,7 @@ test('Element Inspector resolves CSS selectors and navigates to the matching sou
     await page.getByRole('textbox', { name: 'Editor html' }).fill('<link rel="stylesheet" href="style.css"><div id="inspector-css-target" class="card">Card</div>');
     await page.locator('#tab-css').click();
     await page.getByRole('textbox', { name: 'Editor css' }).fill('#inspector-css-target { color: rgb(255, 0, 0); }');
+    await expect(page.frameLocator('#output').locator('#inspector-css-target')).toHaveCSS('color', 'rgb(255, 0, 0)');
     await page.locator('#elementInspectorToggle').click();
     await page.frameLocator('#output').locator('#inspector-css-target').click();
     const result = page.locator('#elementInspectorCSSResults').getByRole('button').first();

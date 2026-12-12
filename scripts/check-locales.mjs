@@ -55,7 +55,9 @@ const requiredPairs = [
     ['ویرایشگر HTML/CSS/JavaScript', 'HTML/CSS/JavaScript Editor'],
     ['ذخیره‌سازی و بازگردانی خودکار کامل نشد. وضعیت داده‌ها را بررسی کنید؛ تضمین بازگشت وجود ندارد.', 'Automatic storage and rollback did not complete. Check the data state; rollback cannot be guaranteed.'],
     ['ذخیره‌سازی انجام نشد؛ تغییرات ناقص بازگردانده شدند و داده‌های قبلی حفظ شدند. {details}', 'Saving failed. Partial changes were rolled back and previous data was preserved. {details}'],
-    ['ادغام برای بخش «{name}» پشتیبانی نمی‌شود.', 'Merge is not supported for section “{name}”.']
+    ['ادغام برای بخش «{name}» پشتیبانی نمی‌شود.', 'Merge is not supported for section “{name}”.'],
+    ['این بخش‌ها جایگزین داده‌های فعلی می‌شوند: {summary}. تهیهٔ نسخهٔ پشتیبان پیش از بازیابی ناموفق بود ({reason}). در صورت ادامه، فایل پشتیبان قبلی در دسترس نخواهد بود و بازگشت پس از بسته‌شدن یا خرابی مرورگر تضمین نمی‌شود. ادامه می‌دهید؟', 'These sections will replace current data: {summary}. The pre-restore backup failed ({reason}). If you continue, the previous backup will not be available and recovery after closing or a browser failure is not guaranteed. Continue?'],
+    ['داده‌ها با این بخش‌ها ادغام می‌شوند: {summary}. در تعارض شناسه یا عنوان، دادهٔ فعلی حفظ می‌شود و مورد تکراری وارد نمی‌شود. ادامه می‌دهید؟', 'Data will be merged for these sections: {summary}. Existing data takes precedence when IDs or titles conflict. Continue?']
 ];
 
 for (const [persian, english] of requiredPairs) {
@@ -76,7 +78,12 @@ const concatenationFragments = new Set([
     'ذخیره‌سازی انجام نشد؛ تغییرات ناقص بازگردانده شدند و داده‌های قبلی حفظ شدند. ',
     'خطای ناشناخته',
     'ادغام برای بخش «',
-    '» پشتیبانی نمی‌شود.'
+    '» پشتیبانی نمی‌شود.',
+    '. پیش از جایگزینی، درخواست دانلود یک فایل پشتیبان جداگانه از وضعیت فعلی همین بخش‌ها صادر می‌شود. مطمئن شوید مرورگر آن را ذخیره می‌کند.',
+    '. تهیهٔ نسخهٔ پشتیبان پیش از بازیابی ناموفق بود (',
+    '). در صورت ادامه، فایل پشتیبان قبلی در دسترس نخواهد بود و بازگشت پس از بسته‌شدن یا خرابی مرورگر تضمین نمی‌شود.',
+    '. در تعارض شناسه یا عنوان، دادهٔ فعلی حفظ می‌شود و مورد تکراری وارد نمی‌شود. ادامه می‌دهید؟',
+    '. پیش از ادامه، داده‌ها را بررسی کنید.'
 ]);
 
 for (const file of auditedSources) {

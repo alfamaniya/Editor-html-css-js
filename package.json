@@ -7,6 +7,10 @@
     "check:index": "node scripts/check-index-integrity.mjs",
     "check:main": "node scripts/check-standalone-editor.mjs",
     "build:main": "node scripts/build-test-editor.mjs",
-    "test": "node scripts/run-checks.mjs"
+    "test": "node scripts/run-checks.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
   }
 }

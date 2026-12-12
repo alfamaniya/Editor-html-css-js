@@ -80,6 +80,16 @@
         document.addEventListener('keydown', function (event) {
             if (!isOpen) return;
 
+            // A visible modal owns keyboard focus while it is open; do not let
+            // the background sidebar's focus trap or Escape handler compete.
+            const hasActiveModal = Array.from(document.querySelectorAll(
+                '[role="dialog"][aria-modal="true"]'
+            )).some(function (dialog) {
+                return !dialog.closest('[hidden], [inert], [aria-hidden="true"]') &&
+                    dialog.getClientRects().length > 0;
+            });
+            if (hasActiveModal) return;
+
             if (event.key === 'Escape') {
                 event.preventDefault();
                 setOpen(false, { focus: 'open' });

@@ -197,3 +197,8 @@ npm run check:main
 ## نکته دربارهٔ ساختار
 
 این درخت، فایل‌ها و مسیرهای ثبت‌شده در مخزن را نشان می‌دهد؛ پوشه‌هایی که فقط فایل `.gitkeep` دارند محل‌های رزروشده برای توسعهٔ بعدی هستند و لزوماً در حال حاضر ماژول اجرایی ندارند.
+
+
+## Element Inspector
+
+The Preview Element Inspector lets users pick an element, review approximate HTML/CSS/JavaScript source matches, and navigate to the related editor range. See [CR-2026-002](docs/CR-2026-002-element-inspector.md) and [feature documentation](src/features/element-inspector/README.md).

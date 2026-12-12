@@ -1,0 +1,22 @@
+#elementInspectorToggle{min-width:38px;min-height:36px;border:1px solid rgba(148,163,184,.55);border-radius:9px;padding:6px 10px;color:var(--text-primary,#e5e7eb);background:var(--panel-bg,#1f2937);font:inherit;font-size:12px;cursor:pointer}
+#elementInspectorToggle[aria-pressed="true"]{color:#fff;border-color:#2563eb;background:#1d4ed8}
+#elementInspectorToggle:focus-visible,#elementInspectorPanel button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+#elementInspectorPanel{position:fixed;z-index:4500;inset-inline-end:14px;bottom:14px;width:min(410px,calc(100vw - 28px));max-height:min(72vh,680px);display:flex;flex-direction:column;overflow:hidden;color:#e5e7eb;background:#111827;border:1px solid #475569;border-radius:14px;box-shadow:0 16px 48px rgba(0,0,0,.38);direction:inherit}
+#elementInspectorPanel[hidden]{display:none}
+.ei-header,.ei-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#1f2937}
+.ei-header h2{margin:0;font-size:14px}
+.ei-header button,.ei-footer button{min-height:32px;padding:5px 9px;color:inherit;background:#374151;border:1px solid #64748b;border-radius:7px;cursor:pointer}
+.ei-summary{padding:9px 12px;margin:0;color:#bfdbfe;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;border-bottom:1px solid #374151}
+.ei-status{padding:8px 12px;margin:0;color:#cbd5e1;font-size:12px;line-height:1.5}
+.ei-sections{min-height:0;overflow:auto;padding:0 12px 10px}
+.ei-section{padding:8px 0;border-top:1px solid #374151}
+.ei-section h3{margin:0 0 7px;font-size:12px;color:#93c5fd}
+.ei-results{display:grid;gap:6px;padding:0;margin:0;list-style:none}
+.ei-result{display:grid;width:100%;gap:3px;padding:8px;text-align:start;color:#e5e7eb;background:#1f2937;border:1px solid #475569;border-radius:8px;cursor:pointer}
+.ei-result:hover{border-color:#60a5fa;background:#26364c}
+.ei-result-title{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.ei-result-meta{font-size:11px;color:#cbd5e1;overflow-wrap:anywhere}
+.ei-empty{color:#94a3b8;font-size:12px;padding:5px 2px}
+.ei-footer{justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:700px){#elementInspectorPanel{inset-inline:8px;bottom:8px;width:auto;max-height:min(58vh,560px)}#elementInspectorToggle{padding-inline:7px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#elementInspectorPanel,#elementInspectorPanel *{scroll-behavior:auto!important}}

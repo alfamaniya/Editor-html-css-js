@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const htmlPath = resolve(root, 'index.html');
-const cssFiles = ['style.css', 'src/features/quick-insert/quick-insert.css', 'src/features/workspace/toolbar/toolbar-sidebar.css', 'src/features/workspace/file-manager/file-manager.css', 'src/features/workspace/search/search-header.css', 'src/features/settings/settings.css', 'src/features/suggestions/manager/suggestion-manager.css', 'src/features/backup-restore/backup-restore.css'];
+const cssFiles = ['style.css', 'src/features/quick-insert/quick-insert.css', 'src/features/workspace/toolbar/toolbar-sidebar.css', 'src/features/workspace/file-manager/file-manager.css', 'src/features/workspace/search/search-header.css', 'src/features/settings/settings.css', 'src/features/suggestions/manager/suggestion-manager.css', 'src/features/backup-restore/backup-restore.css', 'src/features/element-inspector/element-inspector.css'];
 const outputPath = resolve(root, 'index-test-etitor.html');
 const temporaryPath = outputPath + '.tmp';
 
@@ -26,7 +26,10 @@ const scriptFiles = [
     'src/features/workspace/toolbar/toolbar-sidebar.js',
     'src/features/workspace/file-manager/file-manager.js',
     'src/shared/validation/file-name.js',
+    'src/features/element-inspector/preview-bridge.js',
+    'src/features/element-inspector/source-resolver.js',
     'script.js',
+    'src/features/element-inspector/element-inspector.js',
     'src/features/settings/settings.js',
     'src/features/backup-restore/backup-restore.js',
     'src/features/word-tree/word-tree.js',

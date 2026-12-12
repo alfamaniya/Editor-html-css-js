@@ -1653,12 +1653,15 @@
             const libJs = enabledLibs.filter(function(lib) { return lib.type === 'js'; });
             const css = buildUniqueAssetCode(html,'css',cssFiles,libCss);
             const js = buildUniqueAssetCode(html,'js',jsFiles,libJs);
+            const inspectorBridgeSource = !forExport && window.ElementInspectorPreviewBridge
+                ? window.ElementInspectorPreviewBridge.getSource() : '';
             const errorHook = forExport ? '' : [
                 '<script>',
                 'function sendEditorMessage(type,message){ var payload={version:1,type:type}; if(typeof message==="string") payload.message=message.slice(0,2000); parent.postMessage(payload,"*"); }',
                 'window.addEventListener("error",function(e){ sendEditorMessage("editor:error",String(e.message||"Unknown error")); });',
                 'window.addEventListener("unhandledrejection",function(e){ var r=e.reason; var message; try { message=String(r&&r.message?r.message:r); } catch(error) { message="Unhandled promise rejection"; } sendEditorMessage("editor:error","Promise: "+message); });',
                 'window.addEventListener("keydown",function(e){ if(e.isTrusted&&(e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="s"){ e.preventDefault(); sendEditorMessage("editor:save"); } });',
+                inspectorBridgeSource,
                 '<\/script>'
             ].join('\n');
             const safeTitle = String(project.documentTitle || 'My Page')
@@ -1742,6 +1745,11 @@
             if (message.type === 'editor:save') {
                 if (!hasExactMessageKeys(message, ['version', 'type'])) return;
                 saveCode();
+                return;
+            }
+            if (message.type.indexOf('inspector:') === 0 && window.ElementInspector &&
+                typeof window.ElementInspector.handlePreviewMessage === 'function') {
+                window.ElementInspector.handlePreviewMessage(message);
             }
         });
 
@@ -3751,6 +3759,31 @@
         window.EditorBackupAPI.getActiveTab = function () {
             return activeTab;
         };
+
+        window.EditorVEditorAPI = Object.freeze({
+            getFiles: function () {
+                return project.files.map(function (file) {
+                    return { id: file.id, name: file.name, type: file.type, content: file.content };
+                });
+            },
+            openSource: function (fileId, start, end) {
+                const file = getFile(fileId);
+                if (!file || !Number.isInteger(start) || !Number.isInteger(end)) return false;
+                openFile(fileId);
+                const editor = editors[file.type];
+                if (!editor || !editor.ta) return false;
+                const textarea = editor.ta;
+                const safeStart = Math.max(0, Math.min(start, textarea.value.length));
+                const safeEnd = Math.max(safeStart, Math.min(end, textarea.value.length));
+                textarea.focus();
+                textarea.setSelectionRange(safeStart, safeEnd);
+                const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight) || 20;
+                const lineNumber = textarea.value.slice(0, safeStart).split('\\n').length;
+                textarea.scrollTop = Math.max(0, (lineNumber - 2) * lineHeight);
+                editor.syncScroll();
+                return true;
+            }
+        });
 
 
         setDirty(false);

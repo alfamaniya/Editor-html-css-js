@@ -6,7 +6,7 @@
 ## فارسی
 
 ### وضعیت
-**تأییدشده برای ثبت مستندات؛ پیاده‌سازی تأیید نشده است.**
+**تأییدشده برای پیاده‌سازی؛ مجوز اجرای مرحله‌ای ثبت شده است.**
 
 این تأیید فقط اجازهٔ ایجاد همین سند Change Request در مخزن را می‌دهد. هیچ کد، رابط کاربری، فایل پیکربندی، تست، شاخهٔ کاری یا تنظیم GitHub در این مرحله تغییر نمی‌کند. اجرای پیاده‌سازی به تأیید جداگانه نیاز دارد.
 
@@ -160,9 +160,8 @@ src/features/element-inspector/
 ### تأیید
 - تأییدکننده: مالک پروژه
 - تاریخ تأیید سند: 2026-12-12
-- محدودهٔ تأییدشده: ایجاد همین فایل مستندات در GitHub.
-- محدودهٔ تأییدنشده: ایجاد شاخهٔ اجرایی یا Pull Request، تغییر سورس، پیاده‌سازی، تغییر تنظیمات، Merge و Deployment.
-- وضعیت تست‌ها در زمان ثبت سند: NOT RUN؛ این مرحله صرفاً مستندسازی است.
+- محدودهٔ تأییدشده در ادامهٔ گفتگو: ایجاد Branch اجرایی و پیاده‌سازی CR-2026-002. Merge، انتشار نهایی و حذف Branch قدیمی پس از ارائه شواهد و تأیید صریح جداگانه انجام می‌شوند.
+- وضعیت تست‌ها در زمان ثبت سند: NOT RUN در زمان ثبت سند؛ تست‌های پیاده‌سازی در شاخهٔ کاری اجرا می‌شوند.
 
 ---
 
@@ -170,7 +169,7 @@ src/features/element-inspector/
 ## English
 
 ### Status
-**Approved for documentation only; implementation is not authorized.**
+**Approved for implementation; staged execution authorization has been recorded.**
 
 This approval is limited to creating this Change Request document in the repository. No source code, UI, configuration, tests, working branch, or GitHub settings are to be changed at this stage. Implementation requires separate approval.
 

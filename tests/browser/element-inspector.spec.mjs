@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test';
+
+test('Element Inspector selects a Preview element and opens its information panel', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('textbox', { name: 'Editor html' }).fill('<main><button id="inspector-target" class="primary action">Inspect me</button></main>');
+    const toggle = page.locator('#elementInspectorToggle');
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await page.frameLocator('#output').locator('#inspector-target').click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#elementInspectorPanel')).toBeVisible();
+    await expect(page.locator('#elementInspectorSummary')).toContainText('button#inspector-target');
+    await expect(page.locator('#elementInspectorHTMLResults')).toContainText('index.html');
+});
+
+test('Element Inspector resolves CSS selectors and navigates to the matching source range', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('textbox', { name: 'Editor html' }).fill('<div id="inspector-css-target" class="card">Card</div>');
+    await page.getByRole('textbox', { name: 'Editor css' }).fill('#inspector-css-target { color: rgb(255, 0, 0); }');
+    await page.locator('#elementInspectorToggle').click();
+    await page.frameLocator('#output').locator('#inspector-css-target').click();
+    const result = page.locator('#elementInspectorCSSResults').getByRole('button').first();
+    await expect(result).toContainText('Lines');
+    await result.click();
+    const cssEditor = page.getByRole('textbox', { name: 'Editor css' });
+    await expect(cssEditor).toBeFocused();
+    expect(await cssEditor.evaluate((element) => element.selectionEnd)).toBeGreaterThan(0);
+});
+
+test('Element Inspector cancellation preserves the Preview sandbox', async ({ page }) => {
+    await page.goto('/');
+    const frame = page.locator('#output');
+    await expect(frame).toHaveAttribute('sandbox', 'allow-scripts allow-modals allow-forms allow-popups');
+    await page.locator('#elementInspectorToggle').click();
+    await expect(page.locator('#elementInspectorToggle')).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#elementInspectorToggle')).toHaveAttribute('aria-pressed', 'false');
+    await expect(frame).not.toHaveAttribute('sandbox', /allow-same-origin/);
+});
+
+test('Element Inspector can be closed and reactivated for another selection', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('textbox', { name: 'Editor html' }).fill('<p id="inspector-repeat">Repeat</p>');
+    await page.locator('#elementInspectorToggle').click();
+    await page.frameLocator('#output').locator('#inspector-repeat').click();
+    await page.locator('#elementInspectorReselect').click();
+    await expect(page.locator('#elementInspectorPanel')).toBeHidden();
+    await expect(page.locator('#elementInspectorToggle')).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#elementInspectorToggle')).toHaveAttribute('aria-pressed', 'false');
+});

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="src/features/settings/settings.css">
     <link rel="stylesheet" href="src/features/suggestions/manager/suggestion-manager.css">
     <link rel="stylesheet" href="src/features/backup-restore/backup-restore.css">
+    <link rel="stylesheet" href="src/features/element-inspector/element-inspector.css">
 </head>
 <body>
     <header class="workspace-header" id="workspaceHeader" aria-label="جست‌وجو و ابزارهای اصلی">
@@ -51,6 +52,8 @@
                     aria-label="باز کردن تنظیمات ویرایشگر" title="تنظیمات ویرایشگر">
                 <span aria-hidden="true">⚙</span>
             </button>
+            <button type="button" class="element-inspector-toggle workspace-menu-button" id="elementInspectorToggle"
+                    aria-pressed="false" aria-controls="elementInspectorPanel" title="Inspect element">Inspect element</button>
             <button type="button" class="language-toggle-button workspace-menu-button" id="languageToggleButton"
                     aria-label="Switch language to English" title="Switch language to English">EN</button>
             <button type="button" class="toolbar-sidebar-open-button workspace-menu-button" id="toolbarSidebarOpen"
@@ -374,6 +377,34 @@
         </div>
 
     </div>
+
+    <aside id="elementInspectorPanel" class="element-inspector-panel" role="complementary"
+           aria-labelledby="elementInspectorTitle" aria-describedby="elementInspectorStatus" hidden>
+        <div class="ei-header">
+            <h2 id="elementInspectorTitle">Element Inspector</h2>
+            <button type="button" id="elementInspectorClose" aria-label="Close Inspector">×</button>
+        </div>
+        <p id="elementInspectorSummary" class="ei-summary"></p>
+        <p id="elementInspectorStatus" class="ei-status" role="status" aria-live="polite">Inspector is inactive.</p>
+        <div class="ei-sections">
+            <section class="ei-section" aria-labelledby="elementInspectorHTMLTitle">
+                <h3 id="elementInspectorHTMLTitle">HTML</h3>
+                <ul id="elementInspectorHTMLResults" class="ei-results"></ul>
+            </section>
+            <section class="ei-section" aria-labelledby="elementInspectorCSSTitle">
+                <h3 id="elementInspectorCSSTitle">CSS</h3>
+                <ul id="elementInspectorCSSResults" class="ei-results"></ul>
+            </section>
+            <section class="ei-section" aria-labelledby="elementInspectorJSTitle">
+                <h3 id="elementInspectorJSTitle">JavaScript</h3>
+                <ul id="elementInspectorJSResults" class="ei-results"></ul>
+            </section>
+        </div>
+        <div class="ei-footer">
+            <button type="button" id="elementInspectorReselect">Select another</button>
+            <button type="button" id="elementInspectorCancel">Cancel selection</button>
+        </div>
+    </aside>
 
     <div class="modal-overlay word-tree-overlay" id="wordTreeModal" hidden>
         <section class="word-tree-dialog" role="dialog" aria-modal="true" aria-labelledby="wordTreeTitle">
@@ -739,7 +770,10 @@
     <script src="src/features/workspace/toolbar/toolbar-sidebar.js"></script>
     <script src="src/features/workspace/file-manager/file-manager.js"></script>
     <script src="src/shared/validation/file-name.js"></script>
+    <script src="src/features/element-inspector/preview-bridge.js"></script>
+    <script src="src/features/element-inspector/source-resolver.js"></script>
     <script src="script.js"></script>
+    <script src="src/features/element-inspector/element-inspector.js"></script>
     <script src="src/features/settings/settings.js"></script>
     <script src="src/features/backup-restore/backup-restore.js"></script>
     <script src="src/features/word-tree/word-tree.js"></script>

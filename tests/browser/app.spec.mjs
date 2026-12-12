@@ -98,6 +98,7 @@ test('defaults to English LTR and localizes settings, backup, and Word Tree cont
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await page.locator('#btnWordTree').click();
+    await expect(page.locator('.word-tree-dialog')).toHaveCSS('direction', 'rtl');
 
     const firstLeaf = page.locator('#wordTreeContent .word-tree-leaf').first();
     const leafCodeLabel = await firstLeaf.textContent();

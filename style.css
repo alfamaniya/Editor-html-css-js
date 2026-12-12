@@ -1519,7 +1519,7 @@ input {
 .word-tree-dialog, .word-detail-dialog {
     width: min(1180px, 100%); max-height: calc(100dvh - 28px); display: flex; flex-direction: column;
     overflow: hidden; color: #e3edf8; background: linear-gradient(160deg, #1b2b3d, #101a29);
-    border: 1px solid #456785; border-radius: 16px; box-shadow: 0 22px 72px rgb(0 0 0 / 45%); direction: ltr;
+    border: 1px solid #456785; border-radius: 16px; box-shadow: 0 22px 72px rgb(0 0 0 / 45%); direction: inherit;
 }
 .word-tree-header, .word-detail-header {
     display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;

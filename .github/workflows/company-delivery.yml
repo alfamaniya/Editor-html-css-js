@@ -40,15 +40,15 @@ jobs:
       RECIPIENT: ${{ inputs.recipient }}
     steps:
       - name: Checkout repository source
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Build Main Editor
         run: node scripts/build-test-editor.mjs
@@ -152,7 +152,7 @@ jobs:
           fi
 
       - name: Upload prepared email parts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: offline-email-parts
           path: dist/company-delivery/part-*.txt
@@ -173,13 +173,13 @@ jobs:
       RECIPIENT: ${{ inputs.recipient }}
     steps:
       - name: Download prepared email parts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: offline-email-parts
           path: dist/company-delivery
 
       - name: Send source part by email
-        uses: dawidd6/action-send-mail@v24
+        uses: dawidd6/action-send-mail@47af4a10b540781705f283a2cf1a9650713ac795 # v23
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ secrets.SMTP_PORT }}

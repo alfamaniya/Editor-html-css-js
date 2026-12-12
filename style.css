@@ -1552,7 +1552,7 @@ input {
     flex: 1 1 auto; min-height: 120px; overflow: auto; overscroll-behavior: contain; padding: 10px 18px 18px;
     background: rgb(6 14 24 / 36%); border-top: 1px solid rgb(138 185 232 / 12%); border-bottom: 1px solid rgb(138 185 232 / 12%);
 }
-.word-tree-branch { position: relative; margin: 5px 0 5px 12px; padding-left: 10px; border-left: 1px solid rgb(111 160 197 / 32%); }
+.word-tree-branch { position: relative; margin: 5px 0; margin-inline-start: 12px; padding-inline-start: 10px; border-inline-start: 1px solid rgb(111 160 197 / 32%); }
 .word-tree-branch > summary {
     display: flex; align-items: center; gap: 8px; min-height: 31px; padding: 5px 9px; list-style: none;
     border: 1px solid transparent; border-radius: 8px; color: #c8d9ea; cursor: pointer; user-select: none;
@@ -1562,21 +1562,21 @@ input {
 .word-tree-branch > summary::before { content: "▸"; display: inline-block; color: #75b8c4; flex: 0 0 10px; }
 .word-tree-branch[open] > summary::before { content: "▾"; }
 .word-tree-branch > summary:hover { border-color: rgb(113 166 196 / 35%); background: rgb(48 78 104 / 34%); }
-.word-tree-depth-0 { margin-left: 0; padding-left: 0; border-left: 0; }
+.word-tree-depth-0 { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
 .word-tree-depth-0 > summary { min-height: 38px; background: linear-gradient(90deg, rgb(32 88 96 / 56%), rgb(32 61 82 / 35%)); border-color: rgb(83 148 151 / 45%); font-size: 14px; font-weight: 800; }
 .word-tree-depth-1 > summary { color: #cce7fa; font-weight: 700; }
 .word-tree-branch-count {
-    flex: 0 0 auto; margin-left: auto; padding: 2px 7px; border-radius: 999px;
+    flex: 0 0 auto; margin-inline-start: auto; padding: 2px 7px; border-radius: 999px;
     background: rgb(104 141 171 / 18%); color: #91b3d0; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-.word-tree-children { margin: 2px 0 8px 12px; padding-left: 12px; border-left: 1px dashed rgb(111 160 197 / 25%); }
-.word-tree-leaf-list { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px; margin: 5px 0 10px 12px; padding: 3px 0 8px 12px; border-left: 1px dashed rgb(111 160 197 / 25%); }
+.word-tree-children { margin: 2px 0 8px; margin-inline-start: 12px; padding-inline-start: 12px; border-inline-start: 1px dashed rgb(111 160 197 / 25%); }
+.word-tree-leaf-list { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px; margin: 5px 0 10px; margin-inline-start: 12px; padding: 3px 0 8px; padding-inline-start: 12px; border-inline-start: 1px dashed rgb(111 160 197 / 25%); }
 .word-tree-leaf {
     max-width: 100%; padding: 6px 9px; border: 1px solid #304b66; border-radius: 7px; background: rgb(30 50 71 / 76%);
     color: #d8e9f8; font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     text-align: left; overflow-wrap: anywhere; cursor: pointer; transition: background .12s ease, border-color .12s ease, color .12s ease;
 }
-.word-tree-leaf::before { content: "↳"; margin-right: 6px; color: #73b8b9; }
+.word-tree-leaf::before { content: "↳"; margin-inline-end: 6px; color: #73b8b9; }
 .word-tree-leaf:hover { border-color: #69adaf; background: #254b5e; color: #fff; }
 .word-tree-leaf:focus-visible, .word-tree-branch > summary:focus-visible, .word-tree-close:focus-visible,
 .word-tree-tools button:focus-visible, .word-detail-example-header button:focus-visible { outline: 2px solid #9bc8f0; outline-offset: 2px; }

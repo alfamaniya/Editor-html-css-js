@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync('src/features/word-tree/word-tree.js', 'utf8');
+assert.match(source, /button, summary, iframe/,
+    'Native details summary controls must be included in the focus sequence.');
 const helperStart = source.indexOf('    function getFocusableElements(container) {');
 const listenerStart = source.indexOf("    document.addEventListener('keydown', function (event) {", helperStart);
 const listenerEnd = source.lastIndexOf('\n    });\n})();') + '\n    });'.length;

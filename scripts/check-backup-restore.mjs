@@ -58,7 +58,11 @@ const valid = {
             value: {
                 version: 1,
                 data: { cssProperties: [{ label: 'box-shadow', insert: 'box-shadow' }, { label: 'حاشیه', insert: 'border' }] },
-                customBanks: [],
+                customBanks: [{
+                    id: 'bank-valid-css', name: 'بانک CSS', lang: 'css',
+                    target: 'cssValues.background-color',
+                    words: [{ id: 'word-valid-css', label: 'رنگ پس‌زمینه', insert: 'background-color', active: true }],
+                }],
                 categoryLabels: {},
             },
         },
@@ -83,6 +87,29 @@ assert.equal(validated.sections.project.value.files[0].content, '<h1>سلام �
 assert.equal(validated.sections.suggestedWords.value.data.cssProperties[0].label, 'box-shadow');
 assert.equal(validated.sections.quickInsert.items.html[0].label, 'کارت');
 assert.equal(validated.sections.quickInsert.items.html[0].prefix, '<article>سلام</article>');
+assert.equal(validated.sections.suggestedWords.value.customBanks[0].target, 'cssValues.background-color');
+assert.equal(validated.sections.suggestedWords.value.customBanks[0].words[0].insert, 'background-color');
+
+for (const [target, lang] of [
+    ['cssValues.__proto__', 'css'],
+    ['cssValues.prototype', 'css'],
+    ['cssValues.constructor', 'css'],
+    ['htmlAttrsByTag.__proto__', 'html'],
+    ['jsMembers.constructor', 'js'],
+    ['snippets.js', 'css'],
+    ['cssProperties', 'html'],
+    ['cssValues.background-color.extra', 'css'],
+]) {
+    const unsafeTarget = JSON.parse(JSON.stringify(valid));
+    unsafeTarget.sections.suggestedWords.value.customBanks = [{
+        id: 'bank-unsafe', name: 'بانک نامعتبر', lang, target, words: [],
+    }];
+    assert.throws(
+        () => tools.validateBackupPayload(unsafeTarget),
+        /مسیر مقصد بانک سفارشی معتبر نیست/,
+        'مسیر نامعتبر باید رد شود: ' + target
+    );
+}
 const longNameProject = JSON.parse(JSON.stringify(valid));
 longNameProject.sections.project.value.files[0].name = 'a'.repeat(41) + '.html';
 assert.throws(() => tools.validateBackupPayload(longNameProject), /نام فایل/);

@@ -72,31 +72,122 @@ const auditedSources = [
     'src/features/word-tree/word-tree.js'
 ];
 
-// These are fragments of complete, translated messages assembled with string concatenation.
-// Their full message templates are requiredPairs above; checking fragments independently is a false positive.
-const concatenationFragments = new Set([
-    'ذخیره‌سازی انجام نشد؛ تغییرات ناقص بازگردانده شدند و داده‌های قبلی حفظ شدند. ',
-    'خطای ناشناخته',
-    'ادغام برای بخش «',
-    '» پشتیبانی نمی‌شود.',
-    '. پیش از جایگزینی، درخواست دانلود یک فایل پشتیبان جداگانه از وضعیت فعلی همین بخش‌ها صادر می‌شود. مطمئن شوید مرورگر آن را ذخیره می‌کند.',
-    '. تهیهٔ نسخهٔ پشتیبان پیش از بازیابی ناموفق بود (',
-    '). در صورت ادامه، فایل پشتیبان قبلی در دسترس نخواهد بود و بازگشت پس از بسته‌شدن یا خرابی مرورگر تضمین نمی‌شود.',
-    '. در تعارض شناسه یا عنوان، دادهٔ فعلی حفظ می‌شود و مورد تکراری وارد نمی‌شود. ادامه می‌دهید؟',
-    '. پیش از ادامه، داده‌ها را بررسی کنید.'
-]);
+function scanStringLiterals(source) {
+    const tokens = [];
+    let index = 0;
+
+    while (index < source.length) {
+        const character = source[index];
+        if (/\s/.test(character)) {
+            index++;
+            continue;
+        }
+
+        if (character === '/' && source[index + 1] === '/') {
+            index += 2;
+            while (index < source.length && source[index] !== '\n') index++;
+            continue;
+        }
+        if (character === '/' && source[index + 1] === '*') {
+            index += 2;
+            const end = source.indexOf('*/', index);
+            index = end === -1 ? source.length : end + 2;
+            continue;
+        }
+
+        if (character === "'" || character === '"' || character === String.fromCharCode(96)) {
+            const quote = character;
+            index++;
+            let value = '';
+            while (index < source.length) {
+                const current = source[index];
+                if (current === '\\') {
+                    value += source.slice(index, index + 2);
+                    index += 2;
+                    continue;
+                }
+                if (current === quote) {
+                    index++;
+                    break;
+                }
+                value += current;
+                index++;
+            }
+            tokens.push({ type: 'string', value, quote });
+            continue;
+        }
+
+        tokens.push({
+            type: character === '+' ? 'operator' : 'other',
+            value: character
+        });
+        index++;
+    }
+
+    return tokens;
+}
+
+function isPersianUiText(value) {
+    return /[\u0600-\u06FF]/.test(value) &&
+        value === value.trim() &&
+        !/[<>]/.test(value) &&
+        !value.startsWith('»') &&
+        !value.endsWith('«') &&
+        value !== '،';
+}
+
+function isCoveredByRequiredTemplate(fragment) {
+    return requiredPairs.some(([persian]) => persian.includes(fragment));
+}
+
+// Small scanner regression: comments are ignored and concatenation operands remain identifiable.
+const scannerFixture = [
+    "// 'ignored comment'",
+    "const joined = 'left' + count + 'right';",
+    "const standalone = 'plain';"
+].join('\n');
+const fixtureTokens = scanStringLiterals(scannerFixture);
+assert.deepEqual(
+    fixtureTokens.filter(token => token.type === 'string').map(token => token.value),
+    ['left', 'right', 'plain'],
+    'String scanner must ignore comments and preserve string literals.'
+);
+const firstStringIndex = fixtureTokens.findIndex(token => token.type === 'string');
+assert.equal(
+    fixtureTokens[firstStringIndex + 1].value,
+    '+',
+    'String scanner must preserve concatenation operators.'
+);
 
 for (const file of auditedSources) {
-    const source = readFileSync(file, 'utf8');
-    const literals = [...source.matchAll(/(['"\x60])((?:\\.|(?!\1)[\s\S]){0,500}?)\1/g)]
-        .map(match => match[2])
-        .filter(value => /[\u0600-\u06FF]/.test(value))
-        // Concatenation fragments and static HTML templates are validated by requiredPairs/browser tests.
-        .filter(value => value === value.trim() && !/[<>]/.test(value) &&
-            !value.startsWith('»') && !value.endsWith('«') && value !== '،' &&
-            !concatenationFragments.has(value));
-    const missing = [...new Set(literals.filter(value => !dictionaries['locales/en.js'].has(value)))];
-    assert.deepEqual(missing, [], file + ' contains Persian UI strings without an English translation: ' + missing.join(', '));
+    const tokens = scanStringLiterals(readFileSync(file, 'utf8'));
+    const missing = [];
+
+    tokens.forEach((token, index) => {
+        const value = token.value;
+        if (!isPersianUiText(value)) return;
+
+        const previous = tokens[index - 1];
+        const next = tokens[index + 1];
+        const isConcatenated = previous?.value === '+' || next?.value === '+';
+        const isDynamicTemplate = token.quote.charCodeAt(0) === 96 && /\$\{/.test(value);
+
+        if (isConcatenated || isDynamicTemplate) {
+            // Dynamic message fragments are accepted only when a complete required
+            // translation template explicitly contains the fragment.
+            if (!isCoveredByRequiredTemplate(value)) missing.push(value);
+            return;
+        }
+
+        if (!dictionaries['locales/en.js'].has(value)) missing.push(value);
+    });
+
+    assert.deepEqual(
+        [...new Set(missing)],
+        [],
+        file + ' contains Persian UI strings without an English translation: ' +
+            [...new Set(missing)].join(', ')
+    );
 }
 
 console.log('Locale dictionaries contain no duplicate keys and required feature translations are present.');

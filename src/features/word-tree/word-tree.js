@@ -560,7 +560,7 @@
     treeModal.addEventListener('click', function (event) { if (event.target === treeModal) closeTree(); });
     detailModal.addEventListener('click', function (event) { if (event.target === detailModal) closeDetails(); });
     function getFocusableElements(container) {
-        const selector = 'a[href], area[href], input:not([type="hidden"]), select, textarea, button, iframe, object, embed, [contenteditable="true"], [tabindex]';
+        const selector = 'a[href], area[href], input:not([type="hidden"]), select, textarea, button, summary, iframe, object, embed, [contenteditable="true"], [tabindex]';
         return Array.prototype.slice.call(container.querySelectorAll(selector)).filter(function (element) {
             return !element.disabled &&
                 element.getAttribute('aria-hidden') !== 'true' &&

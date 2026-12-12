@@ -1574,7 +1574,7 @@ input {
 .word-tree-leaf {
     max-width: 100%; padding: 6px 9px; border: 1px solid #304b66; border-radius: 7px; background: rgb(30 50 71 / 76%);
     color: #d8e9f8; font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    text-align: left; overflow-wrap: anywhere; cursor: pointer; transition: background .12s ease, border-color .12s ease, color .12s ease;
+    text-align: left; direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; cursor: pointer; transition: background .12s ease, border-color .12s ease, color .12s ease;
 }
 .word-tree-leaf::before { content: "↳"; margin-inline-end: 6px; color: #73b8b9; }
 .word-tree-leaf:hover { border-color: #69adaf; background: #254b5e; color: #fff; }
@@ -1586,7 +1586,7 @@ input {
 .word-tree-close-secondary { padding: 6px 12px; min-height: 30px; }
 .word-detail-dialog { width: min(680px, 100%); align-self: center; max-height: calc(100dvh - 32px); padding-bottom: 16px; }
 .word-detail-category { margin-bottom: 6px; color: #7ec5bf; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
-.word-detail-header h2 { font: 700 20px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-word; }
+.word-detail-header h2 { direction: ltr; unicode-bidi: isolate; text-align: left; font: 700 20px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-word; }
 .word-detail-description {
     margin: 17px 20px; padding: 14px 16px; border: 1px solid rgb(104 158 177 / 34%); border-radius: 11px;
     background: rgb(19 50 63 / 38%); color: #e3f7f4; direction: inherit; text-align: start; unicode-bidi: plaintext;

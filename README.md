@@ -31,6 +31,7 @@ Editor-html-css-js/
 │   └── fa.js
 ├── package-lock.json
 ├── package.json
+├── playwright.config.mjs
 ├── script.js
 ├── scripts
 │   ├── build
@@ -140,19 +141,26 @@ Editor-html-css-js/
 
 ## نصب و فرمان‌ها
 
-پیش‌نیاز: Node.js و npm.
+پیش‌نیاز: Node.js 26 و npm. Playwright فقط وابستگی توسعه‌ای است و در Runtime محصول بارگذاری نمی‌شود.
 
 ```bash
-npm install
+npm ci
 npm test
+npx playwright install chromium
+npm run test:browser
 ```
 
 | فرمان | عملکرد |
 |---|---|
-| `npm test` | ساخت خروجی مستقل و اجرای همهٔ بررسی‌های کیفیت |
+| `npm test` | ساخت خروجی مستقل و اجرای بررسی‌های کیفیت و تست‌های Node |
+| `npm run test:browser` | اجرای تست‌های End-to-End با Playwright در Chromium |
 | `npm run check:index` | بررسی یکپارچگی `index.html` |
 | `npm run build:main` | تولید خروجی مستقل با اسکریپت `build-test-editor.mjs` |
 | `npm run check:main` | اعتبارسنجی خروجی مستقل |
+
+## تست‌های مرورگر
+
+تست‌های واقعی مرورگر در `tests/browser/` قرار دارند. راهنمای اجرا و پوشش فعلی در [tests/browser/README.md](tests/browser/README.md) آمده است. اجرای محلی به نصب Chromium با Playwright نیاز دارد؛ CI این مرحله را خودکار انجام می‌دهد.
 
 ## ساخت خروجی مستقل
 

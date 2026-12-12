@@ -30,7 +30,7 @@ GitHub Actions فعلی تست‌های خودکار را اجرا می‌کند
 | Repository | alfamaniya/Editor-html-css-js |
 | Production branch | main |
 | Framework preset | None |
-| Root directory | / |
+| Root directory | Leave blank (repository root) |
 | Build command | npm run build:pages |
 | Build output directory | dist |
 

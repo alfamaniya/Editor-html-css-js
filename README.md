@@ -224,7 +224,7 @@ The Preview Element Inspector lets users pick an element, review approximate HTM
 | Production branch | main |
 | Build command | npm run build:pages |
 | Build output directory | dist |
-| Root directory | / (ریشهٔ مخزن) |
+| Root directory | خالی بماند (ریشهٔ مخزن) |
 | Framework preset | None |
 
 پس از اتصال GitHub:

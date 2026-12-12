@@ -112,3 +112,49 @@ test('Suggestion Manager follows the selected interface direction', async ({ pag
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(manager).toHaveAttribute('dir', 'ltr');
 });
+
+test('preserves the selected language after reload', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('editor-v-language', 'fa'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+});
+
+test('falls back to English when the stored language is invalid', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('editor-v-language', 'invalid'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+});
+
+test('continues when language storage is unavailable', async ({ page }) => {
+    await page.addInitScript(() => {
+        Object.defineProperty(window, 'localStorage', {
+            configurable: true,
+            get() { throw new Error('Storage blocked'); }
+        });
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+});
+
+test('does not translate user-authored editor code', async ({ page }) => {
+    await page.goto('/');
+    const editor = page.getByRole('textbox', { name: 'Editor html' });
+    const userCode = '<p>متن نمونهٔ کاربر</p>';
+    await editor.fill(userCode);
+    await page.locator('#languageToggleButton').click();
+    await page.locator('#languageToggleButton').click();
+    await expect(editor).toHaveValue(userCode);
+});

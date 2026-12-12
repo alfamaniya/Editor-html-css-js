@@ -55,8 +55,9 @@
         if (["description", "label", "details", "reason", "section"].includes(name)) {
           replacement = translateText(replacement);
         } else if (name === "summary") {
-          const separator = language === "en" ? ", " : "، ";
-          replacement = replacement.split("، ").map(translateText).join(separator);
+          const sourceSeparator = language === "en" ? "، " : ", ";
+          const targetSeparator = language === "en" ? ", " : "، ";
+          replacement = replacement.split(sourceSeparator).map(translateText).join(targetSeparator);
         }
         if (language === "en") replacement = replacement.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit));
         if (language === "fa") replacement = replacement.replace(/[0-9]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);

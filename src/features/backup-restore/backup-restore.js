@@ -220,6 +220,22 @@
         });
     }
 
+    function isReservedTargetKey(key) {
+        return key === '__proto__' || key === 'prototype' || key === 'constructor';
+    }
+    function isValidBankTarget(target, lang) {
+        if (typeof target !== 'string' || LANGS.indexOf(lang) === -1 || !target || target.length > 250) return false;
+        if (target === 'snippets.' + lang) return true;
+        var parts = target.split('.');
+        if (parts.length === 1) return !isReservedTargetKey(target) && target.slice(0, 3).toLowerCase() === lang && /^[A-Za-z][A-Za-z0-9_-]*$/.test(target);
+        if (parts.length !== 2 || isReservedTargetKey(parts[1])) return false;
+        var root = parts[0], key = parts[1];
+        if (root === 'cssValues') return lang === 'css' && /^(?:[A-Za-z][A-Za-z0-9_-]*|--[A-Za-z0-9_-]+)$/.test(key);
+        if (root === 'htmlAttrsByTag') return lang === 'html' && /^[A-Za-z][A-Za-z0-9-]*$/.test(key);
+        if (root === 'jsMembers') return lang === 'js' && /^[A-Za-z_$][A-Za-z0-9_$-]*$/.test(key);
+        return false;
+    }
+
     function normalizeBanks(input) {
         assert(Array.isArray(input) && input.length <= 1000, 'تعداد بانک‌های سفارشی بیش از حد مجاز است.');
         var ids = Object.create(null);
@@ -231,7 +247,7 @@
             ids[id] = true;
             assert(LANGS.indexOf(bank.lang) !== -1, 'زبان بانک سفارشی پشتیبانی نمی‌شود.');
             var target = text(bank.target, 'مسیر مقصد بانک', 250, false);
-            assert(/^(?:html|css|js)[A-Za-z0-9_.-]*$|^snippets\.(?:html|css|js)$/.test(target),
+            assert(isValidBankTarget(target, bank.lang),
                 'مسیر مقصد بانک سفارشی معتبر نیست.');
             assert(Array.isArray(bank.words) && bank.words.length <= MAX_ITEMS, 'فهرست کلمات بانک سفارشی معتبر نیست.');
             var wordIds = Object.create(null);

@@ -69,3 +69,18 @@ npm run test:browser
 On Linux CI, install the browser and system dependencies with `npx playwright install --with-deps chromium`. Configuration lives in `playwright.config.mjs`, tests in `tests/browser/`, and the test-only static server in `serve-browser-tests.mjs`.
 
 Static and simulated checks do not replace screen-reader verification. Report each result according to its actual execution status.
+
+
+## Element Inspector build assets
+
+[فارسی](#فارسی) | [English](#english)
+
+<a id="فارسی"></a>
+### فارسی
+
+فایل‌های `src/features/element-inspector/` باید در هر دو manifest نسخهٔ مستقل یعنی `build-test-editor.mjs` و `check-standalone-editor.mjs` با ترتیب یکسان ثبت شوند. این دو فایل، ترتیب منابع را با `index.html` تطبیق می‌دهند.
+
+<a id="english"></a>
+### English
+
+Assets under `src/features/element-inspector/` must be registered in both standalone manifests, `build-test-editor.mjs` and `check-standalone-editor.mjs`, in the same order. Both scripts validate asset order against `index.html`.

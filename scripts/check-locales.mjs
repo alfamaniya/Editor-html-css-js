@@ -60,4 +60,23 @@ for (const [persian, english] of requiredPairs) {
     assert.ok(dictionaries['locales/fa.js'].has(english), 'Missing Persian translation source key: ' + english);
 }
 
+const auditedSources = [
+    'src/features/settings/settings.js',
+    'src/features/backup-restore/backup-restore.js',
+    'src/features/suggestions/manager/suggestion-manager.js',
+    'src/features/word-tree/word-tree.js'
+];
+
+for (const file of auditedSources) {
+    const source = readFileSync(file, 'utf8');
+    const literals = [...source.matchAll(/(['"`])((?:\\.|(?!\\1)[\\s\\S]){0,500}?)\\1/g)]
+        .map(match => match[2])
+        .filter(value => /[\\u0600-\\u06FF]/.test(value))
+        // Concatenation fragments and static HTML templates are validated by requiredPairs/browser tests.
+        .filter(value => value === value.trim() && !/[<>]/.test(value) &&
+            !value.startsWith('»') && !value.endsWith('«') && value !== '،');
+    const missing = [...new Set(literals.filter(value => !dictionaries['locales/en.js'].has(value)))];
+    assert.deepEqual(missing, [], file + ' contains Persian UI strings without an English translation: ' + missing.join(', '));
+}
+
 console.log('Locale dictionaries contain no duplicate keys and required feature translations are present.');

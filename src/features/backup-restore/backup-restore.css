@@ -20,7 +20,7 @@
 .backup-restore-file-summary dd { margin: 0; color: #e6f0fc; font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
 .backup-restore-mode { display: grid; gap: 6px; max-width: 420px; margin: 15px 0; color: #dbe8f8; font-size: 11px; font-weight: 700; }
 .backup-restore-mode select { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #506681; border-radius: 8px; background: #0e1725; color: #f2f7ff; font: inherit; }
-.backup-restore-note { margin-top: 15px !important; padding: 11px 12px; border-right: 3px solid #6b91b8; border-radius: 5px; background: rgb(64 97 132 / 13%); color: #b5c8df !important; }
+.backup-restore-note { margin-top: 15px !important; padding: 11px 12px; border-inline-start: 3px solid #6b91b8; border-radius: 5px; background: rgb(64 97 132 / 13%); color: #b5c8df !important; }
 .backup-restore-status { margin: 0; padding: 12px 14px; border: 1px solid rgb(132 161 196 / 24%); border-radius: 9px; background: rgb(19 32 49 / 72%); color: #d5e3f5; font-size: 11px; line-height: 1.9; overflow-wrap: anywhere; }
 .backup-restore-status[data-state="success"] { border-color: rgb(73 175 125 / 48%); color: #b9f1d1; }
 .backup-restore-status[data-state="warning"] { border-color: rgb(226 172 80 / 48%); color: #ffe0a4; }

@@ -321,7 +321,7 @@
     width: 100%;
     border: 1px solid transparent;
     background: transparent;
-    text-align: right;
+    text-align: start;
     font: 500 12px/1.5 Tahoma, "Segoe UI", sans-serif;
     cursor: pointer;
     transition: border-color .15s ease, background .15s ease, color .15s ease;

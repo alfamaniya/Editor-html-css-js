@@ -43,6 +43,13 @@ const requiredPairs = [
     ['دسته‌بندی', 'Category'],
     ['کلمه', 'Word'],
     ['بستن درخت واژگان', 'Close Word Tree'],
+    ['فایل JSON با قالب نسخه‌دار تولید می‌شود. کد اجرایی برنامه و فایل‌های ثابت از این فایل جدا می‌مانند.', 'A versioned JSON backup file is generated. Application runtime code and static files are kept separate.'],
+    ['فقط JSON با شناسهٔ قالب پشتیبان و نسخهٔ پشتیبانی‌شده پذیرفته می‌شود؛ پسوند یا نوع فایل به‌تنهایی کافی نیست.', 'Only JSON files with the expected backup format identifier and a supported version are accepted; a file extension or MIME type alone is not sufficient.'],
+    ['کد HTML، CSS یا JavaScript را وارد کنید…', 'Enter HTML, CSS, or JavaScript code…'],
+    ['Undo (Ctrl+Z)', 'بازگشت (Ctrl+Z)'],
+    ['Redo (Ctrl+Y)', 'انجام دوباره (Ctrl+Y)'],
+    ['Search files…', 'جست‌وجوی فایل‌ها…'],
+    ['Popular code quick inserts', 'درج سریع قطعه‌کدهای پرکاربرد']
     ['کد فعلی', 'current code'],
     ['شناسهٔ آیتم پیش‌فرض', 'Default item ID'],
     ['ویرایشگر HTML/CSS/JavaScript', 'HTML/CSS/JavaScript Editor']

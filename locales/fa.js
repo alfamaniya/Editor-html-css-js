@@ -674,5 +674,19 @@
     "Preview delay": "وقفه پیش‌نمایش",
 
     "Close Word Tree": "بستن درخت واژگان",
+    "A versioned JSON backup file is generated. Application runtime code and static files are kept separate.": "فایل JSON با قالب نسخه‌دار تولید می‌شود. کد اجرایی برنامه و فایل‌های ثابت از این فایل جدا می‌مانند.",
+    "Only JSON files with the expected backup format identifier and a supported version are accepted; a file extension or MIME type alone is not sufficient.": "فقط JSON با شناسهٔ قالب پشتیبان و نسخهٔ پشتیبانی‌شده پذیرفته می‌شود؛ پسوند یا نوع فایل به‌تنهایی کافی نیست.",
+    "Enter HTML, CSS, or JavaScript code…": "کد HTML، CSS یا JavaScript را وارد کنید…",
+    "⬇ Download": "⬇ دانلود",
+    "🔁 Reset": "🔁 بازنشانی",
+    "🗑 Clear": "🗑 پاک‌کردن",
+    "🧹 Clear All": "🧹 پاک‌کردن همه",
+    "❔ Help": "❔ راهنما",
+    "🌳 Word Tree": "🌳 درخت واژگان",
+    "Required · max 40 characters · unique": "الزامی · حداکثر ۴۰ نویسه · یکتا",
+    "Undo (Ctrl+Z)": "بازگشت (Ctrl+Z)",
+    "Redo (Ctrl+Y)": "انجام دوباره (Ctrl+Y)",
+    "Popular code quick inserts": "درج سریع قطعه‌کدهای پرکاربرد",
+    "Search files…": "جست‌وجوی فایل‌ها…",
   };
 }());

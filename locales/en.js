@@ -879,5 +879,16 @@
     "دسته‌بندی": "Category",
     "کلمه": "Word",
     "بستن درخت واژگان": "Close Word Tree",
+    "⬇ دانلود": "⬇ Download",
+    "🔁 بازنشانی": "🔁 Reset",
+    "🗑 پاک‌کردن": "🗑 Clear",
+    "🧹 پاک‌کردن همه": "🧹 Clear All",
+    "❔ راهنما": "❔ Help",
+    "🌳 درخت واژگان": "🌳 Word Tree",
+    "الزامی · حداکثر ۴۰ نویسه · یکتا": "Required · max 40 characters · unique",
+    "بازگشت (Ctrl+Z)": "Undo (Ctrl+Z)",
+    "انجام دوباره (Ctrl+Y)": "Redo (Ctrl+Y)",
+    "درج سریع قطعه‌کدهای پرکاربرد": "Popular code quick inserts",
+    "جست‌وجوی فایل‌ها…": "Search files…",
   };
 }());

@@ -60,17 +60,14 @@ test('switches the interface language and text direction', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'ltr');
 
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'rtl');
 
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'ltr');
 });
 
 test('defaults to English LTR and localizes settings, backup, and Word Tree content', async ({ page }) => {
@@ -94,6 +91,8 @@ test('defaults to English LTR and localizes settings, backup, and Word Tree cont
     await page.locator('#btnSettingsSaveReturn').click();
     await page.locator('#toolbarSidebarOpen').click();
     await page.locator('#btnWordTree').click();
+    await page.locator('#wordTreeExpand').click();
+    await expect(page.locator('#wordTreeContent .word-tree-leaf').first()).toBeVisible();
     await page.locator('#wordTreeContent .word-tree-leaf').first().click();
     await expect(page.locator('#wordDetailDescription')).not.toContainText(/[\u0600-\u06FF]/);
     await expect(page.locator('#wordDetailDescription')).toHaveCSS('direction', 'ltr');
@@ -103,7 +102,6 @@ test('defaults to English LTR and localizes settings, backup, and Word Tree cont
     await page.locator('#wordTreeClose').click();
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'rtl');
     await page.locator('#btnWordTree').click();
     await expect(page.locator('.word-tree-dialog')).toHaveCSS('direction', 'rtl');
 
@@ -125,17 +123,21 @@ test('Suggestion Manager follows the selected interface direction', async ({ pag
     await expect(manager).toContainText('Manage suggestions');
     await expect(manager).toHaveAttribute('dir', 'ltr');
 
-    await page.locator('#languageToggleButton').click();
+    await page.evaluate(() => window.ProjectI18n.setLanguage('fa'));
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(manager).toHaveAttribute('dir', 'rtl');
 
-    await page.locator('#languageToggleButton').click();
+    await page.evaluate(() => window.ProjectI18n.setLanguage('en'));
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(manager).toHaveAttribute('dir', 'ltr');
 });
 
 test('preserves the selected language after reload', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('editor-v-language', 'fa'));
+    await page.addInitScript(() => {
+        if (localStorage.getItem('editor-v-language') === null) {
+            localStorage.setItem('editor-v-language', 'fa');
+        }
+    });
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');

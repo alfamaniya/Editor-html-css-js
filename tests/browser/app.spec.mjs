@@ -16,8 +16,16 @@ test('loads the editor workspace and sandboxed preview', async ({ page }) => {
 
 test('keeps the tools sidebar backdrop lightweight and preserves drawer behavior', async ({ page }) => {
     await page.goto('/');
-    const backdrop = page.locator('#toolbarSidebarBackdrop');
 
+    // Settings is a header action outside the tools sidebar; verify it before
+    // opening the backdrop that intentionally covers the page behind the drawer.
+    await expect(page.locator('#btnSettings')).toBeVisible();
+    await page.locator('#btnSettings').click();
+    await expect(page.locator('#settingsTitle')).toBeVisible();
+    await page.locator('#btnSettingsSaveReturn').click();
+    await expect(page.locator('#settingsTitle')).toBeHidden();
+
+    const backdrop = page.locator('#toolbarSidebarBackdrop');
     await page.locator('#toolbarSidebarOpen').click();
     await expect(backdrop).toBeVisible();
     await expect(backdrop).toHaveClass(/is-visible/);
@@ -26,11 +34,7 @@ test('keeps the tools sidebar backdrop lightweight and preserves drawer behavior
     expect(await backdrop.evaluate((element) => getComputedStyle(element).transitionProperty)).toContain('opacity');
     await expect(backdrop).toHaveCSS('transition-duration', '0.26s');
 
-    await expect(page.locator('#btnSettings')).toBeVisible();
-    await page.locator('#btnSettings').click();
-    await expect(page.locator('#settingsTitle')).toBeVisible();
-    await page.locator('#btnSettingsSaveReturn').click();
-
+    // Word Tree is part of the sidebar and must remain available above the backdrop.
     await expect(page.locator('#btnWordTree')).toBeVisible();
     await page.locator('#btnWordTree').click();
     await expect(page.locator('.word-tree-dialog')).toBeVisible();

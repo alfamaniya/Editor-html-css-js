@@ -12,7 +12,7 @@
 - CR-2026-003-cloudflare-preview.md: آماده‌سازی بستهٔ Cloudflare Pages و راه‌اندازی Previewهای Pull Request.
 - CR-2026-005-toolbar-backdrop-performance.md: سبک‌سازی لایهٔ تاریک سایدبار ابزارها و حفظ افکت فایل‌منیجر.
 - CR-2026-006-sidebar-close-and-asset-versioning.md: اصلاح چرخهٔ خروج سایدبار و نسخه‌گذاری منابع ثابت برای Cache Busting.
-- architecture/: مستندات ساختار و معماری.
+- architecture/: مستندات ساختار و معماری.\n- [PROJECT-STRUCTURE.md](architecture/PROJECT-STRUCTURE.md): نقشه کامل ساختار پروژه همراه با توضیحات فارسی فایل‌ها و پوشه‌ها.
 - testing/: راهنماها و چک‌لیست‌های تست.
 - suggestions/: پیشنهادهای ثبت‌شده برای توسعه.
 

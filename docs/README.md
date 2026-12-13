@@ -11,6 +11,7 @@
 - CR-2026-002-element-inspector.md: بازسازی Element Inspector.
 - CR-2026-003-cloudflare-preview.md: آماده‌سازی بستهٔ Cloudflare Pages و راه‌اندازی Previewهای Pull Request.
 - CR-2026-005-toolbar-backdrop-performance.md: سبک‌سازی لایهٔ تاریک سایدبار ابزارها و حفظ افکت فایل‌منیجر.
+- CR-2026-006-sidebar-close-and-asset-versioning.md: اصلاح چرخهٔ خروج سایدبار و نسخه‌گذاری منابع ثابت برای Cache Busting.
 - architecture/: مستندات ساختار و معماری.
 - testing/: راهنماها و چک‌لیست‌های تست.
 - suggestions/: پیشنهادهای ثبت‌شده برای توسعه.
@@ -26,6 +27,7 @@ This directory contains Change Requests, architecture documentation, testing ref
 - CR-2026-002-element-inspector.md: Element Inspector rebuild.
 - CR-2026-003-cloudflare-preview.md: Cloudflare Pages package preparation and PR Preview setup.
 - CR-2026-005-toolbar-backdrop-performance.md: lightweight tools sidebar backdrop and preserved File Manager effects.
+- CR-2026-006-sidebar-close-and-asset-versioning.md: sidebar close lifecycle and static asset cache busting.
 - architecture/: architecture and structure documents.
 - testing/: test guides and checklists.
 - suggestions/: recorded development proposals.

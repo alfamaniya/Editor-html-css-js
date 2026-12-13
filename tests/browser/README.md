@@ -27,6 +27,8 @@ npm run test:browser
 - ایجاد فایل از File Manager
 - تغییر زبان و جهت نوشتار
 - فعال‌سازی Inspector، هایلایت Hover و انتخاب المان
+- حفظ قفل اسکرول تا پایان انیمیشن خروج سایدبار و بازگردانی فوکوس پس از بسته‌شدن
+- یکسان‌بودن شناسهٔ نسخهٔ HTML با پارامتر cache-busting همهٔ منابع محلی
 - نمایش تطبیق HTML/CSS و ناوبری به محدودهٔ سورس
 - لغو انتخاب، بستن پنل و انتخاب مجدد
 - تازه‌سازی نتایج پس از تغییر سورس
@@ -62,6 +64,8 @@ On Linux/CI, use `npx playwright install --with-deps chromium` when system brows
 - File creation through the File Manager
 - Interface language and text-direction switching
 - Inspector activation, hover highlighting, and element selection
+- Sidebar scroll-lock retention through the exit transition and deferred focus restoration
+- Matching the HTML release identifier with cache-busting parameters on all local assets
 - HTML/CSS source matches and source-range navigation
 - Selection cancellation, panel closing, and re-selection
 - Refreshing results after source edits

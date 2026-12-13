@@ -10,16 +10,39 @@
         if (!sidebar || !openButton || !closeButton || !backdrop) return;
 
         let isOpen = false;
-        const transitionFallbackMs = 320;
+        const transitionFallbackMs = 340;
         let backdropCloseTimer = null;
+        let drawerCloseTimer = null;
+        let restoreFocusAfterClose = false;
+
+        function finishDrawerClose() {
+            if (isOpen) return;
+            if (drawerCloseTimer !== null) {
+                window.clearTimeout(drawerCloseTimer);
+                drawerCloseTimer = null;
+            }
+            document.body.classList.remove('toolbar-sidebar-active');
+            if (restoreFocusAfterClose) {
+                restoreFocusAfterClose = false;
+                openButton.focus();
+            }
+        }
 
         function setOpen(nextOpen, options) {
             const settings = options || {};
             const wasOpen = isOpen;
             isOpen = Boolean(nextOpen);
 
+            if (isOpen) {
+                if (drawerCloseTimer !== null) {
+                    window.clearTimeout(drawerCloseTimer);
+                    drawerCloseTimer = null;
+                }
+                restoreFocusAfterClose = false;
+            }
+
             document.body.classList.toggle('toolbar-sidebar-open', isOpen);
-            document.body.classList.toggle('toolbar-sidebar-active', isOpen);
+            if (isOpen) document.body.classList.add('toolbar-sidebar-active');
             sidebar.setAttribute('aria-hidden', String(!isOpen));
             openButton.setAttribute('aria-expanded', String(isOpen));
             openButton.setAttribute('aria-label', window.ProjectI18n ? window.ProjectI18n.t(isOpen ? 'Close tools sidebar' : 'Open tools sidebar') : (isOpen ? 'Close tools sidebar' : 'Open tools sidebar'));
@@ -66,10 +89,23 @@
             } else {
                 sidebar.removeAttribute('role');
                 sidebar.removeAttribute('aria-modal');
+                const reducedMotion = window.matchMedia &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (wasOpen && !reducedMotion) {
+                    restoreFocusAfterClose = settings.focus === 'open';
+                    if (drawerCloseTimer !== null) window.clearTimeout(drawerCloseTimer);
+                    drawerCloseTimer = window.setTimeout(finishDrawerClose, transitionFallbackMs);
+                } else {
+                    restoreFocusAfterClose = false;
+                    finishDrawerClose();
+                }
             }
 
             if (settings.focus === 'close' && isOpen) closeButton.focus();
-            else if (!isOpen && settings.focus === 'open') openButton.focus();
+            else if (!isOpen && settings.focus === 'open' && (!wasOpen ||
+                (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches))) {
+                openButton.focus();
+            }
         }
 
         document.addEventListener('workspace-drawer-open', function (event) {
@@ -103,6 +139,12 @@
             }
             backdrop.hidden = true;
             backdrop.classList.remove('is-closing');
+        });
+
+        sidebar.addEventListener('transitionend', function (event) {
+            if (event.target === sidebar && event.propertyName === 'transform' && !isOpen) {
+                finishDrawerClose();
+            }
         });
 
         document.addEventListener('keydown', function (event) {

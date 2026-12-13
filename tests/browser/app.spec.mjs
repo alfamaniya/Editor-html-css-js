@@ -15,6 +15,7 @@ test('loads the editor workspace and sandboxed preview', async ({ page }) => {
 
 
 test('keeps the tools sidebar backdrop lightweight and preserves drawer behavior', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
     // Settings is a header action outside the tools sidebar; verify it before
@@ -40,13 +41,38 @@ test('keeps the tools sidebar backdrop lightweight and preserves drawer behavior
     await expect(page.locator('.word-tree-dialog')).toBeVisible();
     await page.locator('#wordTreeClose').click();
 
+    await expect(page.locator('body')).toHaveClass(/toolbar-sidebar-active/);
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
     await backdrop.click({ position: { x: 12, y: 12 } });
     await expect(backdrop).toHaveClass(/is-closing/);
     await expect(backdrop).toHaveCSS('pointer-events', 'auto');
     await expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('body')).toHaveClass(/toolbar-sidebar-active/);
+    await expect(page.locator('body')).not.toHaveClass(/toolbar-sidebar-open/);
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
     await expect(backdrop).toBeHidden();
     await expect(backdrop).not.toHaveClass(/is-closing/);
+    await expect(page.locator('body')).not.toHaveClass(/toolbar-sidebar-active/);
     await expect(page.locator('#toolbarSidebar')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('#toolbarSidebarOpen')).toBeFocused();
+});
+
+test('versions every local stylesheet and script from the HTML release identifier', async ({ page }) => {
+    await page.goto('/');
+
+    const version = await page.locator('meta[name="app-version"]').getAttribute('content');
+    expect(version).toMatch(/^\\d{4}\\.\\d{2}\\.\\d{2}\\.\\d+$/);
+
+    const localAssets = await page.locator('link[rel="stylesheet"][href], script[src]').evaluateAll((elements) => {
+        return elements.map((element) => {
+            const rawUrl = element.getAttribute('href') || element.getAttribute('src');
+            const url = new URL(rawUrl, window.location.href);
+            return url.origin === window.location.origin ? url : null;
+        }).filter(Boolean).map((url) => ({ pathname: url.pathname, version: url.searchParams.get('v') }));
+    });
+
+    expect(localAssets.length).toBeGreaterThan(0);
+    for (const asset of localAssets) expect(asset.version, asset.pathname).toBe(version);
 });
 
 test('retains the File Manager backdrop blur', async ({ page }) => {

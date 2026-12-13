@@ -46,8 +46,9 @@
 - npm run build:pages: ساخت بستهٔ ایزولهٔ Cloudflare Pages.
 
 ### وضعیت جاری
-- آخرین مبنای ادغام‌شدهٔ بررسی‌شده: `main` در Commit `f5292f4e40f6ecd91e30de2dd10970c1a4556bee`.
-- CR-2026-005: لایهٔ تاریک سایدبار ابزارها بدون backdrop blur؛ هنگام fade-out کلیک‌ها تا پایان transition روی overlay مسدود می‌مانند تا به صفحهٔ زیرین نرسند.
+- آخرین مبنای بررسی‌شده پیش از CR-2026-006: `main` در Commit `7fb572c3914206a0034ce3f9417ee06d302f7e92`.
+- CR-2026-005: لایهٔ تاریک سایدبار ابزارها بدون backdrop blur؛ هنگام fade-out کلیک‌ها تا پایان transition روی overlay مسدود می‌مانند.
+- CR-2026-006: قفل اسکرول سایدبار تا پایان حرکت خروج پنل حفظ می‌شود و بازگردانی فوکوس به دکمهٔ بازکننده پس از پایان انیمیشن انجام می‌شود؛ منابع محلی با شناسهٔ نسخهٔ HTML cache-bust می‌شوند.
 - Blur فایل‌منیجر بدون تغییر باقی می‌ماند.
 - تست‌های Playwright برای رفتار سایدبار ابزارها و حفظ Blur فایل‌منیجر اضافه شده‌اند؛ نتیجهٔ اجرای CI پس از Commit باید بررسی شود.
 
@@ -95,7 +96,7 @@ A web-based HTML, CSS, and JavaScript editor with live Preview, multi-file manag
 - npm run build:pages: isolated Cloudflare Pages package.
 
 ### Current state
-- Last verified merged baseline before CR-2026-005: `main` at commit `f5292f4e40f6ecd91e30de2dd10970c1a4556bee`.
+- Last verified baseline before CR-2026-006: `main` at commit `7fb572c3914206a0034ce3f9417ee06d302f7e92`.
 - CR-2026-005: the tools sidebar backdrop uses a dark overlay without backdrop blur; pointer input remains intercepted until fade-out completes, preventing click-through to the underlying page.
 - The File Manager backdrop blur remains unchanged.
 - Playwright coverage has been added for tools sidebar behavior and File Manager blur preservation; CI results must be checked after the commit.

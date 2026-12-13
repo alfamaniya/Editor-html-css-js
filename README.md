@@ -1,4 +1,4 @@
-> **Cloudflare Preview:** https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev
+> **Cloudflare Preview:** https://fix-cr-2026-004-playwright-r.editor-html-css-js-preview.pages.dev
 
 # Editor HTML / CSS / JavaScript
 

@@ -7,6 +7,10 @@
 
 این پوشه شامل ابزارهای ساخت، بررسی یکپارچگی و تست‌های خودکار پروژه است.
 
+### نسخه‌گذاری منابع ثابت
+
+فایل index.html شناسهٔ انتشار را در meta با نام app-version نگه می‌دارد و همان مقدار را در query parameter با نام v برای تمام فایل‌های CSS و JavaScript محلی به کار می‌برد. پس از هر انتشار جدید، این شناسه را افزایش دهید. build-test-editor.mjs پارامتر نسخه را هنگام جایگزینی منابع می‌پذیرد و فایل مستقل را بدون URLهای خارجی تولید می‌کند.
+
 ### ساخت بستهٔ Cloudflare Pages
 
 فرمان npm run build:pages خروجی ایزولهٔ dist/ را از فایل‌های Runtime لازم می‌سازد: index.html، style.css، script.js، locales/ و src/. فایل‌های مستندات، تست‌ها، workflowها و ابزارهای توسعه وارد بسته نمی‌شوند. پوشهٔ خروجی تولیدشده است و نباید دستی ویرایش یا Commit شود.
@@ -46,6 +50,10 @@ npm run test:browser
 ## English
 
 This directory contains build utilities, integrity checks, and automated project tests.
+
+### Static asset versioning
+
+The index.html file stores the release identifier in the app-version meta element and uses the same v query parameter for every local CSS and JavaScript asset. Increment this identifier for each new release. build-test-editor.mjs accepts versioned asset references when inlining the standalone editor.
 
 ### Build the Cloudflare Pages package
 

@@ -9,6 +9,7 @@
 - حفظ قفل اسکرول سایدبار تا پایان انیمیشن خروج پنل و بازگردانی فوکوس پس از بسته‌شدن.
 - افزودن شناسهٔ نسخه در HTML و استفاده از آن برای Cache Busting تمام منابع محلی CSS و JavaScript.
 - افزودن تست مرورگری برای چرخهٔ خروج سایدبار در viewport موبایل و یکسان‌بودن نسخهٔ منابع.
+- سازگارکردن سازندهٔ نسخهٔ مستقل با query parameter نسخهٔ منابع CSS و JavaScript.
 - اصلاح بستن سایدبار با کلیک روی فضای خالی: overlay تا پایان fade-out کلیک‌ها را دریافت می‌کند تا تعامل ناخواسته با صفحهٔ زیرین رخ ندهد.
 - Removed backdrop blur from the tools sidebar overlay while preserving its short opacity/transform transitions and the File Manager blur.
 - Added Playwright regression coverage for header Settings access, sidebar Word Tree access, backdrop dismissal, and File Manager backdrop styling.
@@ -29,6 +30,7 @@
 - Keep the tools sidebar scroll lock active until its closing transform finishes; restore focus only after the drawer has completed closing.
 - Add a single HTML release identifier and apply it as a cache-busting query parameter to every local stylesheet and script.
 - Add mobile-viewport regression coverage for the sidebar close lifecycle and a browser contract test for versioned local assets.
+- Update the standalone editor builder to accept versioned CSS and JavaScript asset URLs.
 - Fixed backdrop-click dismissal so the overlay continues intercepting pointer input through fade-out, preventing unintended interaction with the underlying page.
 - Removed backdrop blur from the tools sidebar overlay while preserving its short opacity/transform transitions and the File Manager blur.
 - Added Playwright regression coverage for header Settings access, sidebar Word Tree access, backdrop dismissal, and File Manager backdrop styling.

@@ -215,7 +215,7 @@ async function build() {
     for (const filename of cssFiles) {
         const css = await readText(resolve(root, filename));
         const escapedFilename = filename.replace(/\./g, '\\.');
-        const stylesheetTag = new RegExp('<link rel="stylesheet" href="' + escapedFilename + '">', 'g');
+        const stylesheetTag = new RegExp('<link rel="stylesheet" href="' + escapedFilename + '(?:\\?[^"]*)?">', 'g');
         const placeholder = '__STANDALONE_ASSET_' + filename.replace(/\W/g, '_') + '__';
         html = replaceExactlyOnce(html, stylesheetTag, placeholder, 'stylesheet reference to ' + filename);
         const escapedCss = escapeInlineStyle(css);
@@ -226,7 +226,7 @@ async function build() {
     for (const filename of scriptFiles) {
         const script = await readText(resolve(root, filename));
         const escapedFilename = filename.replace(/\./g, '\\.');
-        const scriptTag = new RegExp('<script\\s+src=["\\x27]' + escapedFilename + '["\\x27]\\s*>\\s*</script\\s*>', 'i');
+        const scriptTag = new RegExp('<script\\s+src=["\\x27]' + escapedFilename + '(?:\\?[^"\\x27]*)?["\\x27]\\s*>\\s*</script\\s*>', 'i');
         const placeholder = '__STANDALONE_ASSET_' + filename.replace(/\W/g, '_') + '__';
         html = replaceExactlyOnce(html, scriptTag, placeholder, 'script reference to ' + filename);
         const escapedScript = escapeInlineScript(script);

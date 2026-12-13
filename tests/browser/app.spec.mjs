@@ -41,7 +41,11 @@ test('keeps the tools sidebar backdrop lightweight and preserves drawer behavior
     await page.locator('#wordTreeClose').click();
 
     await backdrop.click({ position: { x: 12, y: 12 } });
+    await expect(backdrop).toHaveClass(/is-closing/);
+    await expect(backdrop).toHaveCSS('pointer-events', 'auto');
     await expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+    await expect(backdrop).toBeHidden();
+    await expect(backdrop).not.toHaveClass(/is-closing/);
     await expect(page.locator('#toolbarSidebar')).toHaveAttribute('aria-hidden', 'true');
 });
 

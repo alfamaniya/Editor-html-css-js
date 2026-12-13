@@ -6,6 +6,7 @@
 ## فارسی
 
 ### Unreleased
+- اصلاح بستن سایدبار با کلیک روی فضای خالی: overlay تا پایان fade-out کلیک‌ها را دریافت می‌کند تا تعامل ناخواسته با صفحهٔ زیرین رخ ندهد.
 - Removed backdrop blur from the tools sidebar overlay while preserving its short opacity/transform transitions and the File Manager blur.
 - Added Playwright regression coverage for header Settings access, sidebar Word Tree access, backdrop dismissal, and File Manager backdrop styling.
 - اجرای مرحله‌ای CR-2026-004 برای English/LTR به‌عنوان پیش‌فرض، حفظ ترجیح ذخیره‌شده و ترجمهٔ پنل‌های Settings، Backup & Restore، Suggestion Manager و Word Tree.
@@ -22,6 +23,7 @@
 ## English
 
 ### Unreleased
+- Fixed backdrop-click dismissal so the overlay continues intercepting pointer input through fade-out, preventing unintended interaction with the underlying page.
 - Removed backdrop blur from the tools sidebar overlay while preserving its short opacity/transform transitions and the File Manager blur.
 - Added Playwright regression coverage for header Settings access, sidebar Word Tree access, backdrop dismissal, and File Manager backdrop styling.
 - Began CR-2026-004 implementation for English/LTR defaults, stored-language preference, and localization of Settings, Backup & Restore, Suggestion Manager, and Word Tree.

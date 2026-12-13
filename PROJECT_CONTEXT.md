@@ -47,7 +47,7 @@
 
 ### وضعیت جاری
 - آخرین مبنای ادغام‌شدهٔ بررسی‌شده: `main` در Commit `f5292f4e40f6ecd91e30de2dd10970c1a4556bee`.
-- CR-2026-005: لایهٔ تاریک سایدبار ابزارها بدون backdrop blur؛ انیمیشن کوتاه opacity/transform حفظ شده است.
+- CR-2026-005: لایهٔ تاریک سایدبار ابزارها بدون backdrop blur؛ هنگام fade-out کلیک‌ها تا پایان transition روی overlay مسدود می‌مانند تا به صفحهٔ زیرین نرسند.
 - Blur فایل‌منیجر بدون تغییر باقی می‌ماند.
 - تست‌های Playwright برای رفتار سایدبار ابزارها و حفظ Blur فایل‌منیجر اضافه شده‌اند؛ نتیجهٔ اجرای CI پس از Commit باید بررسی شود.
 
@@ -96,7 +96,7 @@ A web-based HTML, CSS, and JavaScript editor with live Preview, multi-file manag
 
 ### Current state
 - Last verified merged baseline before CR-2026-005: `main` at commit `f5292f4e40f6ecd91e30de2dd10970c1a4556bee`.
-- CR-2026-005: the tools sidebar backdrop uses a dark overlay without backdrop blur; its short opacity/transform transitions remain.
+- CR-2026-005: the tools sidebar backdrop uses a dark overlay without backdrop blur; pointer input remains intercepted until fade-out completes, preventing click-through to the underlying page.
 - The File Manager backdrop blur remains unchanged.
 - Playwright coverage has been added for tools sidebar behavior and File Manager blur preservation; CI results must be checked after the commit.
 

@@ -10,7 +10,8 @@
         if (!sidebar || !openButton || !closeButton || !backdrop) return;
 
         let isOpen = false;
-        const transitionFallbackMs = 280;
+        const transitionFallbackMs = 320;
+        let backdropCloseTimer = null;
 
         function setOpen(nextOpen, options) {
             const settings = options || {};
@@ -25,6 +26,11 @@
             openButton.title = isOpen ? 'بستن سایدبار تنظیمات' : 'باز کردن سایدبار تنظیمات';
 
             if (isOpen) {
+                if (backdropCloseTimer !== null) {
+                    window.clearTimeout(backdropCloseTimer);
+                    backdropCloseTimer = null;
+                }
+                backdrop.classList.remove('is-closing');
                 backdrop.hidden = false;
                 backdrop.setAttribute('aria-hidden', 'false');
                 /* آغاز قطعی انیمیشن محوشدن پس‌زمینه؛ همان چرخهٔ فایل‌منیجر. */
@@ -36,10 +42,20 @@
 
                 if (!wasOpen || (window.matchMedia &&
                     window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                    backdrop.classList.remove('is-closing');
                     backdrop.hidden = true;
                 } else {
-                    window.setTimeout(function () {
-                        if (!isOpen) backdrop.hidden = true;
+                    /* Keep the backdrop interactive while its opacity transitions out. */
+                    backdrop.classList.add('is-closing');
+                    if (backdropCloseTimer !== null) {
+                        window.clearTimeout(backdropCloseTimer);
+                    }
+                    backdropCloseTimer = window.setTimeout(function () {
+                        backdropCloseTimer = null;
+                        if (!isOpen && backdrop.classList.contains('is-closing')) {
+                            backdrop.hidden = true;
+                            backdrop.classList.remove('is-closing');
+                        }
                     }, transitionFallbackMs);
                 }
             }
@@ -75,6 +91,18 @@
         /* همانند فایل‌منیجر، هر کلیک روی فضای بیرون پنل آن را می‌بندد. */
         backdrop.addEventListener('click', function () {
             setOpen(false, { focus: 'open' });
+        });
+
+        backdrop.addEventListener('transitionend', function (event) {
+            if (event.target !== backdrop || event.propertyName !== 'opacity' ||
+                isOpen || !backdrop.classList.contains('is-closing')) return;
+
+            if (backdropCloseTimer !== null) {
+                window.clearTimeout(backdropCloseTimer);
+                backdropCloseTimer = null;
+            }
+            backdrop.hidden = true;
+            backdrop.classList.remove('is-closing');
         });
 
         document.addEventListener('keydown', function (event) {

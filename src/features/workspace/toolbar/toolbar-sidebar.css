@@ -200,6 +200,11 @@ body:not(.toolbar-sidebar-open) .toolbar-sidebar {
     opacity: 1;
     pointer-events: auto;
 }
+.toolbar-sidebar-backdrop.is-closing {
+    opacity: 0;
+    /* Keep intercepting pointer input until the fade-out has fully finished. */
+    pointer-events: auto;
+}
 .file-manager-backdrop.is-visible {
     opacity: 1;
     -webkit-backdrop-filter: blur(4px);

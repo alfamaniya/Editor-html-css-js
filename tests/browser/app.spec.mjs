@@ -61,7 +61,7 @@ test('versions every local stylesheet and script from the HTML release identifie
     await page.goto('/');
 
     const version = await page.locator('meta[name="app-version"]').getAttribute('content');
-    expect(version).toMatch(/^\\d{4}\\.\\d{2}\\.\\d{2}\\.\\d+$/);
+    expect(version).toMatch(/^[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+$/);
 
     const localAssets = await page.locator('link[rel="stylesheet"][href], script[src]').evaluateAll((elements) => {
         return elements.map((element) => {

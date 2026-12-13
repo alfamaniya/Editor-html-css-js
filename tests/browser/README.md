@@ -56,7 +56,7 @@ On Linux/CI, use `npx playwright install --with-deps chromium` when system brows
 
 - Main workspace startup and sandboxed Preview presence
 - Rendering edited HTML inside the Preview iframe
-- Tools sidebar backdrop rendering, Settings/Word Tree access, and backdrop-click dismissal
+- Tools sidebar backdrop rendering, header Settings access, sidebar Word Tree access, and backdrop-click dismissal
 - Lightweight tools sidebar overlay without backdrop blur; File Manager blur regression coverage
 - Word Tree focus cycle and Escape behavior
 - File creation through the File Manager

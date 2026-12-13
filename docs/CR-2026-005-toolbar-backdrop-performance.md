@@ -23,13 +23,13 @@
 ### معیارهای پذیرش
 - لایهٔ سایدبار هنگام باز بودن فقط یک پوشش تیرهٔ ساده باشد و Blur اعمال نکند.
 - transition کوتاه overlay و حرکت پنل حفظ شود.
-- Settings و Word Tree مانند قبل در دسترس باشند.
+- Settings از نوار بالایی و Word Tree از داخل سایدبار در دسترس باشند.
 - کلیک روی backdrop سایدبار را ببندد.
 - File Manager همچنان Blur خود را داشته باشد.
 - در حالت `prefers-reduced-motion: reduce` transitionها غیرفعال باشند.
 
 ### آزمون‌ها
-- Playwright: CSS محاسبه‌شدهٔ overlay سایدبار، بازشدن Settings و Word Tree، کلیک روی backdrop و حفظ Blur فایل‌منیجر.
+- Playwright: CSS محاسبه‌شدهٔ overlay سایدبار، دسترسی به Settings از نوار بالایی و Word Tree از سایدبار، کلیک روی backdrop و حفظ Blur فایل‌منیجر.
 - اجرای کامل `npm test`، `npm run build:pages` و `npm run test:browser` در GitHub Actions پس از Commit.
 
 ### وضعیت اجرا
@@ -62,7 +62,7 @@ Reduce the graphical effects behind the tools sidebar to improve compatibility w
 - Transitions are disabled when `prefers-reduced-motion: reduce` is active.
 
 ### Tests
-- Playwright: computed sidebar overlay styles, Settings and Word Tree access, backdrop-click dismissal, and File Manager blur preservation.
+- Playwright: computed sidebar overlay styles, header Settings access, sidebar Word Tree access, backdrop-click dismissal, and File Manager blur preservation.
 - Run `npm test`, `npm run build:pages`, and `npm run test:browser` in GitHub Actions after the commit.
 
 ### Implementation status

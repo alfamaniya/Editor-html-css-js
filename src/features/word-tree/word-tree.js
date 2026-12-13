@@ -381,7 +381,7 @@
         const css = [];
         addGroup(css, 'Properties', wordItems(data.cssProperties, 'CSS', 'css', 'Properties', 'css-property', {}, data), 'CSS', 'css');
         const valueGroups = Object.keys(data.cssValues || {}).sort().map(function (property) {
-            return branch(property, wordItems(data.cssValues[property], 'CSS', 'css', 'Property Values', 'css-value', {context:property}, data), {language:'CSS', languageKey:'css', group:'Property Values'});
+            return branch(property, wordItems(data.cssValues[property], 'CSS', 'css', 'Property Values', 'css-value', {context:property}, data), {language:'CSS', languageKey:'css', group:'Property Values', kind:'code-group'});
         });
         addGroup(css, 'Property Values', valueGroups, 'CSS', 'css');
         addGroup(css, 'At-Rules', wordItems(data.cssAtRules, 'CSS', 'css', 'At-Rules', 'css-at-rule', {}, data), 'CSS', 'css');
@@ -397,7 +397,7 @@
         const js = [];
         addGroup(js, 'Language & Browser API Words', wordItems(data.jsWords, 'JavaScript', 'js', 'Language & Browser API Words', 'js-word', {}, data), 'JavaScript', 'js');
         const memberGroups = Object.keys(data.jsMembers || {}).sort().map(function (root) {
-            return branch(root, wordItems(data.jsMembers[root], 'JavaScript', 'js', 'Members', 'js-member', {context:root}, data), {language:'JavaScript', languageKey:'js', group:'Members'});
+            return branch(root, wordItems(data.jsMembers[root], 'JavaScript', 'js', 'Members', 'js-member', {context:root}, data), {language:'JavaScript', languageKey:'js', group:'Members', kind:'code-group'});
         });
         addGroup(js, 'Members & API Methods', memberGroups, 'JavaScript', 'js');
         addGroup(js, 'Snippets', wordItems(data.snippets && data.snippets.js, 'JavaScript', 'js', 'Snippets', 'js-snippet', {}, data), 'JavaScript', 'js');
@@ -442,6 +442,7 @@
         details.open = depth === 0 || expandAll || searching;
         const summary = document.createElement('summary');
         const label = document.createElement('span');
+        if (node.kind === 'code-group') label.className = 'word-tree-branch-code-label';
         label.textContent = node.name;
         const count = document.createElement('span');
         count.className = 'word-tree-branch-count'; count.textContent = countWords(node).toLocaleString();
@@ -472,7 +473,8 @@
             .map(function (node) { return filterTree(node, query); }).filter(Boolean);
         const total = visible.reduce(function (sum, node) { return sum + countWords(node); }, 0);
         const branches = visible.reduce(function (sum, node) { return sum + countBranches(node); }, 0);
-        stats.textContent = total.toLocaleString() + ' clickable entries · ' + branches.toLocaleString() + ' branches';
+        const statsMessage = total.toLocaleString() + ' clickable entries · ' + branches.toLocaleString() + ' branches';
+        stats.textContent = window.ProjectI18n ? window.ProjectI18n.t(statsMessage) : statsMessage;
         if (!visible.length || !total) {
             const empty = document.createElement('p');
             empty.className = 'word-tree-empty';
@@ -482,7 +484,7 @@
         visible.forEach(function (node) { renderNode(node, treeContent, 0, Boolean(query)); });
     }
 
-    function persianDescription(item) {
+    function localizedDescription(item) {
         const name = item.name, key = name.toLowerCase();
         if (item.kind === 'html-element') return 'تگ «' + name + '» بخشی از ساختار سند HTML است. ' + (tagDescriptions[key] || 'برای نمایش یا سازمان‌دهی محتوا در صفحه استفاده می‌شود.') + ' نمونهٔ زیر شکل پایهٔ استفاده از این تگ را نشان می‌دهد.';
         if (item.kind === 'html-attribute' || item.kind === 'html-tag-attribute') return 'ویژگی «' + name + '» اطلاعات یا رفتاری را به عنصر HTML اضافه می‌کند. ' + (attrDescriptions[key] || 'معتبر بودن و معنای دقیق آن به نوع عنصر و قواعد HTML وابسته است.') + ' نمونه از یک عنصر مرتبط ساخته شده است.';
@@ -499,14 +501,17 @@
         if (item.kind === 'css-snippet' || item.kind === 'js-snippet') return 'این قطعه‌کد از مجموعهٔ snippetهای ویرایشگر استخراج شده است تا یک الگوی پرکاربرد را سریع درج کند. نام‌ها و مقدارهای نمونه را متناسب با پروژه بررسی کن.';
         if (item.kind === 'js-word') return 'واژه یا شناسهٔ «' + name + '» در بانک پیشنهادهای JavaScript و APIهای مرورگر پروژه وجود دارد. ' + (jsDescriptions[name] || 'معنای دقیق و امکان استفادهٔ آن به نوع شناسه، بافت کد و پشتیبانی محیط اجرا بستگی دارد.') + ' نمونه یک کاربرد کوتاه را نشان می‌دهد.';
         if (item.kind === 'js-member') return 'عضو «' + name + '» در مجموعهٔ «' + item.context + '» از اعضا و APIهای شناخته‌شدهٔ ویرایشگر قرار دارد. این نمونه دسترسی به عضو را نشان می‌دهد؛ برای فراخوانی متد باید آرگومان‌های لازم را وارد کنی.';
-        if (item.kind === 'next-word') return 'این گزینه یک ادامهٔ پیشنهادی برای بافت «' + (item.context || 'کد فعلی') + '» است. نمایش آن به متن قبل از مکان‌نما وابسته است؛ فقط زمانی آن را بپذیر که با ساختار کد سازگار باشد.';
+        if (item.kind === 'next-word') {
+            const context = item.context || (window.ProjectI18n ? window.ProjectI18n.t('کد فعلی') : 'کد فعلی');
+            return 'این گزینه یک ادامهٔ پیشنهادی برای بافت «' + context + '» است. نمایش آن به متن قبل از مکان‌نما وابسته است؛ فقط زمانی آن را بپذیر که با ساختار کد سازگار باشد.';
+        }
         return 'این مورد از داده‌های فعلی ویرایشگر استخراج شده است. کاربرد آن را در بافت درست زبان مربوط بررسی کن.';
     }
     function openDetails(item, button) {
         lastWordButton = button || null;
-        detailCategory.textContent = item.language + ' · ' + item.group;
+        detailCategory.textContent = item.language + ' · ' + (window.ProjectI18n ? window.ProjectI18n.t(item.group) : item.group);
         detailTitle.textContent = item.name;
-        detailDescription.textContent = persianDescription(item);
+        detailDescription.textContent = localizedDescription(item);
         detailCode.textContent = item.code || item.raw.insert || item.name;
         detailCopyStatus.textContent = '';
         detailModal.hidden = false;

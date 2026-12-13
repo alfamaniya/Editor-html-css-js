@@ -58,11 +58,137 @@ test('creates a file through the File Manager', async ({ page }) => {
 
 test('switches the interface language and text direction', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'ltr');
+
     await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'rtl');
+
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'ltr');
+});
+
+test('defaults to English LTR and localizes settings, backup, and Word Tree content', async ({ page }) => {
+    await page.addInitScript(() => localStorage.removeItem('editor-v-language'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+
+    await page.locator('#btnSettings').click();
+    await expect(page.locator('#settingsTitle')).toHaveText('Application settings');
+    await page.locator('[data-settings-nav="settingsBackupRestoreCard"]').click();
+    await expect(page.locator('#settingsBackupRestoreTitle')).toHaveText('Backup and restore');
+    await expect(page.locator('#backupRestoreStatus')).toHaveText('Ready to create or restore a backup.');
+    await page.locator('#backupRestoreFile').setInputFiles({
+        name: 'invalid.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from('not-json')
+    });
+    await expect(page.locator('#backupRestoreStatus')).toHaveText('The JSON file is invalid or incomplete.');
+
+    await page.locator('#btnSettingsSaveReturn').click();
+    await page.locator('#toolbarSidebarOpen').click();
+    await page.locator('#btnWordTree').click();
+    await page.locator('#wordTreeContent .word-tree-leaf').first().click();
+    await expect(page.locator('#wordDetailDescription')).not.toContainText(/[\u0600-\u06FF]/);
+    await expect(page.locator('#wordDetailDescription')).toHaveCSS('direction', 'ltr');
+    await expect(page.locator('#wordDetailCode')).not.toBeEmpty();
+
+    await page.locator('#wordDetailClose').click();
+    await page.locator('#wordTreeClose').click();
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('.workspace-brand')).toHaveCSS('direction', 'rtl');
+    await page.locator('#btnWordTree').click();
+    await expect(page.locator('.word-tree-dialog')).toHaveCSS('direction', 'rtl');
+
+    const firstLeaf = page.locator('#wordTreeContent .word-tree-leaf').first();
+    const leafCodeLabel = await firstLeaf.textContent();
+    await expect(page.locator('#wordTreeContent')).toContainText('عناصر');
+    await expect(firstLeaf).toHaveText(leafCodeLabel);
+    await expect(firstLeaf).toHaveAttribute('title', /نمایش جزئیات و نمونه/);
+});
+
+test('Suggestion Manager follows the selected interface direction', async ({ page }) => {
+    await page.addInitScript(() => localStorage.removeItem('editor-v-language'));
+    await page.goto('/');
+    await page.locator('#btnSettings').click();
+    await page.locator('#btnSuggestionManager').click();
+
+    const manager = page.locator('#suggestionManagerModal');
+    await expect(manager).toBeVisible();
+    await expect(manager).toContainText('Manage suggestions');
+    await expect(manager).toHaveAttribute('dir', 'ltr');
+
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(manager).toHaveAttribute('dir', 'rtl');
+
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(manager).toHaveAttribute('dir', 'ltr');
+});
+
+test('preserves the selected language after reload', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('editor-v-language', 'fa'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+
+    await page.locator('#languageToggleButton').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+});
+
+test('falls back to English when the stored language is invalid', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('editor-v-language', 'invalid'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+});
+
+test('continues when language storage is unavailable', async ({ page }) => {
+    await page.addInitScript(() => {
+        Storage.prototype.getItem = () => { throw new Error('Storage blocked'); };
+        Storage.prototype.setItem = () => { throw new Error('Storage blocked'); };
+    });
+    await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
 
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+});
+
+test('does not translate user-authored editor code', async ({ page }) => {
+    await page.goto('/');
+    const editor = page.getByRole('textbox', { name: 'Editor html' });
+    const userCode = '<p>متن نمونهٔ کاربر</p>';
+    await editor.fill(userCode);
+    await page.locator('#languageToggleButton').click();
+    await page.locator('#languageToggleButton').click();
+    await expect(editor).toHaveValue(userCode);
+});
+
+test('matches specific templates and translates nested dynamic placeholders', async ({ page }) => {
+    await page.goto('/');
+    const wordTreeDescription = await page.evaluate(() => window.ProjectI18n.t(
+        'تگ «a» بخشی از ساختار سند HTML است. برای ایجاد پیوند به بخش دیگری از صفحه یا یک نشانی اینترنتی استفاده می‌شود. نمونهٔ زیر شکل پایهٔ استفاده از این تگ را نشان می‌دهد.'
+    ));
+    expect(wordTreeDescription).toContain('The “a” tag is part of an HTML document');
+    expect(wordTreeDescription).not.toMatch(/[\u0600-\u06FF]/);
+
+    await page.locator('#languageToggleButton').click();
+    const restorePrompt = await page.evaluate(() => window.ProjectI18n.t(
+        'These sections will replace current data: Workspace settings and preferences, Project and editor files. A separate backup of the current sections will be requested before replacement. Make sure your browser saves it.'
+    ));
+    expect(restorePrompt).toContain('این بخش‌ها جایگزین داده‌های فعلی می‌شوند: تنظیمات و ترجیحات محیط، پروژه و فایل‌های ویرایشگر');
 });

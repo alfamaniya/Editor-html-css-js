@@ -1,3 +1,5 @@
+> **Cloudflare Preview:** https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev
+
 # Editor HTML / CSS / JavaScript
 
 ویرایشگر تحت وب برای نوشتن و اجرای زندهٔ کدهای HTML، CSS و JavaScript. این مخزن شامل رابط اصلی ویرایشگر، پیش‌نمایش زنده، مدیریت فایل‌ها، پیشنهاد کد، تنظیمات، ترجمه‌ها و ابزارهای ساخت و اعتبارسنجی است.

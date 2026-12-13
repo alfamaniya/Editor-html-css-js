@@ -6,9 +6,9 @@
 ## فارسی
 
 ### وضعیت
-**تأییدشده برای ثبت مستندات؛ اجرای تغییرات کد هنوز تأیید نشده است.**
+**اجرای تغییرات و ثبت Commitها تأیید شده است؛ CR در حال اجراست.**
 
-مالک پروژه در تاریخ 2026-12-12 متن و محدوده این Change Request را تأیید کرده است. این تأیید فقط ثبت همین سند را شامل می‌شود و مجوز ایجاد Branch اجرایی، تغییر کد، تغییر تنظیمات، Merge یا انتشار نیست. هر مرحله اجرایی به تأیید متناسب و جداگانه نیاز دارد.
+مالک پروژه در تاریخ 2026-12-12 محدوده مراحل ۱ تا ۸ و ثبت Commitهای لازم را تأیید کرده است. این مجوز شامل ایجاد/به‌روزرسانی کد و مستندات در Branch اجرایی است؛ Merge، حذف Branch و انتشار Production خارج از محدوده و نیازمند تأیید جداگانه‌اند.
 
 ### مبنای بررسی
 - Repository: `alfamaniya/Editor-html-css-js`
@@ -109,8 +109,8 @@
 ### تأیید
 - تأییدکننده: مالک پروژه
 - تاریخ تأیید: 2026-12-12
-- محدوده تأیید: ثبت همین سند Change Request در Repository
-- خارج از محدوده: ایجاد Branch اجرایی، تغییر کد، تغییر تنظیمات، Merge، حذف Branch و انتشار
+- محدوده تأیید: اجرای مراحل ۱ تا ۸ و ثبت Commitهای لازم در `feature/cr-2026-004-localization`.
+- خارج از محدوده: Merge، حذف Branch و انتشار Production؛ این عملیات تأیید جداگانه می‌خواهند.
 
 ---
 
@@ -118,9 +118,9 @@
 ## English
 
 ### Status
-**Approved for documentation only; implementation is not yet authorized.**
+**Implementation and commit creation are approved; the CR is in progress.**
 
-The project owner approved this Change Request's text and scope on 2026-12-12. This approval covers creating this document only. It does not authorize an implementation branch, code changes, configuration changes, merging, or deployment. Each execution stage requires its own appropriate approval.
+On 2026-12-12, the project owner approved execution of stages 1–8 and the commits required to complete this CR. This authorization covers code and documentation changes on the implementation branch. Merging, branch deletion, and production deployment remain out of scope and require separate approval.
 
 ### Review baseline
 - Repository: `alfamaniya/Editor-html-css-js`
@@ -221,5 +221,5 @@ The approved project policy defines English as the primary interface language an
 ### Approval
 - Approver: Project owner
 - Approval date: 2026-12-12
-- Approved scope: Create this Change Request document in the repository
-- Out of scope: implementation branch, code changes, configuration changes, merge, branch deletion, and deployment
+- Approved scope: Execute stages 1–8 and create the required commits on `feature/cr-2026-004-localization`.
+- Out of scope: merge, branch deletion, and production deployment; each requires separate approval.

@@ -100,6 +100,7 @@ test('defaults to English LTR and localizes settings, backup, and Word Tree cont
 
     await page.locator('#wordDetailClose').click();
     await page.locator('#wordTreeClose').click();
+    await page.locator('#toolbarSidebarClose').click();
     await page.locator('#languageToggleButton').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await page.locator('#btnWordTree').click();

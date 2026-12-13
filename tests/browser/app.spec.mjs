@@ -47,6 +47,8 @@ test('keeps the tools sidebar backdrop lightweight and preserves drawer behavior
     await expect(backdrop).toHaveClass(/is-closing/);
     await expect(backdrop).toHaveCSS('pointer-events', 'auto');
     await expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('#toolbarSidebar')).toHaveAttribute('aria-hidden', 'false');
+    await expect(page.locator('#toolbarSidebar')).toHaveAttribute('role', 'dialog');
     await expect(page.locator('body')).toHaveClass(/toolbar-sidebar-active/);
     await expect(page.locator('body')).not.toHaveClass(/toolbar-sidebar-open/);
     await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
@@ -54,6 +56,7 @@ test('keeps the tools sidebar backdrop lightweight and preserves drawer behavior
     await expect(backdrop).not.toHaveClass(/is-closing/);
     await expect(page.locator('body')).not.toHaveClass(/toolbar-sidebar-active/);
     await expect(page.locator('#toolbarSidebar')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('#toolbarSidebar')).not.toHaveAttribute('role', 'dialog');
     await expect(page.locator('#toolbarSidebarOpen')).toBeFocused();
 });
 

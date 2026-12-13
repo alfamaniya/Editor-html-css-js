@@ -21,11 +21,14 @@
                 window.clearTimeout(drawerCloseTimer);
                 drawerCloseTimer = null;
             }
-            document.body.classList.remove('toolbar-sidebar-active');
-            if (restoreFocusAfterClose) {
+            if (restoreFocusAfterClose || sidebar.contains(document.activeElement)) {
                 restoreFocusAfterClose = false;
                 openButton.focus();
             }
+            sidebar.setAttribute('aria-hidden', 'true');
+            sidebar.removeAttribute('role');
+            sidebar.removeAttribute('aria-modal');
+            document.body.classList.remove('toolbar-sidebar-active');
         }
 
         function setOpen(nextOpen, options) {
@@ -43,7 +46,7 @@
 
             document.body.classList.toggle('toolbar-sidebar-open', isOpen);
             if (isOpen) document.body.classList.add('toolbar-sidebar-active');
-            sidebar.setAttribute('aria-hidden', String(!isOpen));
+            if (isOpen) sidebar.setAttribute('aria-hidden', 'false');
             openButton.setAttribute('aria-expanded', String(isOpen));
             openButton.setAttribute('aria-label', window.ProjectI18n ? window.ProjectI18n.t(isOpen ? 'Close tools sidebar' : 'Open tools sidebar') : (isOpen ? 'Close tools sidebar' : 'Open tools sidebar'));
             openButton.title = isOpen ? 'بستن سایدبار تنظیمات' : 'باز کردن سایدبار تنظیمات';
@@ -87,8 +90,6 @@
                 sidebar.setAttribute('role', 'dialog');
                 sidebar.setAttribute('aria-modal', 'true');
             } else {
-                sidebar.removeAttribute('role');
-                sidebar.removeAttribute('aria-modal');
                 const reducedMotion = window.matchMedia &&
                     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 if (wasOpen && !reducedMotion) {

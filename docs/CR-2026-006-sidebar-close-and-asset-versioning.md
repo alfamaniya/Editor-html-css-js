@@ -16,7 +16,7 @@
 - کلاس `toolbar-sidebar-active` و قفل اسکرول تا پایان transition مربوط به `transform` حفظ می‌شوند.
 - پاک‌سازی نهایی با `transitionend` و fallback زمان‌دار انجام می‌شود.
 - بازشدن مجدد پنل timer خروج را لغو می‌کند.
-- بازگردانی فوکوس به دکمهٔ بازکننده پس از پایان انیمیشن انجام می‌شود.
+- بازگردانی فوکوس به دکمهٔ بازکننده پس از پایان انیمیشن انجام می‌شود؛ تا آن زمان وضعیت dialog و دسترس‌پذیری پنل حفظ می‌شود.
 - سازندهٔ نسخهٔ مستقل به‌روزرسانی می‌شود تا query parameter نسخه را هنگام inline کردن منابع بپذیرد.
 - متای `app-version` در `index.html` شناسهٔ نسخهٔ انتشار را نگهداری می‌کند و همین شناسه به تمام stylesheetها و scriptهای محلی به‌صورت query parameter افزوده می‌شود.
 - برای هر انتشار بعدی باید شناسهٔ نسخه در `index.html` افزایش یابد. این روش Cache Busting منابع است؛ هدرهای کش HTML را تغییر نمی‌دهد و GitHub Pages از این طریق هدرهای سفارشی دریافت نمی‌کند.
@@ -55,7 +55,7 @@ Previously, `toolbar-sidebar-active` was removed as soon as the drawer started c
 - Retain `toolbar-sidebar-active` and the body scroll lock until the drawer's `transform` transition completes.
 - Perform final cleanup through `transitionend` with a timed fallback.
 - Cancel the pending close cleanup if the drawer is reopened.
-- Restore focus to the opener after the exit transition.
+- Restore focus to the opener after the exit transition; retain the dialog's accessible state until then.
 - Update the standalone editor builder to accept version query parameters while inlining local assets.
 - Add an `app-version` meta value to `index.html` and append the same version query parameter to every local stylesheet and script URL.
 - Increment the version in `index.html` on each subsequent release. This cache-busts static assets; it does not change HTML response headers or configure custom cache headers on GitHub Pages.

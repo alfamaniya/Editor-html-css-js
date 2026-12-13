@@ -6,6 +6,8 @@
 ## فارسی
 
 ### Unreleased
+- Removed backdrop blur from the tools sidebar overlay while preserving its short opacity/transform transitions and the File Manager blur.
+- Added Playwright regression coverage for sidebar Settings/Word Tree access, backdrop dismissal, and File Manager backdrop styling.
 - اجرای مرحله‌ای CR-2026-004 برای English/LTR به‌عنوان پیش‌فرض، حفظ ترجیح ذخیره‌شده و ترجمهٔ پنل‌های Settings، Backup & Restore، Suggestion Manager و Word Tree.
 - افزودن تست‌های Playwright برای زبان پیش‌فرض، پایداری ترجیح، fallback ذخیره‌سازی، جداسازی کد کاربر و ترجمهٔ پنل‌ها؛ اجرای تست‌ها هنوز در انتظار است.
 - توسعهٔ بررسی واژه‌نامه‌ها برای تشخیص کلیدهای تکراری و کنترل وجود ترجمه‌های کلیدی.
@@ -20,6 +22,8 @@
 ## English
 
 ### Unreleased
+- Removed backdrop blur from the tools sidebar overlay while preserving its short opacity/transform transitions and the File Manager blur.
+- Added Playwright regression coverage for sidebar Settings/Word Tree access, backdrop dismissal, and File Manager backdrop styling.
 - Began CR-2026-004 implementation for English/LTR defaults, stored-language preference, and localization of Settings, Backup & Restore, Suggestion Manager, and Word Tree.
 - Added Playwright coverage for default language, preference persistence, storage fallback, user-code isolation, and localized panels; tests are pending execution.
 - Extended locale validation to detect duplicate keys and verify required feature translations.

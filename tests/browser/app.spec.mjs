@@ -13,6 +13,47 @@ test('loads the editor workspace and sandboxed preview', async ({ page }) => {
     await expect(page.frameLocator('#output').locator('body')).toBeVisible();
 });
 
+
+test('keeps the tools sidebar backdrop lightweight and preserves drawer behavior', async ({ page }) => {
+    await page.goto('/');
+    const backdrop = page.locator('#toolbarSidebarBackdrop');
+
+    await page.locator('#toolbarSidebarOpen').click();
+    await expect(backdrop).toBeVisible();
+    await expect(backdrop).toHaveClass(/is-visible/);
+    await expect(backdrop).toHaveCSS('opacity', '1');
+    await expect(backdrop).toHaveCSS('backdrop-filter', 'none');
+    expect(await backdrop.evaluate((element) => getComputedStyle(element).transitionProperty)).toContain('opacity');
+    await expect(backdrop).toHaveCSS('transition-duration', '0.26s');
+
+    await expect(page.locator('#btnSettings')).toBeVisible();
+    await page.locator('#btnSettings').click();
+    await expect(page.locator('#settingsTitle')).toBeVisible();
+    await page.locator('#btnSettingsSaveReturn').click();
+
+    await expect(page.locator('#btnWordTree')).toBeVisible();
+    await page.locator('#btnWordTree').click();
+    await expect(page.locator('.word-tree-dialog')).toBeVisible();
+    await page.locator('#wordTreeClose').click();
+
+    await backdrop.click({ position: { x: 12, y: 12 } });
+    await expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('#toolbarSidebar')).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('retains the File Manager backdrop blur', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#fileManagerOpenButton').click();
+
+    const backdrop = page.locator('#fileManagerBackdrop');
+    await expect(backdrop).toBeVisible();
+    await expect(backdrop).toHaveClass(/is-visible/);
+    await expect(backdrop).toHaveCSS('backdrop-filter', 'blur(4px)');
+
+    await backdrop.click({ position: { x: 12, y: 12 } });
+    await expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+});
+
 test('renders edited HTML in the live Preview iframe', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('textbox', { name: 'Editor html' }).fill(

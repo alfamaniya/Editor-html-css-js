@@ -46,11 +46,10 @@
 - npm run build:pages: ساخت بستهٔ ایزولهٔ Cloudflare Pages.
 
 ### وضعیت جاری
-- آخرین تغییر ادغام‌شدهٔ Element Inspector در PR #51 با Merge commit `3152e6ac3f693028ed12b4a2e47763a5d8f55be6` قرار دارد.
-- CR-2026-004 در Branch `feature/cr-2026-004-localization` در حال اجرا است؛ Merge و انتشار Production انجام نشده‌اند.
-- Cloudflare Preview برای Branch فعلی: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`.
-- Cloudflare Preview شاخهٔ فعلی: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`؛ آخرین Build و Deploy بررسی‌شده هر دو موفق بوده‌اند.
-- تست‌های Playwright و `npm test` برای تغییرات CR-2026-004 هنوز اجرا نشده‌اند؛ وضعیت آن‌ها NOT RUN است.
+- آخرین مبنای ادغام‌شدهٔ بررسی‌شده: `main` در Commit `f5292f4e40f6ecd91e30de2dd10970c1a4556bee`.
+- CR-2026-005: لایهٔ تاریک سایدبار ابزارها بدون backdrop blur؛ انیمیشن کوتاه opacity/transform حفظ شده است.
+- Blur فایل‌منیجر بدون تغییر باقی می‌ماند.
+- تست‌های Playwright برای رفتار سایدبار ابزارها و حفظ Blur فایل‌منیجر اضافه شده‌اند؛ نتیجهٔ اجرای CI پس از Commit باید بررسی شود.
 
 <a id="english"></a>
 ## English
@@ -96,8 +95,8 @@ A web-based HTML, CSS, and JavaScript editor with live Preview, multi-file manag
 - npm run build:pages: isolated Cloudflare Pages package.
 
 ### Current state
-- The Element Inspector changes were merged through PR #51 with merge commit `3152e6ac3f693028ed12b4a2e47763a5d8f55be6`.
-- CR-2026-004 is in progress on `feature/cr-2026-004-localization`; it has not been merged or production-deployed.
-- Current branch Preview: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`.
-- Current branch Preview: `https://feature-cr-2026-004-localiza.editor-html-css-js-preview.pages.dev`; the latest checked Build and Deploy stages both succeeded.
-- Playwright and `npm test` for CR-2026-004 have not yet been run; both are NOT RUN.
+- Last verified merged baseline before CR-2026-005: `main` at commit `f5292f4e40f6ecd91e30de2dd10970c1a4556bee`.
+- CR-2026-005: the tools sidebar backdrop uses a dark overlay without backdrop blur; its short opacity/transform transitions remain.
+- The File Manager backdrop blur remains unchanged.
+- Playwright coverage has been added for tools sidebar behavior and File Manager blur preservation; CI results must be checked after the commit.
+

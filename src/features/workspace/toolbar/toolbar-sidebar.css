@@ -196,7 +196,10 @@ body:not(.toolbar-sidebar-open) .toolbar-sidebar {
     opacity: 0;
     transition: opacity var(--workspace-drawer-duration) var(--workspace-drawer-easing);
 }
-.toolbar-sidebar-backdrop.is-visible,
+.toolbar-sidebar-backdrop.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
 .file-manager-backdrop.is-visible {
     opacity: 1;
     -webkit-backdrop-filter: blur(4px);

@@ -31,11 +31,42 @@
 - اگر ماژولی `EditorBackupAPI` را توسعه می‌دهد، متدها را به همان شیء موجود اضافه کند؛ شیء را با یک شیء تازه جایگزین نکند.
 - کلیدهای `localStorage` و `sessionStorage` و شکل داده‌ها قرارداد سازگاری هستند؛ تغییر آن‌ها فقط با migration و آزمون داده قدیمی مجاز است.
 - فایل‌های `index.html` و `scripts/build-test-editor.mjs` باید ترتیب یکسان منابع را حفظ کنند. هر فایل تازه در همان ریزمرحله ایجاد، در هر دو محل ثبت می‌شود؛ فاز نهایی index فقط audit است.
-- سازنده Cloudflare، `src/` را بازگشتی کپی می‌کند؛ وجود منابع ضروری در `dist/` باید بعد از هر انتقال بررسی شود. فایل ضروری جدید در صورت لزوم به `requiredFiles` نیز اضافه شود.
+- سازنده Cloudflare، `src/` را بازگشتی کپی می‌کند؛ اما کپی بازگشتی به‌تنهایی وجود منبع را اعتبارسنجی نمی‌کند. هر فایل CSS/JS جدیدی که در `index.html` به‌عنوان منبع runtime ارجاع می‌شود باید همان مرحله به `requiredFiles` در `scripts/build-cloudflare-pages.mjs` نیز اضافه شود و وجود آن در `dist/` کنترل شود.
 - پیام‌های Preview/iframe باید اعتبارسنجی منبع، نسخه، شکل دقیق پیام و نوع مجاز را حفظ کنند.
 - فایل تولیدشده `index-test-etitor.html` دستی ویرایش نشود.
 - آزمون خودکار تابع خالص را تا فاز ۱۸ عقب نیندازید: هرگاه در یک فاز تابع خالص قابل آزمون ایجاد یا جدا شد، تست `node:test` همان فاز اضافه و اجرا شود. فاز ۱۸ برای تکمیل ساختار تست، integration و browser test است، نه شروع همه تست‌ها.
 - اگر برای آزمون یک ماژول به DOM واقعی نیاز است، به‌جای mock ناقص نتیجه را قابل اتکا جلوه ندهید؛ آزمون دستی مرورگر ثبت شود و تست خودکار مرورگر فقط پس از انتخاب ابزار مناسب اضافه شود.
+
+## ۱.۲.۱. محدوده فایل‌های مجاز هر فاز
+
+این جدول مرز مجاز تغییر را مشخص می‌کند. هر فایل خارج از محدوده فقط وقتی قابل تغییر است که یک مانع فنی مستندشده وجود داشته باشد؛ در آن صورت ابتدا علت و اثر تغییر در گزارش همان فاز ثبت شود.
+
+| فاز | فایل‌های مجاز برای افزودن/ویرایش |
+|---|---|
+| ۰ | هیچ فایل ثبت‌شده‌ای؛ فقط یادداشت خط مبنا خارج از commit |
+| ۱ | `src/features/editor/syntax-highlighter.js`، `tests/unit/editor/syntax-highlighter.test.mjs`، `script.js`، `index.html`، `scripts/build-test-editor.mjs` (فقط manifest)، `scripts/build-cloudflare-pages.mjs` (فقط `requiredFiles`) |
+| ۲ | `src/features/libraries/presets.js`، `tests/unit/libraries/presets.test.mjs` در صورت آزمون‌پذیری داده، `script.js`، `index.html` و دو فایل سازنده (فقط manifest و `requiredFiles`) |
+| ۳ | `src/features/libraries/library-manager.js`، تست واحد/یکپارچه مرتبط در `tests/`، `script.js`، `index.html` و دو فایل سازنده (فقط manifest و `requiredFiles`) |
+| ۴ | `src/features/suggestions/intellisense-engine.js`، تست خالص مرتبط در `tests/` در صورت وجود، `script.js`، `index.html` و دو فایل سازنده |
+| ۵ | `src/features/editor/color-picker.js`، تست خالص مرتبط در `tests/` در صورت وجود، `script.js`، `index.html` و دو فایل سازنده |
+| ۶ | `src/features/workspace/search/editor-search.js`، تست خالص مرتبط در `tests/` در صورت وجود، `script.js`، `index.html` و دو فایل سازنده |
+| ۷ | `src/features/editor/indentation.js`، `tests/unit/editor/indentation.test.mjs` در صورت جداسازی تابع خالص، `script.js`، `index.html` و دو فایل سازنده |
+| ۸ | `src/shared/html/markup-tools.js`، `tests/unit/shared/markup-tools.test.mjs`، `script.js`، `index.html` و دو فایل سازنده |
+| ۹ | `src/features/editor/paste-handler.js`، تست مرتبط در `tests/` در صورت امکان، `script.js` (شامل adapter موقت `projectPort`)، `index.html` و دو فایل سازنده |
+| ۱۰ | `src/features/preview/document-builder.js`، تست مرتبط در `tests/`، `script.js`، `index.html` و دو فایل سازنده |
+| ۱۱ | `src/features/preview/preview-controller.js`، تست مرتبط در `tests/` در صورت امکان، `script.js`، `index.html` و دو فایل سازنده |
+| ۱۲ | `src/features/export/export-controller.js`، تست مرتبط در `tests/`، `script.js`، `index.html` و دو فایل سازنده |
+| ۱۳ | `src/features/workspace/file-manager/file-manager-controller.js`، تست مرتبط در `tests/`، `script.js`، `index.html` و دو فایل سازنده؛ View و Drawer موجود بدون دلیل مستقل بازنویسی نشوند |
+| ۱۴ | `src/features/workspace/project-storage/project-store.js`، تست‌های storage/recovery در `tests/`، `script.js`، `index.html` و دو فایل سازنده |
+| ۱۵ | در هر ریزمرحله فقط `style.css` و یک فایل CSS مقصد، به‌علاوه `index.html` و دو فایل سازنده؛ انتقال چند Feature CSS در یک commit ممنوع |
+| ۱۶ | `index.html` فقط در صورت اصلاح واقعی نقشه DOM یا ترتیب منابع؛ فایل‌های manifest فقط برای رفع اختلاف همان منابع |
+| ۱۷ | اسناد معماری/قراردادها در `docs/architecture/`؛ کد اجرایی فقط در صورت کشف مغایرت واقعی و در commit جدا |
+| ۱۸ | فایل‌های `tests/`، `package.json` برای افزودن دستور test، `package-lock.json` فقط در صورت تغییر dependency و workflow مستقل تست فقط در صورت تصویب آن |
+| ۱۹ | `README.md`، اسناد معماری، فایل گراف تولیدشده GitNexus و مستندات وابسته |
+| ۲۰ | به‌طور پیش‌فرض هیچ فایل منبعی؛ هر تغییر Workflow یا تنظیم انتشار باید commit مستقل و دلیل جداگانه داشته باشد |
+
+**قانون منابع جدید:** هر JS/CSS جدیدی که به صفحه اضافه می‌شود باید در همان commit در `index.html`، manifest متناظر `scripts/build-test-editor.mjs` و فهرست `requiredFiles` سازنده Cloudflare ثبت شود. ترتیب manifest باید دقیقاً با ترتیب واقعی صفحه مطابقت داشته باشد.
+
 
 ## ۱.۳. فایل‌های حفاظت‌شده
 
@@ -108,7 +139,8 @@ git status --short
 ### ۰.۴. بررسی نحوی وضعیت فعلی
 
 - `node --check script.js` اجرا شود.
-- فایل‌های JavaScript فعلی که در مسیرهای اصلی بارگذاری می‌شوند نیز در صورت نیاز بررسی شوند.
+- تمام فایل‌های `.js` و `.mjs` که در `index.html`، manifest نسخه تک‌فایلی یا workflowهای ساخت اجرا می‌شوند، جداگانه با `node --check` بررسی شوند؛ فقط بررسی `script.js` کافی نیست.
+- کد خروجی هر فرمان بررسی شود؛ موفقیت build جای بررسی نحوی تک‌تک فایل‌ها را نمی‌گیرد.
 - خطاهای موجود را به‌عنوان خط مبنا یادداشت کنید، نه اینکه آن‌ها را به تغییر جدید نسبت دهید.
 
 ### ۰.۵. ساخت نسخه تک‌فایلی
@@ -158,7 +190,7 @@ git status --short
 
 **مبدأ:** بخش Highlight در `script.js`، حدود خطوط ۱۰۲۳ تا ۱۱۱۵ در snapshot مبنا.  
 **مقصد:** `src/features/editor/syntax-highlighter.js`  
-**فایل‌های مجاز:** فایل جدید، `index.html`، `script.js` و فهرست منابع در `scripts/build-test-editor.mjs`.  
+**فایل‌های مجاز:** `src/features/editor/syntax-highlighter.js`، `tests/unit/editor/syntax-highlighter.test.mjs`، `index.html`، `script.js`، `scripts/build-test-editor.mjs` فقط در بخش manifest و `scripts/build-cloudflare-pages.mjs` فقط در فهرست `requiredFiles`.  
 **ریسک:** کم، به‌شرط ثابت‌ماندن Regexها و خروجی.
 
 ### ۱.۱. ثبت مصرف‌کننده فعلی
@@ -186,6 +218,7 @@ git status --short
 
 - تگ script فایل جدید را قبل از `script.js` در `index.html` قرار دهید.
 - همان مسیر را بلافاصله قبل از `script.js` در آرایه `scriptFiles` سازنده ثبت کنید.
+- همان مسیر را به `requiredFiles` در `scripts/build-cloudflare-pages.mjs` اضافه کنید تا نبودن فایل در خروجی Pages به خطای build تبدیل شود.
 - ترتیب سایر فایل‌ها تغییر نکند.
 
 ### ۱.۵. اتصال `createEditor`
@@ -220,8 +253,8 @@ git status --short
 
 ### ۱.۸. ثبت مرحله
 
-- فقط چهار مسیر مجاز این فاز را در diff بررسی کنید.
-- فایل جدید در build تک‌فایلی و `dist/` حضور داشته باشد.
+- فقط شش مسیر مجاز این فاز را در diff بررسی کنید؛ هیچ فایل دیگری را وارد commit نکنید.
+- فایل جدید در build تک‌فایلی و `dist/` حضور داشته باشد؛ وجود آن باید هم توسط `requiredFiles` کنترل شده و هم در خروجی واقعی تأیید شود.
 - commit فقط برای Syntax Highlighter ثبت شود.
 
 **شرط توقف:** هر اختلاف خروجی، خطای بارگذاری یا تغییر ناخواسته در رفتار ویرایشگر، مانع شروع فاز دوم است.
@@ -922,13 +955,16 @@ Paste در تمام سناریوهای پشتیبانی‌شده نتیجه مع
 ### ۱۲.۳. تعریف options
 
 - DocumentBuilder
-- project/libraries reader
+- getter فقط‌خواندنی از `projectPort` برای دریافت snapshot پروژه و فایل‌ها
+- getter کتابخانه‌های فعال
 - تابع دریافت نام فایل
 - تابع دانلود یا Blob
 - callback پیام موفقیت/خطا
 - هشدارهای تولیدشده
 
 ### ۱۲.۴. انتقال سازنده خروجی
+
+`ExportController` نباید پروژه را مستقیماً تغییر دهد؛ هرگونه ذخیره باید از فرمان صریح `projectPort` یا مسیر Save موجود انجام شود.
 
 - منطق آماده‌سازی محتوا
 - منطق تولید filename
@@ -1093,18 +1129,12 @@ Paste در تمام سناریوهای پشتیبانی‌شده نتیجه مع
 
 برای هر مصرف‌کننده، خواندن، نوشتن یا تغییر state مشخص شود.
 
-### ۱۴.۴. طراحی API پیش از انتقال
+### ۱۴.۴. طراحی API و حفظ قرارداد `projectPort`
 
-API حداقلی برای:
-- load
-- createDefault
-- getSnapshot یا getProject
-- update project/file
-- save
-- recover
-- validate/import
-
-تعریف شود. تمام mutationها باید مسیر مالکیت واحد داشته باشند.
+- API عمومی ProjectStore برای بارگذاری، ساخت default، گرفتن snapshot، به‌روزرسانی فایل/پروژه، ذخیره، بازیابی و اعتبارسنجی/Import طراحی شود.
+- قرارداد عملیاتی `projectPort` که در فاز Paste ساخته شد، پیش از کدنویسی فهرست و تثبیت شود.
+- ProjectStore باید تمام این عملیات را پشت همان port ارائه کند؛ نام و امضای callerهای PasteHandler، DocumentBuilder، ExportController و FileManagerController تا حد امکان تغییر نکند.
+- تمام mutationها باید فقط از مسیر مالکیت واحد عبور کنند؛ getterها مرجع mutable برنگردانند.
 
 ### ۱۴.۵. انتقال خواندن، اعتبارسنجی و نرمال‌سازی پروژه v3
 
@@ -1161,13 +1191,13 @@ API حداقلی برای:
 - ProjectStore نباید داده Backup را silently حذف یا نرمال‌سازی مخرب کند.
 - sessionStorageهای Backup/Restore مستقل و حفظ شوند.
 
-### ۱۴.۱۱. اتصال سایر ماژول‌ها
+### ۱۴.۱۱. تعویض adapter بدون تغییر مصرف‌کننده‌ها
 
-- ابتدا FileManagerController
-- سپس Editor input
-- سپس Preview و Export
-- سپس Backup/Restore
-به API جدید وصل شوند؛ هر گروه جداگانه تست شود.
+- پیاده‌سازی موقت `projectPort` در `script.js` با پیاده‌سازی متصل به ProjectStore جایگزین شود.
+- در هر لحظه فقط یک منبع مالک state وجود داشته باشد؛ نسخه قدیمی `project` و state داخل Store به‌صورت موازی نگهداری نشوند.
+- مصرف‌کننده‌های PasteHandler، DocumentBuilder، ExportController و FileManagerController همان قرارداد قبلی را استفاده کنند؛ لازم نباشد برای تغییر منبع داده دوباره بازنویسی شوند.
+- Editor input، Preview، Backup/Restore و سایر callerهای باقی‌مانده نیز به همین port یا API رسمی ProjectStore وصل شوند.
+- هر گروه مصرف‌کننده جداگانه تست شود و پس از اثبات نبود caller، helperهای قدیمی داخل `script.js` حذف شوند.
 
 ### ۱۴.۱۲. پذیرش داده‌ای
 

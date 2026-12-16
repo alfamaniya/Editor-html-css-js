@@ -4,142 +4,78 @@
 
 ## امکانات
 
-- ویرایش و پیش‌نمایش کدهای HTML، CSS و JavaScript
-- پیشنهادهای کدنویسی و درج سریع قطعه‌کدها
+- ویرایش HTML، CSS و JavaScript همراه با پیش‌نمایش
+- پیشنهادهای کدنویسی، جست‌وجوی کد و درج سریع قطعه‌کد
 - مدیریت فایل‌ها و فضای کاری
 - بازرس عناصر و ابزارهای مرتبط با پیش‌نمایش
+- مدیریت کتابخانه‌ها
 - پشتیبان‌گیری و بازیابی
 - تنظیمات و پشتیبانی از زبان فارسی و انگلیسی
 
-## ساختار پروژه
-
-- `index.html` — ساختار صفحه اصلی برنامه
-- `style.css` و `script.js` — سبک‌ها و منطق اصلی رابط
-- `locales/` — واژه‌نامه‌های فارسی و انگلیسی
-- `src/features/` — قابلیت‌های مستقل برنامه
-- `src/shared/` — کدهای مشترک برنامه
-- `scripts/` — ابزارهای ساخت خروجی
-- `tools/build-single-file.js` — میانبر قدیمی ساخت نسخهٔ تک‌فایلی؛ این فایل و اسکریپت اصلی سازنده نباید حذف شوند.
-- `tools/DO_NOT_DELETE.txt` — هشدار مهم دربارهٔ حفظ فایل‌های ساخت نسخهٔ تک‌فایلی
-- `.github/workflows/` — گردش‌کارهای انتشار و تحویل
-
-## پیش‌نیازها و اجرا
-
-برای اجرای ابزارهای ساخت، Node.js و npm لازم است.
-
-```bash
-npm install
-```
+## اجرای برنامه
 
 برای استفاده معمولی، فایل `index.html` را در مرورگر باز کنید.
+
+برای اجرای دستورهای ساخت، به Node.js و npm نیاز است. در وضعیت فعلی، `package.json` وابستگی npm مستقلی ثبت نکرده و ابزارهای ساخت از امکانات داخلی Node.js استفاده می‌کنند؛ بنابراین نصب بسته جدید برای اجرای دو دستور فعلی لازم نیست.
 
 ## دستورهای ساخت
 
 | دستور | کاربرد |
 |---|---|
-| `npm run build:main` | ساخت نسخه مستقل و یک‌فایلی ویرایشگر در `index-test-etitor.html`. فایل‌های منبع همچنان مرجع اصلی هستند؛ فایل خروجی را مستقیماً ویرایش نکنید. |
-| `npm run build:pages` | آماده‌سازی خروجی استقرار Cloudflare Pages در پوشه `dist/`. |
+| `npm run build:main` | ساخت نسخه مستقل و تک‌فایلی در `index-test-etitor.html`. فایل‌های منبع اصلی هستند؛ خروجی را دستی ویرایش نکنید. |
+| `npm run build:pages` | آماده‌سازی منابع runtime در پوشه `dist/` برای Cloudflare Pages. |
 
-نمونه اجرای هر دو فرایند:
+نمونه:
 
 ```bash
 npm run build:main
 npm run build:pages
 ```
 
-گردش‌کار GitHub Pages در `.github/workflows/deploy-pages.yml` مسیر انتشار جداگانه‌ای دارد.
+این دو دستور خروجی‌های متفاوتی دارند. گردش‌کار `.github/workflows/deploy-pages.yml` در وضعیت فعلی از Jekyll برای انتشار GitHub Pages استفاده می‌کند و `build:pages` را اجرا نمی‌کند. گردش‌کار دستی `.github/workflows/company-delivery.yml` نیز نسخه تک‌فایلی را با `scripts/build-test-editor.mjs` آماده می‌کند.
 
-## درخت پوشه‌ها و فایل‌ها
-
-درخت زیر مطابق ساختار فعلی مخزن است. فایل‌های `.gitkeep` فقط برای نگه‌داشتن پوشه‌های خالی در Git هستند.
+## ساختار سطح بالای مخزن
 
 ```text
-├── .github/
-│   └── workflows/
-│       ├── company-delivery.yml
-│       └── deploy-pages.yml
+.
+├── .github/workflows/           # انتشار GitHub Pages و تحویل ایمیلی
 ├── docs/
-│   └── architecture/
-│       └── .gitkeep
-├── locales/
-│   ├── en.js
-│   └── fa.js
+│   ├── architecture/            # نقشه معماری و راهنمای عملیات مرحله‌ای
+│   └── gitnexus-graph.json      # گراف تولیدشده تحلیل کد
+├── locales/                     # واژه‌نامه‌های فارسی و انگلیسی
 ├── scripts/
-│   ├── build/
-│   │   └── .gitkeep
-│   ├── build-cloudflare-pages.mjs
-│   └── build-test-editor.mjs
+│   ├── build-test-editor.mjs    # سازنده نسخه تک‌فایلی
+│   └── build-cloudflare-pages.mjs
 ├── src/
-│   ├── app/
-│   │   └── .gitkeep
-│   ├── features/
-│   │   ├── backup-restore/
-│   │   │   ├── backup-restore.css
-│   │   │   └── backup-restore.js
-│   │   ├── element-inspector/
-│   │   │   ├── element-inspector.css
-│   │   │   ├── element-inspector.js
-│   │   │   ├── preview-bridge.js
-│   │   │   └── source-resolver.js
-│   │   ├── export/
-│   │   │   └── .gitkeep
-│   │   ├── help/
-│   │   │   └── .gitkeep
-│   │   ├── libraries/
-│   │   │   └── .gitkeep
-│   │   ├── quick-insert/
-│   │   │   ├── quick-insert.css
-│   │   │   └── quick-insert.js
-│   │   ├── settings/
-│   │   │   ├── settings.css
-│   │   │   └── settings.js
-│   │   ├── suggestions/
-│   │   │   ├── data/
-│   │   │   │   ├── css-suggestions.js
-│   │   │   │   ├── html-suggestions.js
-│   │   │   │   └── js-suggestions.js
-│   │   │   ├── manager/
-│   │   │   │   ├── suggestion-manager.css
-│   │   │   │   └── suggestion-manager.js
-│   │   │   └── next-word/
-│   │   │       └── next-word-suggestions.js
-│   │   ├── word-tree/
-│   │   │   └── word-tree.js
-│   │   └── workspace/
-│   │       ├── file-manager/
-│   │       │   ├── .gitkeep
-│   │       │   ├── file-manager-drawer.js
-│   │       │   ├── file-manager.css
-│   │       │   └── file-manager.js
-│   │       ├── project-storage/
-│   │       │   └── .gitkeep
-│   │       ├── search/
-│   │       │   ├── search-header.css
-│   │       │   └── search-header.js
-│   │       └── toolbar/
-│   │           ├── toolbar-sidebar.css
-│   │           └── toolbar-sidebar.js
-│   ├── shared/
-│   │   ├── dom/
-│   │   │   └── .gitkeep
-│   │   ├── i18n/
-│   │   │   └── i18n.js
-│   │   ├── storage/
-│   │   │   └── .gitkeep
-│   │   ├── ui/
-│   │   │   └── .gitkeep
-│   │   └── validation/
-│   │       ├── .gitkeep
-│   │       └── file-name.js
-│   └── styles/
-│       └── .gitkeep
+│   ├── features/                # قابلیت‌های مستقل رابط و ویرایشگر
+│   ├── shared/                  # ابزارها و قراردادهای مشترک
+│   ├── app/                     # محل رزروشده برای bootstrap آینده
+│   └── styles/                  # محل رزروشده برای استایل‌های مشترک
 ├── tools/
-│   └── build-single-file.js
-├── .gitignore
-├── index.html
-├── package-lock.json
+│   ├── build-single-file.js     # میانبر سازگار ساخت نسخه تک‌فایلی
+│   └── DO_NOT_DELETE.txt        # هشدار حفاظت از ابزارهای ساخت
+├── index.html                  # ساختار اصلی صفحه
+├── style.css                   # استایل پایه و بخشی از استایل قابلیت‌ها
+├── script.js                   # هسته و نقطه ورود فعلی برنامه
 ├── package.json
-├── README.md
-├── script.js
-└── style.css
+└── package-lock.json
 ```
+
+این درخت خلاصه سطح بالای مخزن است، نه فهرست کامل تک‌تک فایل‌ها. برای نقش، وابستگی و اقدام پیشنهادی هر فایل، سند [نقشه جامع معماری و سامان‌دهی](docs/architecture/repository-architecture-and-modularization-plan.md) را ببینید. برای ترتیب دقیق تغییرها و آزمون هر عملیات، از [راهنمای اجرایی مرحله‌به‌مرحله](docs/architecture/step-by-step-implementation-runbook.md) استفاده کنید.
+
+## فایل‌های حفاظت‌شده
+
+این فایل‌ها جزو ابزارهای ساخت یا هسته سازگاری پروژه‌اند و نباید حذف، جابه‌جا یا تغییرنام داده شوند:
+
+- `tools/build-single-file.js`
+- `scripts/build-test-editor.mjs`
+- `tools/DO_NOT_DELETE.txt`
+- `script.js`
+
+فایل `scripts/build-test-editor.mjs` فقط برای ثبت فایل‌های منبع جدید و نگه‌داشتن ترتیب آن‌ها با `index.html` قابل اصلاح است. `index-test-etitor.html` خروجی تولیدشده است و نباید دستی ویرایش شود.
+
+## مستندات توسعه
+
+- [نقشه جامع معماری، فهرست فایل‌ها و وابستگی‌ها](docs/architecture/repository-architecture-and-modularization-plan.md)
+- [راهنمای اجرایی مرحله‌به‌مرحله](docs/architecture/step-by-step-implementation-runbook.md)
+- [ارجاع قدیمی برنامه جداسازی script.js](docs/architecture/script-js-extraction-plan.md)

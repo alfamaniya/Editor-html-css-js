@@ -110,7 +110,8 @@
 
 | مسیر | نقش فعلی | سیاست نگهداری |
 |---|---|---|
-| docs/architecture/script-js-extraction-plan.md | سند قدیمی‌تر و تخصصی برای جداسازی script.js | پس از ایجاد این سند جامع، به صفحه ارجاع کوتاه به سند مرجع تبدیل شود تا دو نقشه متناقض نگهداری نشوند. |
+| docs/architecture/script-js-extraction-plan.md | سند قدیمی‌تر و تخصصی برای جداسازی script.js | به صفحه ارجاع کوتاه به سند مرجع تبدیل شده تا دو نقشه متناقض نگهداری نشوند. |
+| docs/architecture/repository-architecture-and-modularization-plan.md | همین سند جامع معماری و سامان‌دهی | سند مرجع کل مخزن؛ مسیرها و برنامه تغییرات باید با وضعیت واقعی main همگام بمانند. |
 | docs/architecture/repository-architecture-and-modularization-plan.md | سند جامع معماری و سامان‌دهی کل مخزن | سند مرجع برنامه‌ریزی باشد و با تغییر واقعی معماری به‌روزرسانی شود. |
 | docs/architecture/.gitkeep | نگهدارنده پوشه مستندات معماری | تا زمانی که پوشه به فایل‌های واقعی نیاز دارد، بودن آن ضروری نیست؛ اما حذف آن جزو مراحل فعلی نیست. |
 | docs/gitnexus-graph.json | خروجی ساختاری GitNexus شامل گره‌ها و روابط کد | فایل تولیدشده است؛ دستی ویرایش نشود. بعد از تغییرهای مهم کد، با GitNexus دوباره ساخته، parse و اعتبارسنجی شود. |
@@ -235,8 +236,10 @@ settings.js متد getSettings را به شیء مشترک EditorBackupAPI اض�
 | مسیر | نقش | اقدام پیشنهادی |
 |---|---|---|
 | src/features/workspace/file-manager/file-manager.js | فقط رندر HTML فهرست فایل‌ها از داده ورودی | به‌عنوان View حفظ شود؛ عملیات فایل به آن منتقل نشود. |
+| src/features/workspace/file-manager/.gitkeep | نگهدارنده پوشه فایل‌منیجر | پوشه اکنون فایل‌های واقعی دارد؛ این placeholder فقط برای ردیابی اولیه پوشه بوده و حذف آن جزو این برنامه نیست. |
 | src/features/workspace/file-manager/file-manager-drawer.js | باز و بسته‌کردن پنل کشویی فایل‌منیجر، backdrop و focus | مستقل باقی بماند؛ نباید منطق داده و فایل را مدیریت کند. |
 | src/features/workspace/file-manager/file-manager.css | استایل فایل‌منیجر و بخشی از ظاهر هدر/سایدبار | مالکیت CSS آن باید دقیق‌تر شود؛ در حال حاضر قواعد بعضی اجزای عمومی و toolbar-sidebar هم در این فایل دیده می‌شود. |
+| src/features/workspace/project-storage/.gitkeep | نگهدارنده مسیر ذخیره‌سازی پروژه | محل مقصد احتمالی ProjectStore آینده؛ هنوز کد اجرایی ندارد. |
 | src/features/workspace/search/search-header.js | باز و بسته‌کردن پنل جست‌وجوی سربرگ | مستقل باقی بماند؛ جست‌وجوی متن کد در script.js قابلیت جداگانه است. |
 | src/features/workspace/search/search-header.css | استایل هدر، منوها و پنل جست‌وجو | نام فایل محدودتر از محتوای فعلی آن است؛ در آینده می‌توان Header و Search را از نظر CSS جدا کرد، به شرط کنترل cascade. |
 | src/features/workspace/toolbar/toolbar-sidebar.js | باز و بسته‌کردن سایدبار ابزارها و هماهنگی با Drawer فایل‌منیجر | مستقل بماند؛ رویداد مشترک workspace-drawer-open باید حفظ شود. |
@@ -262,6 +265,7 @@ settings.js متد getSettings را به شیء مشترک EditorBackupAPI اض�
 
 | مسیر | نقش فعلی | اقدام پیشنهادی |
 |---|---|---|
+| src/app/.gitkeep | نگهدارنده پوشه برنامه | فعلاً placeholder است؛ می‌تواند در آینده محل bootstrap سطح برنامه باشد، اما نباید بدون تصمیم معماری کد به آن منتقل شود. |
 | src/shared/i18n/i18n.js | بارگذاری locale، تغییر زبان، ترجمه متن و جایگزینی alert/confirm/prompt | ماژول مرکزی باقی بماند. چون APIهای بومی window را جایگزین می‌کند، ترتیب اجرا و اثر سراسری آن باید کنترل شود. |
 | src/shared/validation/file-name.js | تعریف سقف مشترک ۴۰ کاراکتر برای نام فایل | به‌عنوان قرارداد مشترک حفظ شود. در آینده می‌توان اعتبارسنجی نام، پسوند و نام تکراری را به API مستقل منتقل کرد؛ بدون اینکه مقدار فعلی تغییر کند. |
 | src/shared/dom/.gitkeep | محل رزرو ابزارهای مشترک DOM | فقط ابزارهایی که واقعاً چند Feature استفاده می‌کنند وارد این پوشه شوند. |

@@ -129,7 +129,7 @@
 | .github/workflows/deploy-pages.yml | انتشار GitHub Pages؛ در حال حاضر از Jekyll استفاده می‌کند | پیش از هر تغییر انتشار، خروجی واقعی workflow بررسی شود. این workflow فعلاً npm run build:pages را اجرا نمی‌کند. |
 | .github/workflows/company-delivery.yml | گردش‌کار دستی تحویل نسخه Main Editor از طریق ایمیل | حفظ شود. این گردش‌کار scripts/build-test-editor.mjs را اجرا می‌کند؛ تغییر در ساخت تک‌فایلی باید این مسیر را هم آزمایش کند. |
 | scripts/build-test-editor.mjs | سازنده اصلی نسخه مستقل تک‌فایلی index-test-etitor.html؛ فهرست CSS و JS و ترتیب embedding را کنترل می‌کند | فایل حفاظت‌شده است. برای هر فایل جدید CSS/JS باید مسیر آن در آرایه‌های صریح و ترتیب مورد انتظار ثبت شود. خود اسکریپت نباید حذف یا جایگزین شود. |
-| scripts/build-cloudflare-pages.mjs | ساخت dist با کپی منابع runtime شامل index.html، style.css، script.js، locales و src | حفظ شود. پس از افزودن فایل به src، بررسی شود که در خروجی dist کپی شده باشد. این اسکریپت با workflow فعلی GitHub Pages یکی نیست. |
+| scripts/build-cloudflare-pages.mjs | ساخت dist با کپی منابع runtime شامل index.html، style.css، script.js، locales و src | حفظ شود. `src/` را بازگشتی کپی می‌کند، اما هر فایل CSS/JS جدیدی که در `index.html` به‌عنوان منبع runtime ارجاع می‌شود باید همان مرحله به `requiredFiles` نیز اضافه شود تا نبودن آن باعث شکست build شود. وجود آن در `dist/` جداگانه کنترل شود. این اسکریپت با workflow فعلی GitHub Pages یکی نیست. |
 | tools/build-single-file.js | میانبر قدیمی/سازگار برای اجرای سازنده اصلی نسخه تک‌فایلی | حفاظت قطعی؛ حذف، جابه‌جایی یا تغییرنام ممنوع. |
 | tools/DO_NOT_DELETE.txt | هشدار رسمی درباره ابزارهای ساخت تک‌فایلی | حفاظت قطعی؛ حذف یا تغییر آن ممنوع. |
 

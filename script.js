@@ -3490,7 +3490,6 @@
         //  Divider (تغییر اندازه پنل‌ها)
         // ==========================================
         const divider     = document.getElementById('divider');
-        const editorPane  = document.querySelector('.editor-pane');
         const containerEl = document.querySelector('.container');
 
         function isVerticalSplit() {

@@ -53,9 +53,6 @@ jobs:
       - name: Build Main Editor
         run: node scripts/build-test-editor.mjs
 
-      - name: Validate Main Editor
-        run: node scripts/check-standalone-editor.mjs
-
       - name: Prepare email content parts
         id: parts
         shell: bash

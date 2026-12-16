@@ -40,7 +40,10 @@ npm run build:pages
 .
 ├── .github/workflows/           # انتشار GitHub Pages و تحویل ایمیلی
 ├── docs/
-│   ├── architecture/            # نقشه معماری و راهنمای عملیات مرحله‌ای
+│   ├── architecture/
+│   │   ├── repository-architecture-and-modularization-plan.md
+│   │   ├── step-by-step-implementation-runbook.md
+│   │   └── script-js-extraction-plan.md  # صفحه ارجاع قدیمی
 │   └── gitnexus-graph.json      # گراف تولیدشده تحلیل کد
 ├── locales/                     # واژه‌نامه‌های فارسی و انگلیسی
 ├── scripts/

@@ -5,19 +5,12 @@
     var data = window.EDITOR_INTELLISENSE_DATA;
     if (!data || typeof data !== 'object') return;
 
-    var languagePrefixes = { html: ['html'], css: ['css'], js: ['js'] };
     var languageLabels = { html: 'HTML', css: 'CSS', js: 'JavaScript' };
-    var categories = { html: [], css: [], js: [] };
     var dirty = false, selected = null, expanded = {}, baseline = '', modal = null;
     var customBanks = [], categoryLabels = {}, previousFocus = null;
     var UI_STORAGE_KEY = 'html-editor-suggestion-manager-ui-v1';
 
     function clone(value) { return JSON.parse(JSON.stringify(value)); }
-    function validValue(value) { return Array.isArray(value) && value.length <= 10000; }
-    function isManagedKey(key, lang) {
-        if (key === 'snippets') return true;
-        return languagePrefixes[lang].some(function (prefix) { return key.toLowerCase().indexOf(prefix.toLowerCase()) === 0; });
-    }
     function languageForKey(key) {
         if (/^html/i.test(key)) return 'html';
         if (/^css/i.test(key)) return 'css';

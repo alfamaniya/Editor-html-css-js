@@ -98,11 +98,11 @@ test('filters and sorts file snapshots without mutating project order', async ()
     const { controller, getFiles } = await loadController();
     const before = getFiles().map((file) => file.id);
     assert.deepEqual(
-        controller.listFiles({ query: 'STYLE', type: 'all', group: 'name' }).map((file) => file.id),
+        Array.from(controller.listFiles({ query: 'STYLE', type: 'all', group: 'name' }), (file) => file.id),
         ['css-1']
     );
     assert.deepEqual(
-        controller.listFiles({ type: 'html', group: 'type' }).map((file) => file.id),
+        Array.from(controller.listFiles({ type: 'html', group: 'type' }), (file) => file.id),
         ['html-1']
     );
     assert.deepEqual(getFiles().map((file) => file.id), before);

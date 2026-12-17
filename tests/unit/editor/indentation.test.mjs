@@ -26,15 +26,15 @@ function createTextArea(value, start, end = start) {
 
 test('indentSelection indents and outdents every selected line while preserving selection', async () => {
     const indentation = await loadIndentation();
-    const indented = createTextArea('one\\ntwo', 0, 7);
+    const indented = createTextArea('one\ntwo', 0, 7);
     indentation.indentSelection(indented, false);
-    assert.equal(indented.value, '    one\\n    two');
+    assert.equal(indented.value, '    one\n    two');
     assert.equal(indented.selectionStart, 0);
     assert.equal(indented.selectionEnd, 15);
 
-    const outdented = createTextArea('    one\\n\\ttwo', 0, 12);
+    const outdented = createTextArea('    one\n\ttwo', 0, 12);
     indentation.indentSelection(outdented, true);
-    assert.equal(outdented.value, 'one\\ntwo');
+    assert.equal(outdented.value, 'one\ntwo');
 });
 
 test('handleEnter creates paired inner lines for braces and HTML tags', async () => {
@@ -43,11 +43,11 @@ test('handleEnter creates paired inner lines for braces and HTML tags', async ()
     let prevented = false;
     indentation.handleEnter({ preventDefault() { prevented = true; } }, css, 'css');
     assert.equal(prevented, true);
-    assert.equal(css.value, '{\\n    \\n}');
+    assert.equal(css.value, '{\n    \n}');
     assert.equal(css.selectionStart, 6);
 
     const html = createTextArea('<div></div>', 5);
     indentation.handleEnter({ preventDefault() {} }, html, 'html');
-    assert.equal(html.value, '<div>\\n    \\n</div>');
+    assert.equal(html.value, '<div>\n    \n</div>');
     assert.equal(html.selectionStart, 10);
 });

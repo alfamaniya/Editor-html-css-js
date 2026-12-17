@@ -12,22 +12,22 @@
         function lineStartAt(val, pos) { return pos > 0 ? val.lastIndexOf('\n', pos - 1) + 1 : 0; }
         function currentIndent(val, pos) {
             const ls = lineStartAt(val, pos);
-            return val.substring(ls, pos).match(/^[ \\t]*/)[0];
+            return val.substring(ls, pos).match(/^[ \t]*/)[0];
         }
         function indentSelection(ta, outdent) {
             const val   = ta.value;
             const start = ta.selectionStart;
             const end   = ta.selectionEnd;
             if (start === end && !outdent) { insertText(ta, '    '); return; }
-            const effEnd     = (end > start && val.charAt(end - 1) === '\\n') ? end - 1 : end;
+            const effEnd     = (end > start && val.charAt(end - 1) === '\n') ? end - 1 : end;
             const blockStart = lineStartAt(val, start);
-            let blockEnd = val.indexOf('\\n', effEnd);
+            let blockEnd = val.indexOf('\n', effEnd);
             if (blockEnd === -1) blockEnd = val.length;
             const block = val.slice(blockStart, blockEnd);
-            const newBlock = block.split('\\n').map(function(line) {
+            const newBlock = block.split('\n').map(function(line) {
                 if (!outdent) return '    ' + line;
-                return line.replace(/^(?: {1,4}|\\t)/, '');
-            }).join('\\n');
+                return line.replace(/^(?: {1,4}|\t)/, '');
+            }).join('\n');
             if (newBlock === block) return;
             ta.setSelectionRange(blockStart, blockEnd);
             insertText(ta, newBlock);
@@ -51,15 +51,15 @@
             );
             if (between) {
                 e.preventDefault();
-                insertText(ta, '\\n' + indent + '    \\n' + indent);
+                insertText(ta, '\n' + indent + '    \n' + indent);
                 const caret = pos + 1 + indent.length + 4;
                 ta.setSelectionRange(caret, caret);
             } else if (collapsed && lang !== 'html' && prev === '{') {
                 e.preventDefault();
-                insertText(ta, '\\n' + indent + '    ');
+                insertText(ta, '\n' + indent + '    ');
             } else if (indent) {
                 e.preventDefault();
-                insertText(ta, '\\n' + indent);
+                insertText(ta, '\n' + indent);
             }
         }
 

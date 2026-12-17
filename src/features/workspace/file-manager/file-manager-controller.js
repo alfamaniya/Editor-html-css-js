@@ -26,6 +26,26 @@
             return '';
         }
 
+        function listFiles(options) {
+            const settings = options || {};
+            const query = String(settings.query || '').trim().toLowerCase();
+            const typeFilter = settings.type || 'all';
+            const groupMode = settings.group || 'manual';
+            const files = port.getSnapshot().files.filter(function (file) {
+                return (typeFilter === 'all' || file.type === typeFilter) &&
+                    (!query || file.name.toLowerCase().includes(query));
+            });
+            if (groupMode === 'type') {
+                const order = { html: 0, css: 1, js: 2 };
+                files.sort(function (a, b) {
+                    return order[a.type] - order[b.type] || a.name.localeCompare(b.name);
+                });
+            } else if (groupMode === 'name') {
+                files.sort(function (a, b) { return a.name.localeCompare(b.name); });
+            }
+            return files;
+        }
+
         function createFile(name, type) {
             if (validateName(name, null) || !['html', 'css', 'js'].includes(type)) return null;
             return port.createFile({ id: makeId(), name: String(name), type: type, content: '' });
@@ -38,6 +58,7 @@
 
         return Object.freeze({
             validateName: validateName,
+            listFiles: listFiles,
             createFile: createFile,
             renameFile: renameFile,
             deleteFile: function (id) { return port.deleteFile(id); },

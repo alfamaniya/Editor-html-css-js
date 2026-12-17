@@ -11,7 +11,7 @@ async function loadExport() {
     const timers = [];
     const toasts = [];
     let clicks = 0;
-    const URL = {
+    const URLApi = {
         createObjectURL: () => 'blob:test-export',
         revokeObjectURL: () => {}
     };
@@ -29,7 +29,7 @@ async function loadExport() {
     };
     const window = {
         document,
-        URL,
+        URL: URLApi,
         Blob: FakeBlob,
         setTimeout(callback, delay) { timers.push({ callback, delay }); return timers.length; }
     };

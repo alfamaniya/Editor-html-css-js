@@ -20,7 +20,7 @@ test('markup scanner preserves quoted delimiters and extracts only real style/sc
 
     assert.equal(result.invalid, false);
     assert.equal(result.hasDoctype, true);
-    assert.deepEqual(result.blocks.map((block) => block.name), ['style', 'script']);
+    assert.deepEqual(Array.from(result.blocks, (block) => block.name), ['style', 'script']);
     assert.equal(result.blocks[0].attrs.media, 'screen');
     assert.ok(result.tags.some((tag) => tag.name === 'img'));
     assert.equal(tools.containsDocumentStructure(source), true);
@@ -37,6 +37,6 @@ test('markup scanner rejects incomplete comments, quoted tags, and raw-text bloc
 
 test('code comparison normalization converts line endings and trims outer whitespace', async () => {
     const tools = await loadMarkupTools();
-    assert.equal(tools.normalizeCodeForComparison('  a\\r\\nb\\r  '), 'a\\nb');
+    assert.equal(tools.normalizeCodeForComparison('  a\r\nb\r  '), 'a\nb');
     assert.equal(tools.normalizeCodeForComparison(null), '');
 });

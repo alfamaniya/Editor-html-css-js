@@ -7,7 +7,7 @@ class FakeEvent {
     constructor(type, options) { this.type = type; this.bubbles = !!(options && options.bubbles); }
 }
 
-function createEditor(lang, value, start = value.length, end = start) {
+function createEditor(lang, value, start = value.length, end = start, failDispatch = false) {
     const ta = {
         value, selectionStart: start, selectionEnd: end, dispatched: [],
         setRangeText(text, from, to, mode) {
@@ -16,7 +16,7 @@ function createEditor(lang, value, start = value.length, end = start) {
             this.selectionStart = this.selectionEnd = mode === 'end' ? caret : from;
         },
         setSelectionRange(from, to) { this.selectionStart = from; this.selectionEnd = to; },
-        dispatchEvent(event) { this.dispatched.push(event.type); return true; }
+        dispatchEvent(event) { this.dispatched.push(event.type); if (failDispatch) throw new Error('simulated input failure'); return true; }
     };
     return { lang, ta, refresh() { this.refreshed = true; } };
 }
@@ -86,4 +86,31 @@ test('Paste Handler leaves scripts in head and ignores unsupported script attrib
     assert.deepEqual(Array.from(result.js), []);
     assert.match(result.html, /<script src="app.js"><\/script>/);
     assert.match(result.html, /<script>run\(\)<\/script>/);
+});
+
+
+test('Paste Handler rolls back every editor and project snapshot when an input event fails', async () => {
+    const editors = {
+        html: createEditor('html', '<p>before</p>'),
+        css: createEditor('css', '.before { color: blue; }', undefined, undefined, true),
+        js: createEditor('js', 'console.log("before");')
+    };
+    const toasts = [];
+    const { handler, files } = await loadPasteHandler(editors, toasts);
+    const html = '<div>new</div><style>.new{color:red}</style>';
+    let prevented = false;
+    handler.handleHtmlEditorPaste({
+        clipboardData: { getData: (type) => type === 'text/html' ? html : '' },
+        preventDefault() { prevented = true; }
+    });
+
+    assert.equal(prevented, true);
+    assert.equal(editors.html.ta.value, '<p>before</p>');
+    assert.equal(editors.css.ta.value, '.before { color: blue; }');
+    assert.equal(editors.js.ta.value, 'console.log("before");');
+    assert.ok(editors.html.refreshed && editors.css.refreshed && editors.js.refreshed);
+    assert.equal(files.html.content, '<p>before</p>');
+    assert.equal(files.css.content, '.before { color: blue; }');
+    assert.equal(files.js.content, 'console.log("before");');
+    assert.equal(toasts.at(-1).type, 'error');
 });

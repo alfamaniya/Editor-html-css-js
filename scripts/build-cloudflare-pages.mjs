@@ -14,6 +14,7 @@ const requiredFiles = [
   'index.html',
   'style.css',
   'script.js',
+  'src/features/editor/syntax-highlighter.js',
   'locales/fa.js',
   'locales/en.js',
   'src/features/element-inspector/element-inspector.js',

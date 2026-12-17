@@ -1319,7 +1319,7 @@
             }
         });
 
-        window.addEventListener('editor-refresh-preview', updatePreviewNow);
+        window.addEventListener('editor-refresh-preview', previewController.updateNow);
 
         // ==========================================
         //  Buttons
@@ -1474,7 +1474,7 @@
             storageKey: LIBS_KEY,
             presets: PRESETS,
             showToast: showToast,
-            updatePreview: updatePreviewNow,
+            updatePreview: previewController.updateNow,
             escapeHtml: escHtml
         });
         libraryManager.initialize();

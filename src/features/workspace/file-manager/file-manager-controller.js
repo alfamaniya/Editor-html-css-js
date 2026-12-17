@@ -75,7 +75,7 @@
                     error: 'Enter a file name with an extension, e.g. style.css'
                 });
             }
-            if (!/\\.[^.]+$/.test(value)) {
+            if (!/\.[^.]+$/.test(value)) {
                 const fallback = ['html', 'css', 'js'].includes(fallbackType) ? fallbackType : 'html';
                 value += '.' + fallback;
             }

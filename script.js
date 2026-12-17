@@ -255,6 +255,31 @@
             return f || null;
         }
 
+        function snapshotProjectFile(file) {
+            if (!file) return null;
+            return Object.freeze({ id: file.id, name: file.name, type: file.type, content: file.content });
+        }
+
+        // Temporary adapter over the existing project state; consumers receive snapshots, never mutable records.
+        const projectPort = Object.freeze({
+            getSnapshot: function () {
+                return Object.freeze({
+                    files: Object.freeze(project.files.map(snapshotProjectFile)),
+                    activeFileId: project.activeFileId,
+                    lastActiveByLang: Object.freeze(Object.assign({}, project.lastActiveByLang))
+                });
+            },
+            getFile: function (id) { return snapshotProjectFile(getFile(id)); },
+            getFileForLang: function (lang) { return snapshotProjectFile(getFileForLang(lang)); },
+            updateFileContent: function (id, content) {
+                const file = getFile(id);
+                if (!file) return false;
+                file.content = String(content == null ? '' : content);
+                return true;
+            },
+            requestSave: function () { scheduleSaveProject(); return true; }
+        });
+
         // ==========================================
         //  File Explorer
         // ==========================================
@@ -702,7 +727,7 @@
         const pasteHandler = window.EditorPasteHandler.create({
             editors: editors,
             markupTools: markupTools,
-            getFileForLang: getFileForLang,
+            projectPort: projectPort,
             showToast: showToast,
             Event: Event
         });

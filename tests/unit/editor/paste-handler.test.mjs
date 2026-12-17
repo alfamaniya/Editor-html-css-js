@@ -32,7 +32,12 @@ async function loadPasteHandler(editors, toasts) {
     const handler = window.EditorPasteHandler.create({
         editors,
         markupTools: window.EditorMarkupTools,
-        getFileForLang: (lang) => files[lang],
+        projectPort: {
+            getSnapshot: () => ({ files: Object.values(files).map((file) => ({ ...file })) }),
+            getFileForLang: (lang) => ({ id: lang }),
+            updateFileContent: (id, content) => { files[id].content = content; return true; },
+            requestSave: () => true
+        },
         showToast: (message, type) => toasts.push({ message, type }),
         Event: FakeEvent
     });

@@ -6,13 +6,14 @@
         const config = options || {};
         const editors = config.editors || {};
         const markupTools = config.markupTools || global.EditorMarkupTools;
-        const getFileForLang = config.getFileForLang;
+        const projectPort = config.projectPort;
         const showToast = typeof config.showToast === 'function' ? config.showToast : function () {};
         const EventCtor = config.Event || global.Event;
 
         if (!markupTools || typeof markupTools.scanMarkupForPaste !== 'function' ||
-            typeof getFileForLang !== 'function' || typeof EventCtor !== 'function') {
-            throw new TypeError('PasteHandler requires MarkupTools, getFileForLang, and Event.');
+            !projectPort || typeof projectPort.getFileForLang !== 'function' ||
+            typeof projectPort.updateFileContent !== 'function' || typeof EventCtor !== 'function') {
+            throw new TypeError('PasteHandler requires MarkupTools, projectPort, and Event.');
         }
 
 function codeBlockAlreadyExists(existing, candidate) {
@@ -245,8 +246,8 @@ function codeBlockAlreadyExists(existing, candidate) {
                 jsEditor.ta.value = jsBefore;
                 [htmlEditor,cssEditor,jsEditor].forEach(function(editor) {
                     editor.refresh();
-                    const file = getFileForLang(editor.lang);
-                    if (file) file.content = editor.ta.value;
+                    const file = projectPort.getFileForLang(editor.lang);
+                    if (file) projectPort.updateFileContent(file.id, editor.ta.value);
                 });
                 showToast('Paste processing failed. The previous editor contents were restored.','error');
             }

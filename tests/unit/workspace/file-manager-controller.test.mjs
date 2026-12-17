@@ -93,3 +93,17 @@ test('deletes and restores a file without retaining mutable project records', as
     assert.equal(getFiles().some((file) => file.id === info.blankId), false);
     assert.equal(getActive(), 'html-1');
 });
+
+test('filters and sorts file snapshots without mutating project order', async () => {
+    const { controller, getFiles } = await loadController();
+    const before = getFiles().map((file) => file.id);
+    assert.deepEqual(
+        controller.listFiles({ query: 'STYLE', type: 'all', group: 'name' }).map((file) => file.id),
+        ['css-1']
+    );
+    assert.deepEqual(
+        controller.listFiles({ type: 'html', group: 'type' }).map((file) => file.id),
+        ['html-1']
+    );
+    assert.deepEqual(getFiles().map((file) => file.id), before);
+});

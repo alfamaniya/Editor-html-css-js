@@ -50,7 +50,7 @@ async function loadExport() {
         safeCommentLabel: (value) => String(value).replace(/\\*\\//g, '* /')
     };
     const controller = window.EditorExportController.create({
-        window, document, URL, Blob: FakeBlob, projectPort, documentBuilder,
+        window, document, URL: URLApi, Blob: FakeBlob, projectPort, documentBuilder,
         getEnabledLibraries: () => [{ name: 'Library', type: 'css', code: '.lib{}' }],
         showToast: (message, type) => toasts.push({ message, type }),
         setTimeout: (callback, delay) => { timers.push({ callback, delay }); return timers.length; }

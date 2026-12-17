@@ -40,6 +40,9 @@ async function loadController() {
             const file = files[index];
             const info = { file: Object.freeze({ ...file }), index, wasActive: activeFileId === id, blankId: null };
             files.splice(index, 1);
+            Object.keys(lastActiveByLang).forEach((lang) => {
+                if (lastActiveByLang[lang] === id) lastActiveByLang[lang] = null;
+            });
             if (!files.some((item) => item.type === file.type)) {
                 const blank = { id: 'blank-' + (++nextId), name: 'untitled.' + file.type, type: file.type, content: '' };
                 files.push(blank);
@@ -48,11 +51,33 @@ async function loadController() {
             }
             return info;
         },
+        getFileForLang(lang) {
+            const activeId = lastActiveByLang[lang];
+            let file = activeId ? files.find((item) => item.id === activeId && item.type === lang) : null;
+            if (!file) {
+                file = files.find((item) => item.type === lang) || null;
+                if (file) lastActiveByLang[lang] = file.id;
+            }
+            return file ? Object.freeze({ ...file }) : null;
+        },
+        setActiveFile(id) {
+            const file = files.find((item) => item.id === id);
+            if (!file) return false;
+            activeFileId = id;
+            lastActiveByLang[file.type] = id;
+            return true;
+        },
         restoreDeletedFile(info) {
             if (files.some((file) => file.id === info.file.id)) return false;
             if (info.blankId) files = files.filter((file) => file.id !== info.blankId || file.content !== '');
             files.splice(Math.min(info.index, files.length), 0, { ...info.file });
-            if (info.wasActive) activeFileId = info.file.id;
+            if (!lastActiveByLang[info.file.type] || !files.some((file) => file.id === lastActiveByLang[info.file.type])) {
+                lastActiveByLang[info.file.type] = info.file.id;
+            }
+            if (info.wasActive) {
+                activeFileId = info.file.id;
+                lastActiveByLang[info.file.type] = info.file.id;
+            }
             return true;
         }
     };
@@ -88,9 +113,28 @@ test('deletes and restores a file without retaining mutable project records', as
     const info = controller.deleteFile('html-1');
     assert.equal(getFiles().some((file) => file.id === 'html-1'), false);
     assert.equal(getFiles().some((file) => file.id === info.blankId), true);
+    assert.equal(info.nextActiveFile.id, info.blankId);
+    assert.equal(getActive(), info.blankId);
     assert.equal(controller.restoreDeletedFile(info), true);
     assert.equal(getFiles().some((file) => file.id === 'html-1'), true);
     assert.equal(getFiles().some((file) => file.id === info.blankId), false);
+    assert.equal(getActive(), 'html-1');
+});
+
+test('selects the next file of the preferred language after deleting the active file', async () => {
+    const { controller, getActive } = await loadController();
+    const alternate = controller.createFile('alternate.html', 'html');
+    const info = controller.deleteFile('html-1', 'html');
+    assert.equal(info.wasActive, true);
+    assert.equal(info.nextActiveFile.id, alternate.id);
+    assert.equal(getActive(), alternate.id);
+});
+
+test('does not change active selection when deleting a non-active file', async () => {
+    const { controller, getActive } = await loadController();
+    const info = controller.deleteFile('css-1', 'css');
+    assert.equal(info.wasActive, false);
+    assert.equal(info.nextActiveFile, null);
     assert.equal(getActive(), 'html-1');
 });
 

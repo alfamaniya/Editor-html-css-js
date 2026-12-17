@@ -625,22 +625,19 @@
             const file = getFile(fileId);
             if (!file) return;
             const wasActive = project.activeFileId === fileId;
+            const currentLang = LANGS.includes(activeTab) ? activeTab : file.type;
             const warning = (wasActive ? ' This is the active file.' : '') + (dirty ? ' There are unsaved editor changes.' : '');
             if (!window.confirm('Delete “' + file.name + '”?' + warning + '\n\nYou can undo this deletion from the notification.')) return;
 
-            const undoInfo = fileManagerController.deleteFile(fileId);
+            const undoInfo = fileManagerController.deleteFile(fileId, currentLang);
             if (!undoInfo) return;
 
-            if (wasActive) {
-                const currentLang = LANGS.includes(activeTab) ? activeTab : file.type;
-                const next = getFileForLang(currentLang) || project.files[0];
-                if (next) {
-                    projectPort.setActiveFile(next.id);
-                    const ed = editors[next.type];
-                    if (ed) {
-                        ed.ta.value = next.content;
-                        ed.refresh();
-                    }
+            if (wasActive && undoInfo.nextActiveFile) {
+                const next = undoInfo.nextActiveFile;
+                const ed = editors[next.type];
+                if (ed) {
+                    ed.ta.value = next.content;
+                    ed.refresh();
                 }
             }
 

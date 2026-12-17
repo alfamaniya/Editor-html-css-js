@@ -10,6 +10,7 @@
         if (!port || typeof port.getSnapshot !== 'function' ||
             typeof port.createFile !== 'function' || typeof port.renameFile !== 'function' ||
             typeof port.deleteFile !== 'function' || typeof port.restoreDeletedFile !== 'function' ||
+            typeof port.getFileForLang !== 'function' || typeof port.setActiveFile !== 'function' ||
             typeof makeId !== 'function') {
             throw new TypeError('FileManagerController requires a mutable projectPort and makeId.');
         }
@@ -69,6 +70,28 @@
             return port.renameFile(id, String(name));
         }
 
+        function deleteFile(id, preferredType) {
+            const info = port.deleteFile(id);
+            if (!info) return null;
+
+            let nextActiveFile = null;
+            if (info.wasActive) {
+                const language = ['html', 'css', 'js'].includes(preferredType)
+                    ? preferredType
+                    : info.file.type;
+                nextActiveFile = port.getFileForLang(language);
+                if (!nextActiveFile) {
+                    const snapshot = port.getSnapshot();
+                    nextActiveFile = snapshot.files[0] || null;
+                }
+                if (nextActiveFile && !port.setActiveFile(nextActiveFile.id)) {
+                    nextActiveFile = null;
+                }
+            }
+
+            return Object.freeze(Object.assign({}, info, { nextActiveFile: nextActiveFile }));
+        }
+
         return Object.freeze({
             validateName: validateName,
             listFiles: listFiles,
@@ -76,7 +99,7 @@
             getExtensionWarning: getExtensionWarning,
             createFile: createFile,
             renameFile: renameFile,
-            deleteFile: function (id) { return port.deleteFile(id); },
+            deleteFile: deleteFile,
             restoreDeletedFile: function (info) { return port.restoreDeletedFile(info); }
         });
     }

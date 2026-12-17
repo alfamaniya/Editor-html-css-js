@@ -386,15 +386,11 @@
             const query = feSearch ? feSearch.value.trim().toLowerCase() : '';
             const typeFilter = feTypeFilter ? feTypeFilter.value : 'all';
             const groupMode = feGroupMode ? feGroupMode.value : 'manual';
-            let files = project.files.filter(function(f) {
-                return (typeFilter === 'all' || f.type === typeFilter) && (!query || f.name.toLowerCase().includes(query));
+            const files = fileManagerController.listFiles({
+                query: query,
+                type: typeFilter,
+                group: groupMode
             });
-            if (groupMode === 'type') {
-                const order = { html: 0, css: 1, js: 2 };
-                files.sort(function(a, b) { return order[a.type] - order[b.type] || a.name.localeCompare(b.name); });
-            } else if (groupMode === 'name') {
-                files.sort(function(a, b) { return a.name.localeCompare(b.name); });
-            }
             const html = window.FileManagerView.render(files, project.activeFileId, dirtyFileIds, escHtml);
             feList.innerHTML = html || '<div class="fe-empty" role="status">' + (query || typeFilter !== 'all' ? 'No matching files' : 'No files yet') + '</div>';
         }

@@ -36,6 +36,7 @@ const scriptFiles = [
     'src/features/workspace/toolbar/toolbar-sidebar.js',
     'src/features/workspace/file-manager/file-manager.js',
     'src/shared/validation/file-name.js',
+    'src/features/workspace/file-manager/file-manager-controller.js',
     'src/features/element-inspector/preview-bridge.js',
     'src/features/element-inspector/source-resolver.js',
     'src/features/libraries/presets.js',

@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+
+async function loadController() {
+    const window = {};
+    const context = vm.createContext({ window });
+    const source = await readFile(new URL('../../../src/features/workspace/file-manager/file-manager-controller.js', import.meta.url), 'utf8');
+    vm.runInContext(source, context);
+
+    let files = [
+        { id: 'html-1', name: 'index.html', type: 'html', content: '<h1>Hi</h1>' },
+        { id: 'css-1', name: 'style.css', type: 'css', content: 'body{}' }
+    ];
+    let activeFileId = 'html-1';
+    const lastActiveByLang = { html: 'html-1', css: 'css-1', js: null };
+    let nextId = 0;
+    const snapshot = () => Object.freeze({
+        files: Object.freeze(files.map((file) => Object.freeze({ ...file }))),
+        activeFileId,
+        lastActiveByLang: Object.freeze({ ...lastActiveByLang })
+    });
+    const port = {
+        getSnapshot: snapshot,
+        createFile(file) {
+            if (files.some((item) => item.name.toLowerCase() === file.name.toLowerCase())) return null;
+            files.push({ ...file });
+            return Object.freeze({ ...file });
+        },
+        renameFile(id, name) {
+            const file = files.find((item) => item.id === id);
+            if (!file || files.some((item) => item.id !== id && item.name.toLowerCase() === name.toLowerCase())) return false;
+            file.name = name;
+            return true;
+        },
+        deleteFile(id) {
+            const index = files.findIndex((file) => file.id === id);
+            if (index < 0) return null;
+            const file = files[index];
+            const info = { file: Object.freeze({ ...file }), index, wasActive: activeFileId === id, blankId: null };
+            files.splice(index, 1);
+            if (!files.some((item) => item.type === file.type)) {
+                const blank = { id: 'blank-' + (++nextId), name: 'untitled.' + file.type, type: file.type, content: '' };
+                files.push(blank);
+                lastActiveByLang[file.type] = blank.id;
+                info.blankId = blank.id;
+            }
+            return info;
+        },
+        restoreDeletedFile(info) {
+            if (files.some((file) => file.id === info.file.id)) return false;
+            if (info.blankId) files = files.filter((file) => file.id !== info.blankId || file.content !== '');
+            files.splice(Math.min(info.index, files.length), 0, { ...info.file });
+            if (info.wasActive) activeFileId = info.file.id;
+            return true;
+        }
+    };
+    const controller = window.EditorFileManagerController.create({
+        projectPort: port,
+        makeId: () => 'new-' + (++nextId),
+        maxFileNameLength: 40
+    });
+    return { controller, port, getFiles: () => files, getActive: () => activeFileId };
+}
+
+test('validates file names and rejects case-insensitive duplicates', async () => {
+    const { controller } = await loadController();
+    assert.equal(controller.validateName('index.html'), 'A file with that name already exists.');
+    assert.equal(controller.validateName('INDEX.HTML'), 'A file with that name already exists.');
+    assert.match(controller.validateName('bad/name.js'), /invalid characters/);
+    assert.match(controller.validateName('x'.repeat(41) + '.js'), /40 characters/);
+    assert.equal(controller.validateName('index.html', 'html-1'), '');
+});
+
+test('creates and renames files through the project port', async () => {
+    const { controller, getFiles } = await loadController();
+    const created = controller.createFile('app.js', 'js');
+    assert.equal(created.id, 'new-1');
+    assert.equal(getFiles().length, 3);
+    assert.equal(controller.renameFile('new-1', 'main.js'), true);
+    assert.equal(getFiles().find((file) => file.id === 'new-1').name, 'main.js');
+    assert.equal(controller.renameFile('new-1', 'style.css'), false);
+});
+
+test('deletes and restores a file without retaining mutable project records', async () => {
+    const { controller, getFiles, getActive } = await loadController();
+    const info = controller.deleteFile('html-1');
+    assert.equal(getFiles().some((file) => file.id === 'html-1'), false);
+    assert.equal(getFiles().some((file) => file.id === info.blankId), true);
+    assert.equal(controller.restoreDeletedFile(info), true);
+    assert.equal(getFiles().some((file) => file.id === 'html-1'), true);
+    assert.equal(getFiles().some((file) => file.id === info.blankId), false);
+    assert.equal(getActive(), 'html-1');
+});

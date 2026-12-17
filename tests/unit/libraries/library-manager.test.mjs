@@ -80,13 +80,13 @@ test('library manager adds, toggles, and deletes records with persistence and pr
 
     const id = manager.getAll()[0].id;
     const item = { dataset: { id } };
-    const toggle = { checked: false, matches: (selector) => selector === '[data-action="toggle"]' };
-    harness.elements.libList.listeners.change[0]({ target: toggle, closest: () => item });
+    const toggle = { checked: false, matches: (selector) => selector === '[data-action="toggle"]', closest: (selector) => selector === '.lib-item' ? item : null };
+    harness.elements.libList.listeners.change[0]({ target: toggle });
     assert.equal(manager.getEnabled().length, 0);
     assert.equal(harness.previewUpdates, 2);
 
-    const deleteButton = { matches: (selector) => selector === '[data-action="delete"]' };
-    harness.elements.libList.listeners.click[0]({ target: deleteButton, closest: () => item });
+    const deleteButton = { matches: (selector) => selector === '[data-action="delete"]', closest: (selector) => selector === '.lib-item' ? item : null };
+    harness.elements.libList.listeners.click[0]({ target: deleteButton });
     assert.equal(manager.getAll().length, 0);
     assert.equal(harness.previewUpdates, 3);
     assert.deepEqual(JSON.parse(harness.store.get('library-key')), []);

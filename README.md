@@ -43,6 +43,7 @@ npm run build:pages
 │   ├── architecture/
 │   │   ├── repository-architecture-and-modularization-plan.md
 │   │   ├── step-by-step-implementation-runbook.md
+│   │   ├── feature-separation-inventory.md
 │   │   └── script-js-extraction-plan.md  # صفحه ارجاع قدیمی
 │   └── gitnexus-graph.json      # گراف تولیدشده تحلیل کد
 ├── locales/                     # واژه‌نامه‌های فارسی و انگلیسی
@@ -64,7 +65,7 @@ npm run build:pages
 └── package-lock.json
 ```
 
-این درخت خلاصه سطح بالای مخزن است، نه فهرست کامل تک‌تک فایل‌ها. برای نقش، وابستگی و اقدام پیشنهادی هر فایل، سند [نقشه جامع معماری و سامان‌دهی](docs/architecture/repository-architecture-and-modularization-plan.md) را ببینید. برای ترتیب دقیق تغییرها و آزمون هر عملیات، از [راهنمای اجرایی مرحله‌به‌مرحله](docs/architecture/step-by-step-implementation-runbook.md) استفاده کنید.
+این درخت خلاصه سطح بالای مخزن است، نه فهرست کامل تک‌تک فایل‌ها. برای نقش و وابستگی فایل‌ها، سند [نقشه جامع معماری و سامان‌دهی](docs/architecture/repository-architecture-and-modularization-plan.md) را ببینید. برای شناسایی فایل‌های قابل تفکیک و فایل‌هایی که باید مستقل بمانند، [ممیزی جامع تفکیک قابلیت‌ها](docs/architecture/feature-separation-inventory.md) را بخوانید. ترتیب اجرا و آزمون‌ها در [راهنمای اجرایی مرحله‌به‌مرحله](docs/architecture/step-by-step-implementation-runbook.md) آمده است.
 
 ## فایل‌های حفاظت‌شده
 
@@ -81,4 +82,5 @@ npm run build:pages
 
 - [نقشه جامع معماری، فهرست فایل‌ها و وابستگی‌ها](docs/architecture/repository-architecture-and-modularization-plan.md)
 - [راهنمای اجرایی مرحله‌به‌مرحله](docs/architecture/step-by-step-implementation-runbook.md)
+- [ممیزی جامع تفکیک قابلیت‌ها](docs/architecture/feature-separation-inventory.md)
 - [ارجاع قدیمی برنامه جداسازی script.js](docs/architecture/script-js-extraction-plan.md)

@@ -4,7 +4,7 @@
 **مبنای طراحی:** commit `653c6502da7aeda0d81e24f6d343a25f5af19429` از شاخه `main`، مورخ ۱۶ دسامبر ۲۰۲۶.  
 **سند معماری مرجع:** [نقشه جامع معماری و سامان‌دهی](repository-architecture-and-modularization-plan.md)
 
-این سند هر عملیات بزرگ را به ریزمرحله‌های قابل اجرا، قابل بازبینی و قابل آزمون تقسیم می‌کند. شماره خطوط فقط برای یافتن محل اولیه مفید است؛ پس از هر تغییر، نام تابع، مسئولیت و مصرف‌کننده ملاک است.
+این سند هر عملیات بزرگ را به ریزمرحله‌های قابل اجرا، قابل بازبینی و قابل آزمون تقسیم می‌کند. فهرست جامع نامزدهای تفکیک، مقصدهای پیشنهادی و فایل‌هایی که باید مستقل بمانند در [ممیزی جامع تفکیک قابلیت‌ها](feature-separation-inventory.md) آمده است. شماره خطوط فقط برای یافتن محل اولیه مفید است؛ پس از هر تغییر، نام تابع، مسئولیت و مصرف‌کننده ملاک است.
 
 ---
 
@@ -64,6 +64,15 @@
 | ۱۸ | فایل‌های `tests/`، `package.json` برای افزودن دستور test، `package-lock.json` فقط در صورت تغییر dependency و workflow مستقل تست فقط در صورت تصویب آن |
 | ۱۹ | `README.md`، اسناد معماری، فایل گراف تولیدشده GitNexus و مستندات وابسته |
 | ۲۰ | به‌طور پیش‌فرض هیچ فایل منبعی؛ هر تغییر Workflow یا تنظیم انتشار باید commit مستقل و دلیل جداگانه داشته باشد |
+| M1 | `src/shared/ui/toast.js`، `src/features/editor/editor-history.js`، `src/features/workspace/app-menu/app-menu-controller.js`، `src/features/workspace/command-dispatcher.js`، `src/features/workspace/keyboard-shortcuts.js`، `src/features/workspace/layout-controller.js` و اتصال در `script.js`، `index.html` و دو فایل سازنده |
+| M2 | `src/features/backup-restore/backup-schema.js`، `backup-service.js`، `backup-restore.js`، تست‌های schema/service، `index.html` و دو فایل سازنده |
+| M3 | `src/features/settings/settings-store.js`، `settings.js`، `src/features/quick-insert/quick-insert-manager.js`، `quick-insert-manager.css`، `settings.css`، تست‌ها و manifestهای لازم |
+| M4 | `src/features/suggestions/manager/suggestion-store.js`، `suggestion-manager.js`، تست‌ها، `index.html` و دو فایل سازنده |
+| M5 | `src/features/suggestions/next-word/rules/html-rules.js`، `css-rules.js`، `js-rules.js`، `next-word-suggestions.js`، تست‌ها و manifestها |
+| M6 | `src/features/word-tree/word-tree-data.js`، `word-tree-model.js`، `word-tree.js`، `word-tree.css`، تست‌ها و manifestها |
+| M7 | `src/shared/i18n/translation-engine.js`، `i18n.js` و فقط در صورت اثبات مالکیت کلیدها فایل‌های locale جدید؛ تست lookup/template و manifestها |
+| M8 | `src/shared/validation/file-name.js`، `src/features/workspace/drawers/drawer-controller.js`، `drawer-shell.css`، دو Drawer موجود و تست‌های مرتبط |
+| M9 | فقط לאחר تصویب proof-of-concept: partialهای HTML زیر `src/features/**/` و assembler زمان build؛ هر تغییر سازنده با حفظ خروجی‌ها و commit جداگانه |
 
 **قانون منابع جدید:** هر JS/CSS جدیدی که به صفحه اضافه می‌شود باید در همان commit در `index.html`، manifest متناظر `scripts/build-test-editor.mjs` و فهرست `requiredFiles` سازنده Cloudflare ثبت شود. ترتیب manifest باید دقیقاً با ترتیب واقعی صفحه مطابقت داشته باشد.
 
@@ -1217,6 +1226,107 @@ Paste در تمام سناریوهای پشتیبانی‌شده نتیجه مع
 
 ---
 
+# ۱۷. عملیات تکمیلی تفکیک ماژول‌های موجود
+
+این عملیات پس از تثبیت انتقال‌های اصلی `script.js` و مالکیت پروژه انجام می‌شوند. هر شناسه M یک عملیات مستقل است؛ موارد نامرتبط در یک commit ترکیب نشوند.
+
+## M1 — تکمیل تفکیک بخش‌های باقی‌مانده script.js
+
+1. توابع Toast را از وضعیت editor/project جدا و API محدود برای message، type، action و پاک‌سازی timer تعریف کنید.
+2. رفتار Undo/Redo و درج متن را با selection، native textarea undo و رویداد input ثبت کنید؛ سپس فقط منطق history را استخراج کنید.
+3. منطق باز/بستن App Menu را از File Manager جدا کنید.
+4. فرمان‌های menu و button را به APIهای Feature مالک وصل کنید؛ dispatch نباید فقط به شبیه‌سازی click متکی بماند.
+5. میانبرهای صفحه‌کلید را جدا کنید؛ اولویت modal، textarea/input، IntelliSense، Search و undo/redo حفظ شود.
+6. font size، split ratio و pointer drag را به Layout Controller منتقل کنید؛ کلیدهای storage و eventها ثابت بمانند.
+7. bootstrap و ساخت Editorها در `script.js` باقی بماند.
+
+**پذیرش:** هر action از مسیر واحد اجرا شود؛ listener تکراری وجود نداشته باشد؛ دکمه‌ها و shortcutها در سه زبان و حالت modal آزموده شوند.
+
+## M2 — تفکیک Backup/Restore
+
+1. توابع `normalize*`، `validateBackupPayload`، `mergeArray`، `mergeJson` و توابع وابسته به Storage/DOM دسته‌بندی شوند.
+2. `backup-schema.js` برای قالب، schema، normalization خالص و validation ایجاد شود.
+3. `backup-service.js` برای snapshot، merge، ساخت تغییرات Storage و rollback تراکنشی ایجاد شود.
+4. `backup-restore.js` فقط خواندن فایل، preview، انتخاب بخش‌ها، confirm و تعامل UI را مدیریت کند.
+5. API عمومی `EditorBackupTools` و `EditorBackupAPI` و قالب Backup نسخه ۱ حفظ شوند.
+6. fixture برای فایل معتبر، نسخه نامعتبر، کلید اضافی، JSON خراب، merge، quota/storage error و rollback نوشته شود.
+
+**پذیرش:** قالب Backup نسخه ۱ و رفتار Restore با داده موجود یکسان باشد؛ هیچ write ناقص یا از دست‌رفتن داده رخ ندهد.
+
+## M3 — تفکیک Settings و Quick Insert Manager
+
+1. تمام storage keyها و fallbackهای تنظیمات ثبت شوند.
+2. `settings-store.js` شامل defaults، allowed values، read/validate/persist و سازگاری legacy باشد.
+3. `settings.js` فقط UI پنل تنظیمات، theme، navigation، status و dispatch event را نگه دارد.
+4. IIFE تو‌در‌توی `initQuickInsertManager` از Settings خارج و به `quick-insert-manager.js` منتقل شود.
+5. استایل manager از `settings.css` به `quick-insert-manager.css` منتقل شود.
+6. رویداد `editor-open-quick-insert-manager` حفظ شود؛ `quick-insert.js` نوار درج سریع و manager تنظیمات دو قابلیت جدا باقی بمانند.
+7. کلیدهای `html-editor-quick-insert-v1`، `html-editor-quick-insert-builtins-v1`، `html-editor-settings-v1`، `html-editor-appearance-v1`، `html-editor-font` و `html-editor-split-pos` بدون migration تغییر نکنند.
+
+**پذیرش:** تنظیمات، auto-save، reset، system theme، manager، override و حذف presetها تست شوند.
+
+## M4 — تفکیک Suggestion Manager
+
+1. مالکیت `EDITOR_INTELLISENSE_DATA` و callerهای `SuggestionWordManager` ثبت شود.
+2. storage، snapshot، baseline، load/save، normalize و mutation بانک‌ها به `suggestion-store.js` منتقل شوند.
+3. render tree، search، edit form، modal، splitter و focus logic در `suggestion-manager.js` باقی بمانند.
+4. mutationهای Store باید تغییر را روی مرجع داده زنده اعمال کنند؛ کپی دوم یا cache کهنه ایجاد نشود.
+5. دو کلید `html-editor-suggestion-manager-v1` و `html-editor-suggestion-manager-ui-v1` حفظ شوند.
+6. add/edit/delete category، bank، entry، targetهای رزروشده، reload، unsaved draft و refresh مصرف‌کننده‌ها آزموده شوند.
+
+**پذیرش:** API `SuggestionWordManager.open/refresh` ثابت باشد و تغییر بانک بلافاصله به مصرف‌کننده‌ها برسد.
+
+## M5 — تفکیک قواعد Next Word
+
+1. schema هر rule شامل pattern، items یا create، description و caret ثبت شود.
+2. فقط آرایه‌های rule بر اساس زبان به `rules/html-rules.js`، `rules/css-rules.js` و `rules/js-rules.js` منتقل شوند.
+3. helperهای مشترک و ثبت نهایی در `EDITOR_INTELLISENSE_DATA.nextWordRules` فقط یک مالک داشته باشند.
+4. ترتیب ruleها و ترتیب match در هر زبان ثابت بماند.
+5. تست برای pattern، خروجی items، caret و تعارض چند rule اضافه شود.
+
+**پذیرش:** مجموعه ruleها و ترتیب پیشنهادها قبل و بعد قابل مقایسه و یکسان باشد.
+
+## M6 — تفکیک Word Tree
+
+1. توضیحات ثابت HTML/CSS/JS از builder و UI شناسایی شوند.
+2. تبدیل داده به word/branch و ساخت tree به `word-tree-model.js` منتقل شود.
+3. توضیحات ثابت فقط در صورت داشتن مرز و مصرف‌کننده روشن به `word-tree-data.js` منتقل شوند.
+4. DOM render، search input، language filter، modal جزئیات، copy و focus trap در `word-tree.js` باقی بمانند.
+5. استایل Word Tree از `style.css` به `word-tree.css` منتقل شود.
+6. تست مدل خالص جدا از آزمون UI نوشته شود.
+
+**پذیرش:** تعداد nodeها، مثال‌ها، توضیح‌ها، فیلتر و نتایج همه زبان‌ها معادل نسخه قبل باشند.
+
+## M7 — تفکیک i18n و localeها
+
+1. lookup dictionary و template matching از DOM translation جدا شوند.
+2. `translation-engine.js` با ورودی dictionary و زبان فعال کار کند و DOM/Storage را دستکاری نکند.
+3. `i18n.js` انتخاب زبان، MutationObserver، ترجمه متن/attribute، storage، event و ارتباط parent را مدیریت کند.
+4. پیش از تفکیک localeها، برای هر کلید منبع واقعی مصرف‌کننده در HTML/JS/CSS پیدا شود.
+5. فقط پس از ثبت مالکیت، فایل‌های زبان بر اساس Feature ایجاد شوند؛ کلیدهای چندمصرف‌کننده در shared/core بمانند.
+6. همه fragmentهای locale پیش از `i18n.js` بارگذاری شوند و کلیدهای تکراری گزارش یا رد شوند.
+7. forward/reverse translation، template، اعداد فارسی/انگلیسی، text node پویا، attribute، MutationObserver و پیام iframe آزموده شوند.
+
+**پذیرش:** متن ترجمه‌پذیر جا نیفتد؛ کلید مشترک تعریف متناقض نداشته باشد؛ `editor-language-change` و API `ProjectI18n` ثابت بمانند.
+
+## M8 — Drawer مشترک و File Name Validator
+
+1. رفتار هر دو Drawer در open/close، Escape، click بیرون، focus trap، reduced motion و transition ثبت شود.
+2. فقط منطق واقعاً مشترک به `drawer-controller.js` منتقل شود؛ تفاوت‌ها با options صریح باقی بمانند.
+3. selectorهای مشترک backdrop/animation به `drawer-shell.css` بروند.
+4. `file-name.js` از constant ساده به API اعتبارسنجی خالص گسترش یابد.
+5. `fileNameError` و `fileNameWarning` از File Manager به validator منتقل شوند؛ سیاست نام و پسوند تغییر نکند.
+6. نام خالی، طول، کاراکتر ممنوع، یکتایی، تکرار با تفاوت حروف، پسوند ناسازگار و نام معتبر تست شود.
+
+**پذیرش:** دو Drawer focus و transition قبلی را حفظ کنند؛ File Manager و Backup از validator مشترک استفاده کنند.
+
+## M9 — HTML partial assembler (اختیاری و متوقف تا اثبات فنی)
+
+این کار جزو موج اول تغییرات نیست. ابتدا یک prototype مستقل بسازید که partialها را فقط در زمان build ادغام کند. تا وقتی خروجی single-file، Cloudflare Pages، بازکردن مستقیم `index.html` و IDهای یکتا اثبات نشده‌اند، markup اصلی منتقل نشود.
+
+**پذیرش proof-of-concept:** DOM نهایی، IDها، ترتیب script/style و رفتار مرورگر معادل نسخه فعلی باشد و هیچ درخواست runtime برای partialها ایجاد نشود.
+
+---
 # ۱۷. فاز پانزده — تفکیک CSS به‌صورت مستقل و محدود
 
 **اصل:** CSS را یک‌باره جابه‌جا نکنید. هر بار یک مالکیت مشخص و یک گروه selector منتقل شود. اجرای این فاز می‌تواند در کنار Feature مربوط باشد؛ اما تغییر JS و CSS نامرتبط در یک commit ترکیب نشود.
@@ -1543,6 +1653,15 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 | ۱۲ | ExportController | DocumentBuilder | ساخت و دانلود خروجی مستقل |
 | ۱۳ | FileManagerController | View/Drawer و قرارداد داده پروژه | کنترل عملیات فایل |
 | ۱۴ | ProjectStore | نقشه کامل مصرف‌کننده‌های project | مالک واحد داده پروژه |
+| M1 | تفکیک باقی‌مانده script.js | تثبیت Editor API و eventها | Toast/History/Menu/Shortcuts/Layout مستقل |
+| M2 | Backup/Restore | characterization schema و تست rollback | schema/service/UI مستقل |
+| M3 | Settings و Quick Insert Manager | ثبت storage keyها و eventها | settings store و manager مستقل |
+| M4 | Suggestion Manager | قرارداد داده زنده IntelliSense | Store و UI مستقل |
+| M5 | Next Word Rules | schema ruleها و ترتیب بارگذاری | داده مستقل HTML/CSS/JS |
+| M6 | Word Tree | قرارداد model و داده Suggestion | model/data/UI مستقل |
+| M7 | i18n و localeها | mapping کلیدها و تست translator | translation engine و فرهنگ‌های مالکیت‌دار |
+| M8 | Drawer و Filename validation | characterization رفتار focus/transition | helper مشترک و validator کامل |
+| M9 | HTML partial assembler | فقط پس از proof-of-concept | تصمیم مستقل؛ در حالت پیش‌فرض متوقف |
 | ۱۵ | CSS | تثبیت DOM و مالکیت Feature | CSS با مالکیت مشخص |
 | ۱۶ | index.html | قرارداد Featureها | مالکیت و ترتیب روشن |
 | ۱۷ | API/Event/Storage | APIهای واقعی | رجیستری قراردادها |
@@ -1550,7 +1669,7 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 | ۱۹ | مستندات/GitNexus | تغییرهای ساختاری ثبت‌شده | گراف و مستندات همگام |
 | ۲۰ | انتشار نهایی | همه مراحل قبلی | خروجی‌های سالم |
 
-ترتیب بالا مجوز اجرای فازهای وابسته قبل از آزمون فاز قبلی نیست. فاز CSS می‌تواند همراه با یک Feature اجرا شود، اما هر انتقال CSS باید مستقل و محدود باشد.
+ترتیب بالا مجوز اجرای فازهای وابسته قبل از آزمون فاز قبلی نیست. عملیات M1 تا M8 بخشی از ممیزی کامل قابلیت‌ها هستند و پیش از release باید انجام شوند یا با دلیل فنی و ثبت ریسک به‌صراحت deferred شوند؛ M9 اختیاری است و تا proof-of-concept مجوز اجرا ندارد. فاز CSS می‌تواند همراه با یک Feature اجرا شود، اما هر انتقال CSS باید مستقل و محدود باشد.
 
 ---
 
@@ -1574,7 +1693,7 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 
 # ۲۵. اولین عملیات مجاز
 
-در وضعیت فعلی، فقط ریزمرحله‌های فاز صفر و سپس فاز یک مجاز هستند. اولین تغییر کد دقیقاً این است:
+در وضعیت فعلی، فقط ریزمرحله‌های فاز صفر و سپس فاز یک مجاز هستند. عملیات M1 تا M9 شناسایی و برنامه‌ریزی شده‌اند، اما شروع آن‌ها به تکمیل مراحل وابسته قبلی موکول است. اولین تغییر کد دقیقاً این است:
 
 **ساخت `src/features/editor/syntax-highlighter.js` و انتقال منطق موجود Highlight، بدون بازنویسی آن.**
 

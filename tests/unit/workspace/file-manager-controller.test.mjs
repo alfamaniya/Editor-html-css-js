@@ -179,6 +179,24 @@ test('does not change active selection when deleting a non-active file', async (
     assert.equal(getActive(), 'html-1');
 });
 
+test('restoring a non-active file does not replace the active file', async () => {
+    const { controller, getActive } = await loadController();
+    const info = controller.deleteFile('css-1', 'css');
+    assert.equal(controller.restoreDeletedFile(info), true);
+    assert.equal(getActive(), 'html-1');
+});
+
+test('restoring an active deletion preserves edits made in its replacement file', async () => {
+    const { controller, getFiles, getActive } = await loadController();
+    const info = controller.deleteFile('html-1', 'html');
+    const replacement = getFiles().find((file) => file.id === info.blankId);
+    replacement.content = '<h2>New work</h2>';
+
+    assert.equal(controller.restoreDeletedFile(info), true);
+    assert.equal(getFiles().find((file) => file.id === info.blankId).content, '<h2>New work</h2>');
+    assert.equal(getActive(), 'html-1');
+});
+
 test('filters and sorts file snapshots without mutating project order', async () => {
     const { controller, getFiles } = await loadController();
     const before = getFiles().map((file) => file.id);

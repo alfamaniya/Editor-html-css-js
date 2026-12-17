@@ -672,7 +672,7 @@
             if (!fileManagerController.restoreDeletedFile(info)) return;
 
             if (info.wasActive) {
-                project.activeFileId = file.id;
+                projectPort.setActiveFile(file.id);
                 const ed = editors[file.type];
                 if (ed) { ed.ta.value = file.content; ed.refresh(); }
                 activateTab(file.type);

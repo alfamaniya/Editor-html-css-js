@@ -73,7 +73,7 @@
 | M6 | `src/features/word-tree/word-tree-data.js`، `word-tree-model.js`، `word-tree.js`، `word-tree.css`، تست‌ها و manifestها |
 | M7 | `src/shared/i18n/translation-engine.js`، `i18n.js` و فقط در صورت اثبات مالکیت کلیدها فایل‌های locale جدید؛ تست lookup/template و manifestها |
 | M8 | `src/shared/validation/file-name.js`، `src/features/workspace/drawers/drawer-controller.js`، `drawer-shell.css`، دو Drawer موجود و تست‌های مرتبط |
-| M9 | فقط לאחר تصویب proof-of-concept: partialهای HTML زیر `src/features/**/` و assembler زمان build؛ هر تغییر سازنده با حفظ خروجی‌ها و commit جداگانه |
+| M9 | فقط پس از تصویب proof-of-concept: partialهای HTML زیر `src/features/**/` و assembler زمان build؛ هر تغییر سازنده با حفظ خروجی‌ها و commit جداگانه |
 
 **قانون منابع جدید:** هر JS/CSS جدیدی که به صفحه اضافه می‌شود باید در همان commit در `index.html`، manifest متناظر `scripts/build-test-editor.mjs` و فهرست `requiredFiles` سازنده Cloudflare ثبت شود. ترتیب manifest باید دقیقاً با ترتیب واقعی صفحه مطابقت داشته باشد.
 

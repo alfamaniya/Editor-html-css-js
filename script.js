@@ -495,18 +495,15 @@
             return fileManagerController.getExtensionWarning(name, type);
         }
         feNewCreate.addEventListener('click', function() {
-            let name = feNewName.value.trim();
-            if (!name) { showToast('❌ Enter a file name with an extension, e.g. style.css', 'error'); feNewName.focus(); return; }
-            if (!/\.[^.]+$/.test(name)) {
-                const fallbackType = LANGS.includes(activeTab) ? activeTab : 'html';
-                name += '.' + fallbackType;
+            const fallbackType = LANGS.includes(activeTab) ? activeTab : 'html';
+            const result = fileManagerController.createFileFromName(feNewName.value, fallbackType);
+            if (result.error) {
+                showToast('❌ ' + result.error, 'error');
+                feNewName.focus();
+                return;
             }
-            const type = fileManagerController.getTypeFromName(name);
-            if (!type) { showToast('❌ Supported extensions: .html, .htm, .css, .js, .mjs', 'error'); feNewName.focus(); return; }
-            const error = fileNameError(name, type, null);
-            if (error) { showToast('❌ ' + error, 'error'); feNewName.focus(); return; }
-            const file = fileManagerController.createFile(name, type);
-            if (!file) { showToast('❌ ' + fileNameError(name, type, null), 'error'); feNewName.focus(); return; }
+            const name = result.name;
+            const file = result.file;
             renderFileExplorer();
             feNewForm.hidden = true;
             const saved = openFile(file.id);

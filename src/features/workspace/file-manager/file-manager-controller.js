@@ -65,6 +65,44 @@
             return port.createFile({ id: makeId(), name: String(name), type: type, content: '' });
         }
 
+        function createFileFromName(name, fallbackType) {
+            let value = String(name == null ? '' : name).trim();
+            if (!value) {
+                return Object.freeze({
+                    file: null,
+                    name: value,
+                    type: null,
+                    error: 'Enter a file name with an extension, e.g. style.css'
+                });
+            }
+            if (!/\\.[^.]+$/.test(value)) {
+                const fallback = ['html', 'css', 'js'].includes(fallbackType) ? fallbackType : 'html';
+                value += '.' + fallback;
+            }
+            const type = getTypeFromName(value);
+            if (!type) {
+                return Object.freeze({
+                    file: null,
+                    name: value,
+                    type: null,
+                    error: 'Supported extensions: .html, .htm, .css, .js, .mjs'
+                });
+            }
+            const error = validateName(value, null);
+            if (error) return Object.freeze({ file: null, name: value, type: type, error: error });
+
+            const file = createFile(value, type);
+            if (!file) {
+                return Object.freeze({
+                    file: null,
+                    name: value,
+                    type: type,
+                    error: validateName(value, null) || 'Unable to create the file.'
+                });
+            }
+            return Object.freeze({ file: file, name: value, type: type, error: '' });
+        }
+
         function renameFile(id, name) {
             if (validateName(name, id)) return false;
             return port.renameFile(id, String(name));
@@ -98,6 +136,7 @@
             getTypeFromName: getTypeFromName,
             getExtensionWarning: getExtensionWarning,
             createFile: createFile,
+            createFileFromName: createFileFromName,
             renameFile: renameFile,
             deleteFile: deleteFile,
             restoreDeletedFile: function (info) { return port.restoreDeletedFile(info); }

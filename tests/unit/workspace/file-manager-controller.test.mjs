@@ -108,6 +108,24 @@ test('creates and renames files through the project port', async () => {
     assert.equal(controller.renameFile('new-1', 'style.css'), false);
 });
 
+test('creates a file from a name and applies the preferred language extension when missing', async () => {
+    const { controller, getFiles } = await loadController();
+    const result = controller.createFileFromName('  app  ', 'js');
+    assert.equal(result.error, '');
+    assert.equal(result.name, 'app.js');
+    assert.equal(result.type, 'js');
+    assert.equal(result.file.name, 'app.js');
+    assert.equal(getFiles().length, 3);
+});
+
+test('reports empty names, unsupported extensions, and duplicate names before creation', async () => {
+    const { controller, getFiles } = await loadController();
+    assert.match(controller.createFileFromName('  ', 'html').error, /Enter a file name/);
+    assert.match(controller.createFileFromName('notes.txt', 'html').error, /Supported extensions/);
+    assert.match(controller.createFileFromName('INDEX.HTML', 'css').error, /already exists/);
+    assert.equal(getFiles().length, 2);
+});
+
 test('deletes and restores a file without retaining mutable project records', async () => {
     const { controller, getFiles, getActive } = await loadController();
     const info = controller.deleteFile('html-1');

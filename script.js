@@ -501,9 +501,7 @@
                 const fallbackType = LANGS.includes(activeTab) ? activeTab : 'html';
                 name += '.' + fallbackType;
             }
-            const extension = (name.match(/\.([^.]+)$/) || [,''])[1].toLowerCase();
-            const typeByExtension = { html: 'html', htm: 'html', css: 'css', js: 'js', mjs: 'js' };
-            const type = typeByExtension[extension];
+            const type = fileManagerController.getTypeFromName(name);
             if (!type) { showToast('❌ Supported extensions: .html, .htm, .css, .js, .mjs', 'error'); feNewName.focus(); return; }
             const error = fileNameError(name, type, null);
             if (error) { showToast('❌ ' + error, 'error'); feNewName.focus(); return; }

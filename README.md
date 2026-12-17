@@ -80,6 +80,9 @@ npm run build:pages
 
 ## مستندات توسعه
 
+**برای شروع و دنبال‌کردن ترتیب کار، ابتدا [نقشه راه اجرایی ماژولارکردن پروژه](docs/architecture/implementation-roadmap.md) را بخوانید.** این سند اولویت‌ها، وابستگی مراحل و درخت فایل‌های مقصد را مشخص می‌کند.
+
+- [نقشه راه اجرایی ماژولارکردن پروژه](docs/architecture/implementation-roadmap.md)
 - [نقشه جامع معماری، فهرست فایل‌ها و وابستگی‌ها](docs/architecture/repository-architecture-and-modularization-plan.md)
 - [راهنمای اجرایی مرحله‌به‌مرحله](docs/architecture/step-by-step-implementation-runbook.md)
 - [ممیزی جامع تفکیک قابلیت‌ها](docs/architecture/feature-separation-inventory.md)

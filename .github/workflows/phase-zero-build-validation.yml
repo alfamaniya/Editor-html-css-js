@@ -3,7 +3,11 @@ name: Phase Zero Build Validation
 on:
   push:
     branches:
+      - main
       - audit/phase-zero-build-check
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read

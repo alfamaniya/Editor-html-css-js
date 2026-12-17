@@ -47,7 +47,7 @@
         }
 
         function getTypeFromName(name) {
-            const match = String(name == null ? '' : name).match(/\\.([^.]+)$/);
+            const match = String(name == null ? '' : name).match(/\.([^.]+)$/);
             const extension = match ? match[1].toLowerCase() : '';
             return ({ html: 'html', htm: 'html', css: 'css', js: 'js', mjs: 'js' })[extension] || null;
         }

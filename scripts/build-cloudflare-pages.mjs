@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+await import('./generate-build-info.mjs');
 const outputDirectory = path.resolve(repositoryRoot, 'dist');
 
 if (outputDirectory !== path.join(repositoryRoot, 'dist') || outputDirectory === repositoryRoot) {
@@ -15,6 +16,8 @@ const requiredFiles = [
   'style.css',
   'script.js',
   'src/features/editor/syntax-highlighter.js',
+  'src/shared/build-info.generated.js',
+  'src/shared/build-info.js',
   'locales/fa.js',
   'locales/en.js',
   'src/features/element-inspector/element-inspector.js',

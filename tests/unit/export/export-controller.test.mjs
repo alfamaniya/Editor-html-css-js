@@ -71,6 +71,7 @@ test('Export Controller sanitizes filenames and downloads a standalone document'
 test('Export Controller prepares the four-file bundle and spaces browser downloads', async () => {
     const harness = await loadExport();
     harness.controller.downloadBundle('project');
+    assert.equal(harness.toasts.at(-1).type, 'info', harness.toasts.at(-1).message);
     assert.deepEqual(harness.timers.slice(0, 4).map((timer) => timer.delay), [0, 300, 600, 900]);
     assert.equal(harness.toasts.at(-1).type, 'info');
     harness.timers.slice(0, 4).forEach((timer) => timer.callback());

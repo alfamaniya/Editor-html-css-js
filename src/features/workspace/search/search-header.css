@@ -452,3 +452,15 @@ body { font-family: var(--ui-font-family, 'Segoe UI', Tahoma, sans-serif); }
     .workspace-search-panel, .workspace-search-toggle { transition: none !important; }
 }
 
+
+
+/* Build timestamp and automatic application version in the workspace header. */
+.workspace-build-meta { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-width:0; color:#d7e4f3; font:500 9px/1.15 'Segoe UI',Tahoma,sans-serif; white-space:nowrap; }
+.workspace-build-meta-row { display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; }
+.workspace-build-meta-row > span:first-child { color:#aabbd0; }
+.workspace-build-meta time, .workspace-build-meta [dir="ltr"] { color:#f0f5fb; font-variant-numeric:tabular-nums; }
+:root[data-theme="light"] .workspace-build-meta { color:#29415b; }
+:root[data-theme="light"] .workspace-build-meta-row > span:first-child { color:#647c96; }
+:root[data-theme="light"] .workspace-build-meta time, :root[data-theme="light"] .workspace-build-meta [dir="ltr"] { color:#203c59; }
+@media (max-width:480px) { .workspace-build-meta { gap:2px; font-size:8px; } .workspace-build-meta-row { gap:3px; } }
+@media (max-width:360px) { .workspace-build-meta { font-size:7px; } }

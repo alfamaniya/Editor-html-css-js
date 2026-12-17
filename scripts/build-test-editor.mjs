@@ -29,6 +29,7 @@ const scriptFiles = [
     'src/shared/validation/file-name.js',
     'src/features/element-inspector/preview-bridge.js',
     'src/features/element-inspector/source-resolver.js',
+    'src/features/libraries/presets.js',
     'src/features/editor/syntax-highlighter.js',
     'script.js',
     'src/features/element-inspector/element-inspector.js',

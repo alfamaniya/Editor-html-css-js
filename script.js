@@ -332,7 +332,7 @@
             setActiveLanguageFile: function (lang) {
                 const file = getFileForLang(lang);
                 if (!file) return null;
-                project.activeFileId = file.id;
+                projectPort.setActiveFile(file.id);
                 return snapshotProjectFile(file);
             },
             updateFileContent: function (id, content) {
@@ -646,7 +646,7 @@
                 const currentLang = LANGS.includes(activeTab) ? activeTab : file.type;
                 const next = getFileForLang(currentLang) || project.files[0];
                 if (next) {
-                    project.activeFileId = next.id;
+                    projectPort.setActiveFile(next.id);
                     const ed = editors[next.type];
                     if (ed) {
                         ed.ta.value = next.content;

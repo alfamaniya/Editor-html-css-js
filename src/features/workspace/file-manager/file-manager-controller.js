@@ -7,7 +7,7 @@
         const port = config.projectPort;
         const makeId = config.makeId;
         const maxLength = Number(config.maxFileNameLength) || 40;
-        if (!port || typeof port.getSnapshot !== 'function' ||
+        if (!port || typeof port.getSnapshot !== 'function' || typeof port.getFile !== 'function' ||
             typeof port.createFile !== 'function' || typeof port.renameFile !== 'function' ||
             typeof port.deleteFile !== 'function' || typeof port.restoreDeletedFile !== 'function' ||
             typeof port.getFileForLang !== 'function' || typeof port.setActiveFile !== 'function' ||
@@ -108,6 +108,19 @@
             return port.renameFile(id, String(name));
         }
 
+        function selectFile(id) {
+            const file = port.getFile(id);
+            if (!file || !port.setActiveFile(id)) return null;
+            return file;
+        }
+
+        function selectLanguageFile(type) {
+            if (!['html', 'css', 'js'].includes(type)) return null;
+            const file = port.getFileForLang(type);
+            if (!file || !port.setActiveFile(file.id)) return null;
+            return file;
+        }
+
         function deleteFile(id, preferredType) {
             const info = port.deleteFile(id);
             if (!info) return null;
@@ -138,6 +151,8 @@
             createFile: createFile,
             createFileFromName: createFileFromName,
             renameFile: renameFile,
+            selectFile: selectFile,
+            selectLanguageFile: selectLanguageFile,
             deleteFile: deleteFile,
             restoreDeletedFile: function (info) { return port.restoreDeletedFile(info); }
         });

@@ -672,10 +672,8 @@
         //  Open file
         // ==========================================
         function openFile(fileId) {
-            const file = getFile(fileId);
+            const file = fileManagerController.selectFile(fileId);
             if (!file) return;
-
-            projectPort.setActiveFile(fileId);
 
             const ed = editors[file.type];
             if (ed) {
@@ -715,7 +713,7 @@
 
             if (LANGS.includes(lang)) {
                 editors[lang].syncScroll();
-                projectPort.setActiveLanguageFile(lang);
+                fileManagerController.selectLanguageFile(lang);
                 renderFileExplorer();
                 // Matches are offsets into one editor; recompute them for the newly shown editor.
                 if (editorSearch.getQuery()) editorSearch.scheduleSearch();

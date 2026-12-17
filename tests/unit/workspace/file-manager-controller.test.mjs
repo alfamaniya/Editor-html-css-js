@@ -23,6 +23,10 @@ async function loadController() {
     });
     const port = {
         getSnapshot: snapshot,
+        getFile(id) {
+            const file = files.find((item) => item.id === id);
+            return file ? Object.freeze({ ...file }) : null;
+        },
         createFile(file) {
             if (files.some((item) => item.name.toLowerCase() === file.name.toLowerCase())) return null;
             files.push({ ...file });
@@ -116,6 +120,25 @@ test('creates a file from a name and applies the preferred language extension wh
     assert.equal(result.type, 'js');
     assert.equal(result.file.name, 'app.js');
     assert.equal(getFiles().length, 3);
+});
+
+test('selects an existing file and rejects unknown file identifiers', async () => {
+    const { controller, getActive } = await loadController();
+    const selected = controller.selectFile('css-1');
+    assert.equal(selected.id, 'css-1');
+    assert.equal(getActive(), 'css-1');
+    assert.equal(controller.selectFile('missing-file'), null);
+    assert.equal(getActive(), 'css-1');
+});
+
+test('selects the most recently active file for a language', async () => {
+    const { controller, getActive } = await loadController();
+    const secondHtml = controller.createFile('second.html', 'html');
+    controller.selectFile(secondHtml.id);
+    const selected = controller.selectLanguageFile('html');
+    assert.equal(selected.id, secondHtml.id);
+    assert.equal(getActive(), secondHtml.id);
+    assert.equal(controller.selectLanguageFile('unknown'), null);
 });
 
 test('reports empty names, unsupported extensions, and duplicate names before creation', async () => {

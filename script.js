@@ -41,9 +41,7 @@
         let projectLoadWarning = '';
         let projectRecoveryAvailable = false;
         let lastExportDependencyWarnings = [];
-        let libraries = [];
-        let libraryDownloadController = null;
-        let libraryDownloadRequest = 0;
+        let libraryManager = null;
         let activeTab = 'html';
         let dirty = false;
         const dirtyFileIds = new Set();
@@ -697,232 +695,7 @@
             b.addEventListener('click', function() { switchTab(b.dataset.tab); });
         });
 
-        // ==========================================
-        //  Libraries
-        // ==========================================
-        function loadLibraries() {
-            try {
-                const raw = storageGet(LIBS_KEY);
-                if (!raw) return [];
-                const arr = JSON.parse(raw);
-                if (!Array.isArray(arr)) return [];
-
-                const seenIds = new Set();
-                return arr.filter(function(lib) {
-                    return lib && typeof lib === 'object' &&
-                        typeof lib.name === 'string' &&
-                        typeof lib.code === 'string' &&
-                        (lib.type === 'css' || lib.type === 'js');
-                }).map(function(lib) {
-                    let id = typeof lib.id === 'string' && lib.id.trim()
-                        ? lib.id.trim().slice(0, 100) : makeLibId();
-                    if (seenIds.has(id)) id = makeLibId();
-                    seenIds.add(id);
-                    return {
-                        id: id,
-                        name: lib.name.trim().slice(0, 100) || 'Unnamed library',
-                        type: lib.type,
-                        code: lib.code,
-                        enabled: lib.enabled === true
-                    };
-                });
-            } catch (e) { return []; }
-        }
-        function saveLibraries() {
-            try {
-                return storageSet(LIBS_KEY, JSON.stringify(libraries));
-            } catch (e) {
-                return false;
-            }
-        }
-        function makeLibId() { return 'lib_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); }
-
-        function renderLibraries() {
-            const list = document.getElementById('libList');
-            const badge = document.getElementById('libCountBadge');
-            if (!libraries.length) {
-                list.innerHTML = '<div class="lib-empty">No libraries have been added yet.<br><small>Choose one from the preset list above or paste the code manually.</small></div>';
-                badge.textContent = '';
-                return;
-            }
-            const enabled = libraries.filter(function(l) { return l.enabled; }).length;
-            badge.textContent = '(' + enabled + ' enabled of ' + libraries.length + ')';
-            list.innerHTML = libraries.map(function(lib) {
-                return '<div class="lib-item' + (lib.enabled ? '' : ' disabled') + '" data-id="' + escHtml(lib.id) + '">' +
-                    '<input type="checkbox" ' + (lib.enabled ? 'checked' : '') + ' data-action="toggle">' +
-                    '<span class="lib-item-name">' + escHtml(lib.name) + '</span>' +
-                    '<span class="lib-item-type ' + escHtml(lib.type) + '">' + (lib.type === 'css' ? 'CSS' : 'JS') + '</span>' +
-                    '<button type="button" class="lib-item-del" data-action="delete" title="Delete">🗑</button>' +
-                '</div>';
-            }).join('');
-        }
-
-        function renderPresets() {
-            const grid = document.getElementById('libPresetsGrid');
-            const search = (document.getElementById('libPresetSearch').value || '').trim().toLowerCase();
-            const type = document.getElementById('libPresetTypeFilter').value;
-            const filtered = PRESETS.map(function(p, i) { return { preset: p, index: i }; }).filter(function(item) {
-                const p = item.preset;
-                const matchesText = !search || (p.name + ' ' + p.desc).toLowerCase().includes(search);
-                return matchesText && (type === 'all' || p.type === type);
-            });
-            document.getElementById('libPresetCount').textContent = filtered.length + ' of ' + PRESETS.length + ' libraries';
-            if (!filtered.length) {
-                grid.innerHTML = '<div class="lib-empty">No libraries match this search. Try another word or choose “All libraries”.</div>';
-                return;
-            }
-            grid.innerHTML = filtered.map(function(item) {
-                const p = item.preset;
-                return '<button type="button" class="lib-preset" data-preset-idx="' + item.index + '" data-tooltip="' + escHtml(p.desc) + '">' +
-                    '<span class="lib-preset-name">' + escHtml(p.name) + '</span>' +
-                    '<span class="lib-preset-desc">' + escHtml(p.desc) + '</span>' +
-                    '<span class="lib-preset-type ' + p.type + '">' + p.type.toUpperCase() + '</span>' +
-                '</button>';
-            }).join('');
-        }
-
-        document.getElementById('libPresetSearch').addEventListener('input', renderPresets);
-        document.getElementById('libPresetTypeFilter').addEventListener('change', renderPresets);
-
-        document.getElementById('helpPanel').addEventListener('click', function(e) {
-            const button = e.target.closest('[data-help-tab]');
-            if (button) activateTab(button.dataset.helpTab);
-        });
-
-        document.getElementById('helpPanel').addEventListener('click', function(e) {
-            const button = e.target.closest('[data-help-language]');
-            if (!button) return;
-            const language = button.dataset.helpLanguage;
-            const englishGuide = document.getElementById('helpEnglish');
-            const persianGuide = document.getElementById('helpPersian');
-            const isPersian = language === 'fa';
-            englishGuide.hidden = isPersian;
-            persianGuide.hidden = !isPersian;
-            document.querySelectorAll('[data-help-language]').forEach(function(toggle) {
-                const selected = toggle.dataset.helpLanguage === language;
-                toggle.classList.toggle('active', selected);
-                toggle.setAttribute('aria-pressed', String(selected));
-            });
-        });
-
-        document.getElementById('libPresetsGrid').addEventListener('click', async function(e) {
-            const btn = e.target.closest('.lib-preset');
-            if (!btn) return;
-            const preset = PRESETS[+btn.dataset.presetIdx];
-            if (!preset) return;
-
-            const nameIn = document.getElementById('libName');
-            const typeIn = document.getElementById('libType');
-            const codeIn = document.getElementById('libCode');
-
-            // A newer choice cancels the previous request so its response cannot
-            // overwrite the library currently selected by the user.
-            if (libraryDownloadController) libraryDownloadController.abort();
-            const requestId = ++libraryDownloadRequest;
-            const ctrl = new AbortController();
-            libraryDownloadController = ctrl;
-
-            nameIn.value = preset.name;
-            typeIn.value = preset.type;
-            codeIn.value = '';
-            codeIn.placeholder = 'Downloading from CDN...';
-            showToast('⏳ Attempting to download ' + preset.name + ' from CDN...', 'info');
-
-            const timeoutId = setTimeout(function() { ctrl.abort(); }, 8000);
-            try {
-                const res = await fetch(preset.cdn, { signal: ctrl.signal });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const code = await res.text();
-                if (requestId !== libraryDownloadRequest) return;
-                if (code && code.length > 10) {
-                    codeIn.value = code;
-                    codeIn.placeholder = '';
-                    showToast('✅ Code downloaded (' + Math.round(code.length / 1024) + ' KB)', 'success');
-                } else {
-                    throw new Error('Empty response');
-                }
-            } catch (err) {
-                if (requestId !== libraryDownloadRequest) return;
-                codeIn.placeholder = '⚠ Automatic download failed. Paste the code manually.';
-                showToast('⚠ Offline or CDN unavailable', 'error');
-            } finally {
-                clearTimeout(timeoutId);
-                if (libraryDownloadController === ctrl) libraryDownloadController = null;
-            }
-            if (requestId === libraryDownloadRequest) codeIn.focus();
-        });
-
-        function addLibrary() {
-            const nameIn = document.getElementById('libName');
-            const typeIn = document.getElementById('libType');
-            const codeIn = document.getElementById('libCode');
-            const name = nameIn.value.trim();
-            const type = typeIn.value;
-            const code = codeIn.value;
-
-            if (!name) { showToast('❌ Enter a library name', 'error'); nameIn.focus(); return; }
-            if (!code.trim()) { showToast('❌ Enter library code', 'error'); codeIn.focus(); return; }
-
-            libraries.unshift({ id: makeLibId(), name: name, type: type, code: code, enabled: true });
-            if (!saveLibraries()) {
-                libraries.shift();
-                showToast('❌ Library could not be saved. Check available browser storage.', 'error');
-                return;
-            }
-            renderLibraries();
-            nameIn.value = '';
-            codeIn.value = '';
-            codeIn.placeholder = 'Paste library code here...';
-            nameIn.focus();
-            updatePreviewNow();
-            showToast('✅ Library “' + name + '” added', 'info');
-        }
-
-        function toggleLibrary(id, enabled) {
-            const lib = libraries.find(function(l) { return l.id === id; });
-            if (!lib) return;
-            const previousEnabled = lib.enabled;
-            lib.enabled = !!enabled;
-            if (!saveLibraries()) {
-                lib.enabled = previousEnabled;
-                renderLibraries();
-                showToast('❌ Library changes could not be saved. Check available browser storage.', 'error');
-                return;
-            }
-            renderLibraries();
-            updatePreviewNow();
-        }
-        function deleteLibrary(id) {
-            const idx = libraries.findIndex(function(l) { return l.id === id; });
-            if (idx === -1) return;
-            const removed = libraries[idx];
-            const name = removed.name;
-            libraries.splice(idx, 1);
-            if (!saveLibraries()) {
-                libraries.splice(idx, 0, removed);
-                renderLibraries();
-                showToast('❌ Library could not be deleted. Check available browser storage.', 'error');
-                return;
-            }
-            renderLibraries();
-            updatePreviewNow();
-            showToast('🗑 “' + name + '” deleted', 'info');
-        }
-
-        document.getElementById('libList').addEventListener('click', function(e) {
-            const item = e.target.closest('.lib-item');
-            if (!item) return;
-            if (e.target.matches('[data-action="delete"]')) deleteLibrary(item.dataset.id);
-        });
-        document.getElementById('libList').addEventListener('change', function(e) {
-            const item = e.target.closest('.lib-item');
-            if (!item) return;
-            if (e.target.matches('[data-action="toggle"]')) toggleLibrary(item.dataset.id, e.target.checked);
-        });
-        document.getElementById('libAddBtn').addEventListener('click', addLibrary);
-        document.getElementById('libName').addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') { e.preventDefault(); document.getElementById('libCode').focus(); }
-        });
+        // Library Manager owns library persistence, UI, and CDN download lifecycle.
 
 
 
@@ -1462,7 +1235,7 @@
             const sourceHtml = htmlFiles.map(function(file) { return file.content; }).join('\n');
             const fullDocument = containsDocumentStructure(sourceHtml);
             let html = stripBundledAssetReferences(sourceHtml,cssFiles,jsFiles,fullDocument);
-            const enabledLibs = libraries.filter(function(lib) { return lib.enabled; });
+            const enabledLibs = libraryManager.getEnabled();
             const libCss = enabledLibs.filter(function(lib) { return lib.type === 'css'; });
             const libJs = enabledLibs.filter(function(lib) { return lib.type === 'js'; });
             const css = buildUniqueAssetCode(html,'css',cssFiles,libCss);
@@ -3155,7 +2928,7 @@
             return s.substring(0, 50);
         }
         function buildLibsTextFile() {
-            const enabledLibs = libraries.filter(function(l) { return l.enabled; });
+            const enabledLibs = libraryManager.getEnabled();
             if (!enabledLibs.length) return '/* No active libraries */\n';
             const lines = [];
             lines.push('/* ====================================================');
@@ -3179,7 +2952,7 @@
             const jsFiles = project.files.filter(function(file) { return file.type === 'js'; });
             const markup = htmlFiles.map(function(file) { return file.content; }).join('\n');
             const transformed = stripBundledAssetReferences(markup,cssFiles,jsFiles,containsDocumentStructure(markup));
-            const libs = libraries.filter(function(lib) { return lib.enabled && lib.type === 'css'; });
+            const libs = libraryManager.getEnabled('css');
             return buildUniqueAssetCode(transformed,'css',cssFiles,libs);
         }
         function buildAllJsCombined() {
@@ -3188,7 +2961,7 @@
             const jsFiles = project.files.filter(function(file) { return file.type === 'js'; });
             const markup = htmlFiles.map(function(file) { return file.content; }).join('\n');
             const transformed = stripBundledAssetReferences(markup,cssFiles,jsFiles,containsDocumentStructure(markup));
-            const libs = libraries.filter(function(lib) { return lib.enabled && lib.type === 'js'; });
+            const libs = libraryManager.getEnabled('js');
             return buildUniqueAssetCode(transformed,'js',jsFiles,libs);
         }
 
@@ -3550,9 +3323,17 @@
             }
         });
 
-        libraries = loadLibraries();
-        renderLibraries();
-        renderPresets();
+        libraryManager = window.EditorLibraryManager.create({
+            document: document,
+            storageGet: storageGet,
+            storageSet: storageSet,
+            storageKey: LIBS_KEY,
+            presets: PRESETS,
+            showToast: showToast,
+            updatePreview: updatePreviewNow,
+            escapeHtml: escHtml
+        });
+        libraryManager.initialize();
         renderFileExplorer();
 
         applyFontSize();
@@ -3564,7 +3345,7 @@
             return JSON.parse(JSON.stringify(project));
         };
         window.EditorBackupAPI.getLibraries = function () {
-            return JSON.parse(JSON.stringify(libraries));
+            return libraryManager.getAll();
         };
         window.EditorBackupAPI.getActiveTab = function () {
             return activeTab;

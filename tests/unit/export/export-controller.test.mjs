@@ -47,7 +47,7 @@ async function loadExport() {
         buildAllCssCombined: () => 'body{}',
         buildAllJsCombined: () => 'run();',
         getLastExportDependencyWarnings: () => [],
-        safeCommentLabel: (value) => String(value).replace(/\\*\\//g, '* /')
+        safeCommentLabel: (value) => String(value)
     };
     const controller = window.EditorExportController.create({
         window, document, URL: URLApi, Blob: FakeBlob, projectPort, documentBuilder,

@@ -107,3 +107,13 @@ test('filters and sorts file snapshots without mutating project order', async ()
     );
     assert.deepEqual(getFiles().map((file) => file.id), before);
 });
+
+test('maps supported extensions to file types and warns on mismatches', async () => {
+    const { controller } = await loadController();
+    assert.equal(controller.getTypeFromName('page.HTM'), 'html');
+    assert.equal(controller.getTypeFromName('theme.css'), 'css');
+    assert.equal(controller.getTypeFromName('module.MJS'), 'js');
+    assert.equal(controller.getTypeFromName('notes.txt'), null);
+    assert.equal(controller.getExtensionWarning('theme.css', 'css'), '');
+    assert.match(controller.getExtensionWarning('theme.js', 'css'), /does not match/);
+});

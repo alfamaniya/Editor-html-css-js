@@ -489,15 +489,10 @@
         feNewCancel.addEventListener('click', function() { feNewForm.hidden = true; });
 
         function fileNameError(name, type, excludeId) {
-            if (!name) return 'Enter a file name.';
-            if (name.length > MAX_FILE_NAME_LENGTH) return 'File names must be ' + MAX_FILE_NAME_LENGTH + ' characters or fewer.';
-            if (/[\\/:*?"<>|\u0000-\u001f\u007f-\u009f]/.test(name)) return 'File names cannot contain \\ / : * ? " < > | or control characters.';
             return fileManagerController.validateName(name, excludeId);
         }
         function fileNameWarning(name, type) {
-            const match = name.match(/\.([^.]+)$/);
-            const extType = match ? ({ html: 'html', htm: 'html', css: 'css', js: 'js', mjs: 'js' })[match[1].toLowerCase()] : null;
-            return extType && extType !== type ? 'The file extension does not match the selected ' + type.toUpperCase() + ' type.' : '';
+            return fileManagerController.getExtensionWarning(name, type);
         }
         feNewCreate.addEventListener('click', function() {
             let name = feNewName.value.trim();

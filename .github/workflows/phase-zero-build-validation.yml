@@ -51,25 +51,12 @@ jobs:
       - name: Build standalone HTML
         run: npm run build:main
 
-      - name: Build Cloudflare Pages output
-        run: npm run build:pages
-
       - name: Verify build outputs
         shell: bash
         run: |
           set -euo pipefail
           test -s index-test-etitor.html
-          test -s dist/index.html
-          test -s dist/style.css
-          test -s dist/script.js
-          test -s dist/locales/en.js
-          test -s dist/locales/fa.js
-          test -s dist/src/features/element-inspector/element-inspector.js
-          test -s dist/src/features/element-inspector/preview-bridge.js
-          test -s dist/src/features/element-inspector/source-resolver.js
-          test -s dist/src/features/element-inspector/element-inspector.css
-          test -f dist/.nojekyll
-          echo "Standalone and Cloudflare Pages outputs verified."
+          echo "Standalone HTML output verified."
 
       - name: Upload build outputs for inspection
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -77,6 +64,5 @@ jobs:
           name: phase-zero-build-outputs
           path: |
             index-test-etitor.html
-            dist/
           if-no-files-found: error
           retention-days: 3

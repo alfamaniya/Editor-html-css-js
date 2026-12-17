@@ -46,6 +46,19 @@
             return files;
         }
 
+        function getTypeFromName(name) {
+            const match = String(name == null ? '' : name).match(/\\.([^.]+)$/);
+            const extension = match ? match[1].toLowerCase() : '';
+            return ({ html: 'html', htm: 'html', css: 'css', js: 'js', mjs: 'js' })[extension] || null;
+        }
+
+        function getExtensionWarning(name, type) {
+            const inferredType = getTypeFromName(name);
+            return inferredType && inferredType !== type
+                ? 'The file extension does not match the selected ' + String(type).toUpperCase() + ' type.'
+                : '';
+        }
+
         function createFile(name, type) {
             if (validateName(name, null) || !['html', 'css', 'js'].includes(type)) return null;
             return port.createFile({ id: makeId(), name: String(name), type: type, content: '' });
@@ -59,6 +72,8 @@
         return Object.freeze({
             validateName: validateName,
             listFiles: listFiles,
+            getTypeFromName: getTypeFromName,
+            getExtensionWarning: getExtensionWarning,
             createFile: createFile,
             renameFile: renameFile,
             deleteFile: function (id) { return port.deleteFile(id); },

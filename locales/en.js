@@ -890,5 +890,7 @@
     "انجام دوباره (Ctrl+Y)": "Redo (Ctrl+Y)",
     "درج سریع قطعه‌کدهای پرکاربرد": "Popular code quick inserts",
     "جست‌وجوی فایل‌ها…": "Search files…",
+    "آخرین تغییر": "Last updated",
+    "نسخه": "Version",
   };
 }());

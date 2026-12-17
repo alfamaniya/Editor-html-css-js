@@ -1136,26 +1136,52 @@ Paste در تمام سناریوهای پشتیبانی‌شده نتیجه مع
 
 کلیدهای settings، libraries، language و سایر Featureها خارج از مالکیت ProjectStore هستند، مگر اینکه قرارداد موجود خلاف آن را ثابت کند.
 
-### ۱۴.۳. نقشه تمام مصرف‌کننده‌ها
+### ۱۴.۳. نقشه تمام مصرف‌کننده‌ها — ممیزی کد فعلی
 
-- File Manager
-- Editor input
-- Save/auto-save
-- Preview
-- Export
-- Backup/Restore
-- Reset/Clear
-- تغییر تب و فایل فعال
-- recovery
+این نقشه از کد موجود استخراج شده است؛ خطوط صرفاً نشانی فعلی‌اند و پس از هر انتقال باید دوباره جست‌وجو شوند.
 
-برای هر مصرف‌کننده، خواندن، نوشتن یا تغییر state مشخص شود.
+| مصرف‌کننده/مسیر | خواندن فعلی | نوشتن یا اثر فعلی | تصمیم انتقال |
+|---|---|---|---|
+| بارگذاری پروژه در `script.js` (حدود ۱۲۵–۲۱۶) | کلید v3، سپس legacy v2 | parse، اعتبارسنجی، نرمال‌سازی، ارتقای Starter و recovery خام | به ProjectStore منتقل شود؛ رفتار با fixture characterization ثبت شود. |
+| ذخیره و autosave در `script.js` (حدود ۲۱۸–۲۴۳) | شیء کامل `project` | serialize در v3؛ زمان‌بندی ۱۲۰ms و پاک‌کردن dirty با تأخیر ۷۰۰ms | مالکیت ذخیره به Store منتقل شود؛ زمان‌بندی و اعلان UI جدا و سازگار بمانند. |
+| FileManagerController | `getSnapshot`، `getFile`، `getFileForLang` | create/rename/delete/restore/setActiveFile | مصرف‌کننده فعلی `projectPort`؛ قرارداد ثابت بماند. |
+| ورودی Editor (حدود ۹۷۱–۱۰۰۰) | `lastActiveByLang`، سپس فایل متناظر | تغییر مستقیم `file.content`، به‌روزرسانی last-active و schedule save | مسیر مستقیم mutation حذف و از فرمان update از طریق port استفاده شود؛ حفظ native undo و dirtyFileIds الزامی است. |
+| PasteHandler | `getFileForLang` | `updateFileContent` | هم‌اکنون از port استفاده می‌کند؛ caller نباید به Store وابسته شود. |
+| Clear / Clear All (حدود ۱۲۶۷–۱۲۹۵) | فایل زبان فعال یا همه فایل‌ها | تغییر مستقیم content و ذخیره | به فرمان‌های مشخص port منتقل شود؛ تفاوت clear یک فایل و clear همه حفظ شود. |
+| Reset (حدود ۱۲۴۳–۱۲۶۵) | پروژه جاری | جایگزینی کل پروژه با default، ذخیره و sync ویرایشگرها | فرمان reset در Store؛ تأیید، toast، editor refresh و preview در هسته بماند. |
+| Bootstrap (حدود ۱۳۵۸–۱۳۷۹) | فایل‌ها و active/last-active | افزودن placeholder زبان‌های مفقود و اصلاح شناسه فعال | بخشی از normalize/ensure-default در Store شود؛ ترتیب فایل‌ها حفظ شود. |
+| تغییر تب و انتخاب فایل (حدود ۶۹۴–۷۳۰) | فایل آخر هر زبان | تغییر activeFileId و lastActiveByLang | از port انجام شود؛ `activeTab` همچنان preference مستقل UI است. |
+| DocumentBuilder و ExportController | snapshot فقط‌خواندنی | بدون mutation پروژه | مصرف‌کننده read-only باقی بمانند. |
+| Backup/Restore | `EditorBackupAPI.getProject()`؛ در fallback کلیدهای storage | Restore از مسیر ذخیره‌سازی/بارگذاری موجود و markerهای sessionStorage | API سازگاری حفظ شود؛ Backup/Restore در این فاز بازنویسی یا با Store ادغام نشود مگر پس از ثبت همه callerها. |
+| APIهای عمومی | `EditorBackupAPI.getProject()` و `EditorVEditorAPI.getFiles/openSource()` | `openSource` با بازکردن فایل، انتخاب فعال را تغییر می‌دهد | شکل و رفتار عمومی حفظ شود؛ خروجی‌ها snapshot/copy باشند. |
+| Preview | snapshot از DocumentBuilder | refresh و پیام‌های مجاز؛ بدون مالکیت state پروژه | فقط read-only بماند؛ زمان‌بندی Preview مالک پروژه نشود. |
+
+**نکتهٔ مهم:** در نسخه فعلی، adapter موقت `projectPort` در `script.js` قرار دارد، اما Editor input، Clear/Clear All، Reset و بخشی از bootstrap هنوز مستقیم به شیء `project` دسترسی دارند. این مسیرها باید پیش از حذف شیء قدیمی به port منتقل شوند؛ در غیر این صورت دو مسیر mutation و منبع حقیقت موازی ایجاد می‌شود.
 
 ### ۱۴.۴. طراحی API و حفظ قرارداد `projectPort`
 
-- API عمومی ProjectStore برای بارگذاری، ساخت default، گرفتن snapshot، به‌روزرسانی فایل/پروژه، ذخیره، بازیابی و اعتبارسنجی/Import طراحی شود.
-- قرارداد عملیاتی `projectPort` که در فاز Paste ساخته شد، پیش از کدنویسی فهرست و تثبیت شود.
-- ProjectStore باید تمام این عملیات را پشت همان port ارائه کند؛ نام و امضای callerهای PasteHandler، DocumentBuilder، ExportController و FileManagerController تا حد امکان تغییر نکند.
-- تمام mutationها باید فقط از مسیر مالکیت واحد عبور کنند؛ getterها مرجع mutable برنگردانند.
+قرارداد موجود در زمان ممیزی:
+
+| متد | رفتار فعلی | مصرف‌کننده/نیاز |
+|---|---|---|
+| `getSnapshot()` | snapshot عمیقِ فایل‌ها و metadata پروژه، فقط‌خواندنی | DocumentBuilder، ExportController و FileManager |
+| `getFile(id)` | snapshot یک فایل یا null | FileManager |
+| `getFileForLang(lang)` | فایل آخر فعال همان زبان با fallback | PasteHandler و FileManager |
+| `createFile(file)` | ایجاد رکورد با collision check | FileManager |
+| `renameFile(id, name)` | تغییر نام با collision check | FileManager |
+| `deleteFile(id)` | حذف، ثبت index/active/last-active و ساخت placeholder در صورت نیاز | FileManager و Undo |
+| `restoreDeletedFile(info)` | بازیابی در index قبلی؛ حذف placeholder خالی، حفظ placeholder ویرایش‌شده | FileManager و Undo |
+| `setActiveFile(id)` | تغییر active و last-active همان زبان | FileManager |
+| `setActiveLanguageFile(lang)` | انتخاب فایل آخر همان زبان | adapter فعلی |
+| `updateFileContent(id, content)` | تغییر محتوای یک فایل | PasteHandler؛ باید برای Editor نیز استفاده شود |
+| `requestSave()` | درخواست autosave از adapter فعلی | قرارداد فعلی، نیازمند بازبینی callerها |
+
+- پیش از پیاده‌سازی، همه callerهای واقعی هر متد دوباره جست‌وجو و ثبت شوند.
+- API عمومی ProjectStore برای load، default، snapshot، update، reset، save، recovery و validation/import طراحی شود؛ اما مصرف‌کنندگان نباید به جزئیات Store وابسته شوند.
+- در صورت نیاز به فرمان‌های جدید، آن‌ها را به‌صورت حداقلی و با تست قرارداد اضافه کنید؛ getterها هرگز مرجع mutable برنگردانند.
+- ProjectStore باید پشت همین port قرار گیرد؛ نام و امضای callerهای PasteHandler، DocumentBuilder، ExportController و FileManagerController تا حد امکان تغییر نکند.
+- تا زمانی که فاز ۱۳ آزمون دستی مرورگر را نگذرانده، این ممیزی فقط پیش‌نیاز طراحی است و مجوز شروع انتقال state نیست.
+- تمام mutationها باید در نهایت از یک مالکیت واحد عبور کنند؛ هیچ‌گاه state موازی در Store و `script.js` نگهداری نشود.
 
 ### ۱۴.۵. انتقال خواندن، اعتبارسنجی و نرمال‌سازی پروژه v3
 

@@ -68,7 +68,7 @@ test('validates file names and rejects case-insensitive duplicates', async () =>
     const { controller } = await loadController();
     assert.equal(controller.validateName('index.html'), 'A file with that name already exists.');
     assert.equal(controller.validateName('INDEX.HTML'), 'A file with that name already exists.');
-    assert.match(controller.validateName('bad/name.js'), /invalid characters/);
+    assert.match(controller.validateName('bad/name.js'), /cannot contain/);
     assert.match(controller.validateName('x'.repeat(41) + '.js'), /40 characters/);
     assert.equal(controller.validateName('index.html', 'html-1'), '');
 });

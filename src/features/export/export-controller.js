@@ -22,7 +22,7 @@ function downloadFile(content, filename, mime) {
             let url = '';
             let anchor = null;
             try {
-                if (!window.URL || typeof window.URLApi.createObjectURL !== 'function') {
+                if (!URLApi || typeof URLApi.createObjectURL !== 'function') {
                     throw new Error('This browser does not support file downloads from the editor.');
                 }
                 const blob = new BlobCtor([content], { type: mime || 'text/plain;charset=utf-8' });

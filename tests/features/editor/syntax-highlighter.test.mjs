@@ -18,18 +18,18 @@ test('exposes only supported language highlighters', () => {
 test('highlights HTML tags, attributes, strings, comments and doctype', () => {
     const result = highlighter.get('html')('<!DOCTYPE html><!-- note --><div class="x">سلام &</div>');
     assert.equal(result,
-        '<span class="hl-doctype"><!DOCTYPE html></span>' +
-        '<span class="hl-comment"><!-- note --></span>' +
-        '<span class="hl-tag"><div</span> ' +
+        '<span class="hl-doctype">&lt;!DOCTYPE html&gt;</span>' +
+        '<span class="hl-comment">&lt;!-- note --&gt;</span>' +
+        '<span class="hl-tag">&lt;div</span> ' +
         '<span class="hl-attr">class</span>=<span class="hl-string">"x"</span>' +
-        '<span class="hl-tag">></span>سلام &amp;' +
-        '<span class="hl-tag"></div></span>'
+        '<span class="hl-tag">&gt;</span>سلام &amp;' +
+        '<span class="hl-tag">&lt;/div</span><span class="hl-tag">&gt;</span>'
     );
 });
 
 test('escapes HTML-sensitive characters in plain text', () => {
     assert.equal(highlighter.get('html')('سلام <script> &'),
-        'سلام <span class="hl-tag"><script</span><span class="hl-tag">></span> &amp;');
+        'سلام <span class="hl-tag">&lt;script</span><span class="hl-tag">&gt;</span> &amp;');
 });
 
 test('highlights CSS comments, properties, colors and dimensions', () => {

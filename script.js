@@ -272,6 +272,69 @@
             },
             getFile: function (id) { return snapshotProjectFile(getFile(id)); },
             getFileForLang: function (lang) { return snapshotProjectFile(getFileForLang(lang)); },
+            createFile: function (file) {
+                if (!file || !file.id || !file.name || !LANGS.includes(file.type)) return null;
+                if (project.files.some(function (item) { return item.name.toLowerCase() === file.name.toLowerCase(); })) return null;
+                const created = { id: file.id, name: file.name, type: file.type, content: String(file.content == null ? '' : file.content) };
+                project.files.push(created);
+                return snapshotProjectFile(created);
+            },
+            renameFile: function (id, name) {
+                const file = getFile(id);
+                if (!file || project.files.some(function (item) { return item.id !== id && item.name.toLowerCase() === name.toLowerCase(); })) return false;
+                file.name = String(name);
+                return true;
+            },
+            deleteFile: function (id) {
+                const index = project.files.findIndex(function (file) { return file.id === id; });
+                if (index < 0) return null;
+                const file = project.files[index];
+                const info = {
+                    file: snapshotProjectFile(file),
+                    index: index,
+                    wasActive: project.activeFileId === id,
+                    prevLastActive: project.lastActiveByLang[file.type],
+                    blankId: null
+                };
+                project.files.splice(index, 1);
+                LANGS.forEach(function (lang) {
+                    if (project.lastActiveByLang[lang] === id) project.lastActiveByLang[lang] = null;
+                });
+                if (!project.files.some(function (item) { return item.type === file.type; })) {
+                    const blank = { id: makeId(), name: 'untitled.' + file.type, type: file.type, content: '' };
+                    project.files.push(blank);
+                    project.lastActiveByLang[file.type] = blank.id;
+                    info.blankId = blank.id;
+                }
+                return Object.freeze(info);
+            },
+            restoreDeletedFile: function (info) {
+                if (!info || !info.file || getFile(info.file.id)) return false;
+                if (info.blankId) {
+                    const blankIndex = project.files.findIndex(function (item) { return item.id === info.blankId && item.content === ''; });
+                    if (blankIndex !== -1) project.files.splice(blankIndex, 1);
+                }
+                const restored = { id: info.file.id, name: info.file.name, type: info.file.type, content: info.file.content };
+                project.files.splice(Math.min(info.index, project.files.length), 0, restored);
+                if (!project.lastActiveByLang[restored.type] || !getFile(project.lastActiveByLang[restored.type])) {
+                    project.lastActiveByLang[restored.type] = restored.id;
+                }
+                if (info.wasActive) project.activeFileId = restored.id;
+                return true;
+            },
+            setActiveFile: function (id) {
+                const file = getFile(id);
+                if (!file) return false;
+                project.activeFileId = id;
+                project.lastActiveByLang[file.type] = id;
+                return true;
+            },
+            setActiveLanguageFile: function (lang) {
+                const file = getFileForLang(lang);
+                if (!file) return null;
+                project.activeFileId = file.id;
+                return snapshotProjectFile(file);
+            },
             updateFileContent: function (id, content) {
                 const file = getFile(id);
                 if (!file) return false;
@@ -279,6 +342,12 @@
                 return true;
             },
             requestSave: function () { scheduleSaveProject(); return true; }
+        });
+
+        const fileManagerController = window.EditorFileManagerController.create({
+            projectPort: projectPort,
+            makeId: makeId,
+            maxFileNameLength: MAX_FILE_NAME_LENGTH
         });
 
         // ==========================================
@@ -427,8 +496,7 @@
             if (!name) return 'Enter a file name.';
             if (name.length > MAX_FILE_NAME_LENGTH) return 'File names must be ' + MAX_FILE_NAME_LENGTH + ' characters or fewer.';
             if (/[\\/:*?"<>|\u0000-\u001f\u007f-\u009f]/.test(name)) return 'File names cannot contain \\ / : * ? " < > | or control characters.';
-            if (project.files.some(function(f) { return f.id !== excludeId && f.name.toLowerCase() === name.toLowerCase(); })) return 'A file with that name already exists.';
-            return '';
+            return fileManagerController.validateName(name, excludeId);
         }
         function fileNameWarning(name, type) {
             const match = name.match(/\.([^.]+)$/);
@@ -448,8 +516,8 @@
             if (!type) { showToast('❌ Supported extensions: .html, .htm, .css, .js, .mjs', 'error'); feNewName.focus(); return; }
             const error = fileNameError(name, type, null);
             if (error) { showToast('❌ ' + error, 'error'); feNewName.focus(); return; }
-            const file = { id: makeId(), name: name, type: type, content: '' };
-            project.files.push(file);
+            const file = fileManagerController.createFile(name, type);
+            if (!file) { showToast('❌ ' + fileNameError(name, type, null), 'error'); feNewName.focus(); return; }
             renderFileExplorer();
             feNewForm.hidden = true;
             const saved = openFile(file.id);
@@ -532,7 +600,11 @@
                     renderFileExplorer();
                     return;
                 }
-                file.name = newName;
+                if (!fileManagerController.renameFile(file.id, newName)) {
+                    showToast('❌ ' + fileNameError(newName, file.type, file.id), 'error');
+                    renderFileExplorer();
+                    return;
+                }
                 const saved = saveProject();
                 if (saved) setDirty(false);
                 renderFileExplorer();
@@ -561,35 +633,14 @@
         }
 
         function deleteFile(fileId) {
-            const idx = project.files.findIndex(function(f) { return f.id === fileId; });
-            if (idx === -1) return;
-            const file = project.files[idx];
+            const file = getFile(fileId);
+            if (!file) return;
             const wasActive = project.activeFileId === fileId;
             const warning = (wasActive ? ' This is the active file.' : '') + (dirty ? ' There are unsaved editor changes.' : '');
             if (!window.confirm('Delete “' + file.name + '”?' + warning + '\n\nYou can undo this deletion from the notification.')) return;
 
-            // Keep only what Undo needs: the deleted file, its position, its prior
-            // "last active" pointer, and the blank placeholder created in its place (if any).
-            const undoInfo = {
-                file: file,
-                index: idx,
-                wasActive: wasActive,
-                prevLastActive: project.lastActiveByLang[file.type],
-                blankId: null
-            };
-
-            project.files.splice(idx, 1);
-
-            LANGS.forEach(function(lang) {
-                if (project.lastActiveByLang[lang] === fileId) project.lastActiveByLang[lang] = null;
-            });
-
-            if (!project.files.some(function(f) { return f.type === file.type; })) {
-                const blank = { id: makeId(), name: 'untitled.' + file.type, type: file.type, content: '' };
-                project.files.push(blank);
-                project.lastActiveByLang[file.type] = blank.id;
-                undoInfo.blankId = blank.id;
-            }
+            const undoInfo = fileManagerController.deleteFile(fileId);
+            if (!undoInfo) return;
 
             if (wasActive) {
                 const currentLang = LANGS.includes(activeTab) ? activeTab : file.type;
@@ -618,21 +669,7 @@
 
         function restoreDeletedFile(info) {
             const file = info.file;
-            // Do not duplicate a file if the same id is somehow present already.
-            if (getFile(file.id)) return;
-
-            // Remove the placeholder that was created when the file was deleted, but only if it is still empty.
-            if (info.blankId) {
-                const blankIdx = project.files.findIndex(function(f) { return f.id === info.blankId && f.content === ''; });
-                if (blankIdx !== -1) project.files.splice(blankIdx, 1);
-            }
-
-            // Re-insert the file where it was, keeping every edit made to other files since deletion.
-            project.files.splice(Math.min(info.index, project.files.length), 0, file);
-
-            if (!project.lastActiveByLang[file.type] || !getFile(project.lastActiveByLang[file.type])) {
-                project.lastActiveByLang[file.type] = file.id;
-            }
+            if (!fileManagerController.restoreDeletedFile(info)) return;
 
             if (info.wasActive) {
                 project.activeFileId = file.id;
@@ -655,8 +692,7 @@
             const file = getFile(fileId);
             if (!file) return;
 
-            project.activeFileId = fileId;
-            project.lastActiveByLang[file.type] = fileId;
+            projectPort.setActiveFile(fileId);
 
             const ed = editors[file.type];
             if (ed) {
@@ -696,8 +732,7 @@
 
             if (LANGS.includes(lang)) {
                 editors[lang].syncScroll();
-                const f = getFileForLang(lang);
-                if (f) project.activeFileId = f.id;
+                projectPort.setActiveLanguageFile(lang);
                 renderFileExplorer();
                 // Matches are offsets into one editor; recompute them for the newly shown editor.
                 if (editorSearch.getQuery()) editorSearch.scheduleSearch();

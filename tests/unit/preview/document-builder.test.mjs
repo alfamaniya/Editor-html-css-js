@@ -39,7 +39,7 @@ test('Document Builder exposes safe asset helpers and comment-label escaping', a
     assert.equal(builder.getLocalAssetFilename('https://example.com/app.js'), null);
     assert.equal(builder.isClassicJavaScriptType('text/javascript; charset=utf-8'), true);
     assert.equal(builder.isClassicJavaScriptType('module'), false);
-    assert.equal(builder.safeCommentLabel('A*/\\nB'), 'A* / B');
+    assert.equal(builder.safeCommentLabel('A*/\nB'), 'A* / B');
 });
 
 test('Document Builder reads snapshots and composes HTML, CSS, and JavaScript without mutating them', async () => {
@@ -56,11 +56,11 @@ test('Document Builder reads snapshots and composes HTML, CSS, and JavaScript wi
     const builder = await loadBuilder(snapshot);
     const html = builder.buildDocument(false);
 
-    assert.match(html, /<title>Snapshot title<\\/title>/);
-    assert.match(html, /<main>Hello<\\/main>/);
-    assert.match(html, /\\.box \\{ color: red; \\}/);
-    assert.match(html, /console\\.log/);
+    assert.match(html, /<title>Snapshot title<\/title>/);
+    assert.match(html, /<main>Hello<\/main>/);
+    assert.match(html, /\.box \{ color: red; \}/);
+    assert.match(html, /console\.log/);
     assert.match(builder.buildAllCssCombined(), /color: red/);
-    assert.match(builder.buildAllJsCombined(), /console\\.log/);
+    assert.match(builder.buildAllJsCombined(), /console\.log/);
     assert.equal(JSON.stringify(snapshot), before);
 });

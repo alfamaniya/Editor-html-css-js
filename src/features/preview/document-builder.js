@@ -55,7 +55,7 @@ function getLocalAssetFilename(url) {
         }
 
         function comparableInlineAssetCode(markup, type) {
-            const doc = new DOMParser().parseFromString(String(markup || ''),'text/html');
+            const doc = new DOMParserCtor().parseFromString(String(markup || ''),'text/html');
             const tag = type === 'css' ? 'style' : 'script';
             return Array.from(doc.querySelectorAll(tag)).filter(function(node) {
                 const contentType = String(node.getAttribute('type') || '').split(';')[0].trim().toLowerCase();
@@ -65,7 +65,7 @@ function getLocalAssetFilename(url) {
         }
 
         function fileStillReferenced(markup, type, filename) {
-            const doc = new DOMParser().parseFromString(String(markup || ''),'text/html');
+            const doc = new DOMParserCtor().parseFromString(String(markup || ''),'text/html');
             const nodes = type === 'css' ? doc.querySelectorAll('link[rel~="stylesheet"][href]') : doc.querySelectorAll('script[src]');
             return Array.from(nodes).some(function(node) {
                 return getLocalAssetFilename(node.getAttribute(type === 'css' ? 'href' : 'src')) === String(filename || '').toLowerCase();
@@ -92,7 +92,7 @@ function getLocalAssetFilename(url) {
         }
 
         function getLocalAssetDependencyWarnings(markup, ignore) {
-            const doc = new DOMParser().parseFromString(String(markup || ''),'text/html');
+            const doc = new DOMParserCtor().parseFromString(String(markup || ''),'text/html');
             const ignored = new Set(ignore || []);
             const found = [];
             doc.querySelectorAll('script[src], link[rel~="stylesheet"][href]').forEach(function(node) {
@@ -113,7 +113,7 @@ function getLocalAssetFilename(url) {
             const jsByName = new Map(jsFiles.filter(function(file) { return String(file.content || '').trim(); })
                 .map(function(file) { return [String(file.name || '').toLowerCase(),file]; }));
             const template = preserveDocument ? null : document.createElement('template');
-            const parsed = preserveDocument ? new DOMParser().parseFromString(source,'text/html') : null;
+            const parsed = preserveDocument ? new DOMParserCtor().parseFromString(source,'text/html') : null;
             const root = preserveDocument ? parsed : template.content;
             if (!preserveDocument) template.innerHTML = source;
             const owner = preserveDocument ? parsed : document;
@@ -155,7 +155,7 @@ function getLocalAssetFilename(url) {
         //  Build document
         // ==========================================
         function normalizeExistingDocument(markup, fallbackTitle) {
-            const parsed = new DOMParser().parseFromString(String(markup || ''),'text/html');
+            const parsed = new DOMParserCtor().parseFromString(String(markup || ''),'text/html');
             const titles = Array.from(parsed.head.querySelectorAll('title'));
             if (!titles.length) {
                 const title = parsed.createElement('title');

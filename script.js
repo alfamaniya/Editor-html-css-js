@@ -29,7 +29,6 @@
         const LIBS_KEY    = 'html-editor-libs-v1';
         const SPLIT_KEY   = 'html-editor-split-pos';
 
-        let previewTimer = null;
         let autoPreviewEnabled = true;
         let previewDelayMs = 600;
         let autocompleteEnabled = true;
@@ -608,7 +607,7 @@
             const saved = saveProject();
             if (saved) setDirty(false);
             renderFileExplorer();
-            updatePreviewNow();
+            previewController.updateNow();
             showToast(
                 saved ? '🗑 “' + file.name + '” deleted' : '⚠ File deleted in this session, but could not be saved.',
                 saved ? 'info' : 'error',
@@ -645,7 +644,7 @@
             const saved = saveProject();
             if (saved) setDirty(false);
             renderFileExplorer();
-            updatePreviewNow();
+            previewController.updateNow();
             showToast(saved ? '↩ File restored' : '⚠ File restored in this session, but could not be saved.', saved ? 'success' : 'error');
         }
 
@@ -671,7 +670,7 @@
             activateTab(file.type);
             const saved = saveProject();
             if (saved) setDirty(false);
-            updatePreviewNow();
+            previewController.updateNow();
             return saved;
         }
 
@@ -746,45 +745,20 @@
         });
 
         // انتقال محافظه‌کارانه CSS و JavaScript هنگام Paste در تب HTML
-        function updatePreviewNow() {
-            clearTimeout(previewTimer);
-            outputFrame.srcdoc = documentBuilder.buildDocument(false);
-        }
-        function schedulePreview() {
-            clearTimeout(previewTimer);
-            if (!autoPreviewEnabled) return;
-            previewTimer = setTimeout(updatePreviewNow, previewDelayMs);
-        }
-
-        function hasExactMessageKeys(message, expected) {
-            if (!message || typeof message !== 'object' || Array.isArray(message)) return false;
-            const keys = Object.keys(message);
-            return keys.length === expected.length && expected.every(function (key) {
-                return Object.prototype.hasOwnProperty.call(message, key);
-            });
-        }
-
-        window.addEventListener('message', function (e) {
-            // The sandboxed srcdoc has an opaque origin; source identity and a strict schema are used instead of event.origin.
-            if (e.source !== outputFrame.contentWindow) return;
-            const message = e.data;
-            if (!message || typeof message !== 'object' || Array.isArray(message) || message.version !== 1) return;
-
-            if (message.type === 'editor:error') {
-                if (!hasExactMessageKeys(message, ['version', 'type', 'message']) || typeof message.message !== 'string') return;
-                const detail = message.message.trim().slice(0, 2000);
-                if (detail) showToast('JS error: ' + detail, 'error');
-                return;
-            }
-            if (message.type === 'editor:save') {
-                if (!hasExactMessageKeys(message, ['version', 'type'])) return;
-                saveCode();
-                return;
-            }
+        const previewController = window.EditorPreviewController.create({
+            window: window,
+            outputFrame: outputFrame,
+            buildDocument: function () { return documentBuilder.buildDocument(false); },
+            getAutoPreviewEnabled: function () { return autoPreviewEnabled; },
+            getDelay: function () { return previewDelayMs; },
+            showToast: showToast,
+            saveCode: saveCode
         });
 
         // ==========================================
         //  Insert / Undo / Redo
+        // ==========================================
+        
         // ==========================================
         function insertText(ta, text) {
             ta.focus();
@@ -815,7 +789,7 @@
             setTimeout(function() {
                 ed.refresh();
                 setDirty(true);
-                schedulePreview();
+                previewController.schedule();
             }, 0);
         }
         function doRedo() {
@@ -826,7 +800,7 @@
             setTimeout(function() {
                 ed.refresh();
                 setDirty(true);
-                schedulePreview();
+                previewController.schedule();
             }, 0);
         }
 
@@ -1006,7 +980,7 @@
                 setDirty(true);
                 if (addedDirtyFile && wasDirty) renderFileExplorer();
                 scheduleSaveProject();
-                schedulePreview();
+                previewController.schedule();
                 if (autocompleteEnabled) IntelliSense.onInput(ta, lang, e);
                 else IntelliSense.hide();
                 picker.onInput(ta, lang, e);
@@ -1332,11 +1306,11 @@
                 if (!autocompleteEnabled) IntelliSense.hide();
             } else if (key === 'autoPreview') {
                 autoPreviewEnabled = value === 'on';
-                clearTimeout(previewTimer);
-                if (autoPreviewEnabled) schedulePreview();
+                previewController.cancel();
+                if (autoPreviewEnabled) previewController.schedule();
             } else if (key === 'previewDelay') {
                 previewDelayMs = Math.max(100, Number(value) || 600);
-                if (autoPreviewEnabled) schedulePreview();
+                if (autoPreviewEnabled) previewController.schedule();
             } else if (key === 'splitRatio') {
                 applySplitRatio(value, false);
             } else if (key === 'layout') {
@@ -1372,7 +1346,7 @@
                     const f = getFileForLang(activeTab);
                     if (f) project.activeFileId = f.id;
                 }
-                updatePreviewNow();
+                previewController.updateNow();
                 setDirty(!resetSaved);
                 showToast(resetSaved ? '🔁 Reset complete' : '⚠ Reset is active only in this session; download a backup.', resetSaved ? 'info' : 'error');
             }
@@ -1393,7 +1367,7 @@
             ed.refresh();
             setDirty(true);
             scheduleSaveProject();
-            updatePreviewNow();
+            previewController.updateNow();
             showToast('🗑 File cleared', 'info');
         });
 
@@ -1405,7 +1379,7 @@
             });
             const saved = saveProject();
             if (saved) setDirty(false);
-            updatePreviewNow();
+            previewController.updateNow();
             showToast(saved ? '🧹 All files cleared' : '⚠ Files cleared in this session, but could not be saved.', saved ? 'info' : 'error');
         });
 
@@ -1548,7 +1522,7 @@
 
 
         setDirty(false);
-        updatePreviewNow();
+        previewController.updateNow();
         if (projectLoadWarning) {
             if (projectRecoveryAvailable) {
                 showToast(projectLoadWarning, 'error', 'Download recovery', function() {

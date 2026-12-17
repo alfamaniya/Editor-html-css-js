@@ -30,6 +30,7 @@ const scriptFiles = [
     'src/shared/html/markup-tools.js',
     'src/features/editor/paste-handler.js',
     'src/features/preview/document-builder.js',
+    'src/features/preview/preview-controller.js',
     'src/features/quick-insert/quick-insert.js',
     'src/features/workspace/toolbar/toolbar-sidebar.js',
     'src/features/workspace/file-manager/file-manager.js',

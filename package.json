@@ -5,6 +5,7 @@
   "description": "HTML, CSS and JavaScript editor with build scripts.",
   "scripts": {
     "build:main": "node scripts/build-test-editor.mjs",
-    "build:pages": "node scripts/build-cloudflare-pages.mjs"
+    "build:pages": "node scripts/build-cloudflare-pages.mjs",
+    "test": "node --test"
   }
 }

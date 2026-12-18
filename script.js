@@ -16,7 +16,6 @@
         const outputFrame = document.getElementById('output');
         const editorsBox  = document.getElementById('editors');
         const toast       = document.getElementById('toast');
-        const tabButtons  = Array.from(document.querySelectorAll('.tab'));
         const dirtyBadge  = document.getElementById('dirtyBadge');
         const libsPanel   = document.getElementById('libsPanel');
         const editors     = {};
@@ -387,14 +386,13 @@
             const activeId = project.activeFileId;
             fileTabs.innerHTML = project.files.map(function(file) {
                 const active = file.id === activeId;
-                return '<button type="button" class="file-tab' + (active ? ' active' : '') +
+                return '<button type="button" class="file-tab file-tab-' + escHtml(file.type) + (active ? ' active' : '') +
                     '" role="tab" data-file-tab-id="' + escHtml(file.id) +
                     '" aria-selected="' + (active ? 'true' : 'false') +
                     '" title="' + escHtml(file.name) + '">' +
                     '<span class="file-tab-type" aria-hidden="true">' + escHtml(file.type.toUpperCase()) + '</span>' +
                     '<span class="file-tab-name">' + escHtml(file.name) + '</span></button>';
             }).join('');
-            fileTabs.hidden = project.files.length === 0;
         }
 
         function renderFileExplorer() {
@@ -729,11 +727,14 @@
             else if (lang === 'help') document.getElementById('helpPanel').hidden = false;
             else if (editors[lang]) editors[lang].wrap.hidden = false;
 
-            tabButtons.forEach(function(b) {
-                const on = b.dataset.tab === lang;
-                b.classList.toggle('active', on);
-                b.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
+            if (fileTabs) {
+                const activeFileId = project && project.activeFileId;
+                fileTabs.querySelectorAll('[data-file-tab-id]').forEach(function(b) {
+                    const on = b.dataset.fileTabId === activeFileId;
+                    b.classList.toggle('active', on);
+                    b.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+            }
 
             if (LANGS.includes(lang)) {
                 editors[lang].syncScroll();
@@ -755,10 +756,7 @@
             else activateTab(lang);
         }
 
-        
-        tabButtons.forEach(function(b) {
-            b.addEventListener('click', function() { switchTab(b.dataset.tab); });
-        });
+
 
         // Library Manager owns library persistence, UI, and CDN download lifecycle.
 

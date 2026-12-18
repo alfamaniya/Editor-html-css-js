@@ -106,139 +106,38 @@
             return oldSingleCard || oldTenButtons || oldTwoHundredCodeCards || oldTagGallery;
         }
 
+        const projectStore = window.EditorProjectStore.create({
+            langs: LANGS,
+            makeId: makeId,
+            storageGet: storageGet,
+            storageSet: storageSet,
+            sessionStorage: window.sessionStorage,
+            projectKey: PROJECT_KEY,
+            legacyKey: STORAGE_KEY,
+            recoveryKey: PROJECT_RECOVERY_KEY,
+            maxFileNameLength: MAX_FILE_NAME_LENGTH,
+            defaults: { html: DEFAULT_HTML, css: DEFAULT_CSS, js: DEFAULT_JS },
+            isUntouchedLegacyStarter: isUntouchedLegacyStarter
+        });
+
         function createDefaultProject() {
-            const ids = { html: makeId(), css: makeId(), js: makeId() };
-            return {
-                files: [
-                    { id: ids.html, name: 'index.html', type: 'html', content: DEFAULT_HTML },
-                    { id: ids.css,  name: 'style.css',  type: 'css',  content: DEFAULT_CSS },
-                    { id: ids.js,   name: 'script.js',  type: 'js',   content: DEFAULT_JS }
-                ],
-                activeFileId: ids.html,
-                lastActiveByLang: { html: ids.html, css: ids.css, js: ids.js },
-                documentTitle: 'My Page',
-                headExtras: ''
-            };
+            return projectStore.createDefaultProject();
         }
 
         function loadProject() {
-            const rawProject = storageGet(PROJECT_KEY);
-            let skipLegacyStarterUpgrade = false;
-            try {
-                skipLegacyStarterUpgrade = window.sessionStorage.getItem('editor-backup-project-restore-v1') === '1';
-                if (skipLegacyStarterUpgrade) window.sessionStorage.removeItem('editor-backup-project-restore-v1');
-            } catch (e) {}
-            try {
-                if (rawProject) {
-                    const p = JSON.parse(rawProject);
-                    if (p && Array.isArray(p.files)) {
-                        const seenIds = new Set();
-                        const validFiles = p.files
-                            .filter(function(file) {
-                                return file && typeof file === 'object' &&
-                                    LANGS.includes(file.type) && typeof file.content === 'string';
-                            })
-                            .map(function(file) {
-                                let id = (typeof file.id === 'string' && file.id) ? file.id : makeId();
-                                if (seenIds.has(id)) id = makeId();
-                                seenIds.add(id);
-                                const name = (typeof file.name === 'string' && file.name.trim())
-                                    ? file.name.trim().slice(0, MAX_FILE_NAME_LENGTH)
-                                    : 'untitled.' + file.type;
-                                return { id: id, name: name, type: file.type, content: file.content };
-                            });
-
-                        if (validFiles.length) {
-                            if (!skipLegacyStarterUpgrade && isUntouchedLegacyStarter(validFiles)) {
-                                // Keep a recoverable copy, then upgrade only the pristine old starter.
-                                storageSet(PROJECT_RECOVERY_KEY, rawProject);
-                                const upgraded = createDefaultProject();
-                                storageSet(PROJECT_KEY, JSON.stringify(upgraded));
-                                return upgraded;
-                            }
-                            const requestedLast = p.lastActiveByLang && typeof p.lastActiveByLang === 'object'
-                                ? p.lastActiveByLang : {};
-                            const lastActiveByLang = {};
-                            LANGS.forEach(function(lang) {
-                                const candidate = validFiles.find(function(file) {
-                                    return file.id === requestedLast[lang] && file.type === lang;
-                                }) || validFiles.find(function(file) { return file.type === lang; });
-                                lastActiveByLang[lang] = candidate ? candidate.id : null;
-                            });
-                            const active = validFiles.find(function(file) { return file.id === p.activeFileId; });
-                            return {
-                                files: validFiles,
-                                activeFileId: active ? active.id : validFiles[0].id,
-                                lastActiveByLang: lastActiveByLang,
-                                documentTitle: typeof p.documentTitle === 'string' ? p.documentTitle.slice(0, 200) : 'My Page',
-                                headExtras: typeof p.headExtras === 'string' ? p.headExtras : ''
-                            };
-                        }
-                    }
-                }
-            } catch (e) {}
-
-            // Preserve unreadable or structurally invalid project data before a later
-            // autosave can replace it with the fallback starter project.
-            if (rawProject) {
-                projectRecoveryAvailable = storageSet(PROJECT_RECOVERY_KEY, rawProject);
-                projectLoadWarning = projectRecoveryAvailable
-                    ? 'Saved project data could not be loaded. Download the recovery copy before editing.'
-                    : 'Saved project data could not be loaded, and the browser could not preserve a recovery copy.';
-            }
-
-            try {
-                const old = storageGet(STORAGE_KEY);
-                if (old) {
-                    const parsed = JSON.parse(old);
-                    if (parsed && (parsed.html || parsed.css || parsed.js)) {
-                        const ids = { html: makeId(), css: makeId(), js: makeId() };
-                        const migrated = {
-                            files: [
-                                { id: ids.html, name: 'index.html', type: 'html', content: typeof parsed.html === 'string' ? parsed.html : DEFAULT_HTML },
-                                { id: ids.css,  name: 'style.css',  type: 'css',  content: typeof parsed.css === 'string' ? parsed.css : DEFAULT_CSS },
-                                { id: ids.js,   name: 'script.js',  type: 'js',   content: typeof parsed.js === 'string' ? parsed.js : DEFAULT_JS }
-                            ],
-                            activeFileId: ids.html,
-                            lastActiveByLang: { html: ids.html, css: ids.css, js: ids.js }
-                        };
-                        if (isUntouchedLegacyStarter(migrated.files)) {
-                            storageSet(PROJECT_KEY, JSON.stringify(createDefaultProject()));
-                            return createDefaultProject();
-                        }
-                        return migrated;
-                    }
-                }
-            } catch (e) {}
-
-            return createDefaultProject();
+            const loaded = projectStore.load();
+            projectLoadWarning = projectStore.getLoadWarning();
+            projectRecoveryAvailable = projectStore.hasRecoveryCopy();
+            return projectStore.getStateForCompositionRoot();
         }
 
         function saveProject() {
-            let saved = false;
-            try {
-                saved = storageSet(PROJECT_KEY, JSON.stringify(project));
-            } catch (e) {
-                saved = false;
-            }
+            const saved = projectStore.save();
             if (!saved) {
                 setDirty(true);
                 showToast('❌ Saving failed. Check available browser storage.', 'error');
             }
             return saved;
-        }
-
-        function scheduleSaveProject() {
-            setDirty(true);
-            clearTimeout(autoSaveTimer);
-            clearTimeout(dirtyResetTimer);
-            autoSaveTimer = setTimeout(function() {
-                if (saveProject()) {
-                    dirtyResetTimer = setTimeout(function() { setDirty(false); }, 700);
-                } else {
-                    setDirty(true);
-                }
-            }, 120);
         }
 
         function getFile(id) {
@@ -258,88 +157,22 @@
             return Object.freeze({ id: file.id, name: file.name, type: file.type, content: file.content });
         }
 
-        // Temporary adapter over the existing project state; consumers receive snapshots, never mutable records.
+        // The ProjectStore is the single owner behind the stable projectPort contract.
         const projectPort = Object.freeze({
-            getSnapshot: function () {
-                return Object.freeze({
-                    files: Object.freeze(project.files.map(snapshotProjectFile)),
-                    activeFileId: project.activeFileId,
-                    lastActiveByLang: Object.freeze(Object.assign({}, project.lastActiveByLang)),
-                    documentTitle: project.documentTitle,
-                    headExtras: project.headExtras
-                });
-            },
-            getFile: function (id) { return snapshotProjectFile(getFile(id)); },
-            getFileForLang: function (lang) { return snapshotProjectFile(getFileForLang(lang)); },
-            createFile: function (file) {
-                if (!file || !file.id || !file.name || !LANGS.includes(file.type)) return null;
-                if (project.files.some(function (item) { return item.name.toLowerCase() === file.name.toLowerCase(); })) return null;
-                const created = { id: file.id, name: file.name, type: file.type, content: String(file.content == null ? '' : file.content) };
-                project.files.push(created);
-                return snapshotProjectFile(created);
-            },
-            renameFile: function (id, name) {
-                const file = getFile(id);
-                if (!file || project.files.some(function (item) { return item.id !== id && item.name.toLowerCase() === name.toLowerCase(); })) return false;
-                file.name = String(name);
-                return true;
-            },
-            deleteFile: function (id) {
-                const index = project.files.findIndex(function (file) { return file.id === id; });
-                if (index < 0) return null;
-                const file = project.files[index];
-                const info = {
-                    file: snapshotProjectFile(file),
-                    index: index,
-                    wasActive: project.activeFileId === id,
-                    prevLastActive: project.lastActiveByLang[file.type],
-                    blankId: null
-                };
-                project.files.splice(index, 1);
-                LANGS.forEach(function (lang) {
-                    if (project.lastActiveByLang[lang] === id) project.lastActiveByLang[lang] = null;
-                });
-                if (!project.files.some(function (item) { return item.type === file.type; })) {
-                    const blank = { id: makeId(), name: 'untitled.' + file.type, type: file.type, content: '' };
-                    project.files.push(blank);
-                    project.lastActiveByLang[file.type] = blank.id;
-                    info.blankId = blank.id;
-                }
-                return Object.freeze(info);
-            },
-            restoreDeletedFile: function (info) {
-                if (!info || !info.file || getFile(info.file.id)) return false;
-                if (info.blankId) {
-                    const blankIndex = project.files.findIndex(function (item) { return item.id === info.blankId && item.content === ''; });
-                    if (blankIndex !== -1) project.files.splice(blankIndex, 1);
-                }
-                const restored = { id: info.file.id, name: info.file.name, type: info.file.type, content: info.file.content };
-                project.files.splice(Math.min(info.index, project.files.length), 0, restored);
-                if (!project.lastActiveByLang[restored.type] || !getFile(project.lastActiveByLang[restored.type])) {
-                    project.lastActiveByLang[restored.type] = restored.id;
-                }
-                if (info.wasActive) project.activeFileId = restored.id;
-                return true;
-            },
-            setActiveFile: function (id) {
-                const file = getFile(id);
-                if (!file) return false;
-                project.activeFileId = id;
-                project.lastActiveByLang[file.type] = id;
-                return true;
-            },
+            getSnapshot: function () { return projectStore.getSnapshot(); },
+            getFile: function (id) { return projectStore.getFile(id); },
+            getFileForLang: function (lang) { return projectStore.getFileForLang(lang); },
+            createFile: function (file) { return projectStore.createFile(file); },
+            renameFile: function (id, name) { return projectStore.renameFile(id, name); },
+            deleteFile: function (id) { return projectStore.deleteFile(id); },
+            restoreDeletedFile: function (info) { return projectStore.restoreDeletedFile(info); },
+            setActiveFile: function (id) { return projectStore.setActiveFile(id); },
             setActiveLanguageFile: function (lang) {
-                const file = getFileForLang(lang);
-                if (!file) return null;
-                projectPort.setActiveFile(file.id);
-                return snapshotProjectFile(file);
+                const file = projectStore.getFileForLang(lang);
+                if (!file || !projectStore.setActiveFile(file.id)) return null;
+                return projectStore.getFile(file.id);
             },
-            updateFileContent: function (id, content) {
-                const file = getFile(id);
-                if (!file) return false;
-                file.content = String(content == null ? '' : content);
-                return true;
-            },
+            updateFileContent: function (id, content) { return projectStore.updateFileContent(id, content); },
             requestSave: function () { scheduleSaveProject(); return true; }
         });
 
@@ -1006,23 +839,13 @@
             ta.addEventListener('input', function(e) {
                 const wasDirty = dirty;
                 let addedDirtyFile = false;
-                const activeId = project.lastActiveByLang[lang];
-                const file = activeId ? getFile(activeId) : null;
-                if (file && file.type === lang) {
-                    file.content = ta.value;
+                const file = projectPort.getFileForLang(lang);
+                if (file) {
+                    projectPort.setActiveFile(file.id);
+                    projectPort.updateFileContent(file.id, ta.value);
                     if (!dirtyFileIds.has(file.id)) {
                         dirtyFileIds.add(file.id);
                         addedDirtyFile = true;
-                    }
-                } else {
-                    const f = project.files.find(function(x) { return x.type === lang; });
-                    if (f) {
-                        f.content = ta.value;
-                        project.lastActiveByLang[lang] = f.id;
-                        if (!dirtyFileIds.has(f.id)) {
-                            dirtyFileIds.add(f.id);
-                            addedDirtyFile = true;
-                        }
                     }
                 }
 
@@ -1279,7 +1102,8 @@
             if (confirm('All files will be restored to their defaults. Are you sure?')) {
                 clearTimeout(autoSaveTimer);
                 clearTimeout(dirtyResetTimer);
-                project = createDefaultProject();
+                projectStore.reset();
+                project = projectStore.getStateForCompositionRoot();
                 const resetSaved = saveProject();
                 LANGS.forEach(function(lang) {
                     const f = getFileForLang(lang);
@@ -1291,7 +1115,7 @@
                 renderFileExplorer();
                 if (activeTab !== 'libs') {
                     const f = getFileForLang(activeTab);
-                    if (f) project.activeFileId = f.id;
+                    if (f) projectPort.setActiveFile(f.id);
                 }
                 previewController.updateNow();
                 setDirty(!resetSaved);
@@ -1310,7 +1134,7 @@
             if (!ed) { showToast('Open an HTML, CSS or JS tab to clear a file', 'info'); return; }
             const f = getFileForLang(activeTab);
             ed.ta.value = '';
-            if (f) f.content = '';
+            if (f) projectPort.updateFileContent(f.id, '');
             ed.refresh();
             setDirty(true);
             scheduleSaveProject();
@@ -1319,7 +1143,7 @@
         });
 
         document.getElementById('btnClearAll').addEventListener('click', function() {
-            project.files.forEach(function(f) { f.content = ''; });
+            projectStore.getSnapshot().files.forEach(function(file) { projectPort.updateFileContent(file.id, ''); });
             LANGS.forEach(function(lang) {
                 editors[lang].ta.value = '';
                 editors[lang].refresh();
@@ -1391,6 +1215,8 @@
         });
 
         project = loadProject();
+        projectStore.ensureRequiredFiles();
+        project = projectStore.getStateForCompositionRoot();
 
         LANGS.forEach(function(lang) {
             if (!project.files.some(function(f) { return f.type === lang; })) {

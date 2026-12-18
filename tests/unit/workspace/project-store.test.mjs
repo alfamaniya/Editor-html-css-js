@@ -152,6 +152,59 @@ test('ensures one file per language without altering existing project content', 
     assert.equal(project.activeFileId, 'only-html');
 });
 
+test('snapshots stay detached when the live project changes', async () => {
+    const { store } = await createStore();
+    store.load();
+    const before = store.getSnapshot();
+    const html = before.files.find((file) => file.type === 'html');
+    assert.equal(store.updateFileContent(html.id, 'new content'), true);
+    assert.equal(html.content, '<h1>Hello</h1>');
+    assert.equal(store.getFile(html.id).content, 'new content');
+    assert.throws(() => { before.files[0].content = 'tampered'; }, TypeError);
+    assert.throws(() => { before.files.push({}); }, TypeError);
+});
+
+test('undo keeps an edited replacement placeholder and restores the deleted file', async () => {
+    const { store } = await createStore();
+    store.load();
+    const original = store.getFileForLang('html');
+    const deletion = store.deleteFile(original.id);
+    assert.ok(deletion.blankId);
+    assert.equal(store.updateFileContent(deletion.blankId, 'replacement draft'), true);
+    assert.equal(store.restoreDeletedFile(deletion), true);
+    assert.equal(store.getFile(original.id).content, '<h1>Hello</h1>');
+    assert.equal(store.getFile(deletion.blankId).content, 'replacement draft');
+    assert.equal(store.getSnapshot().files.filter((file) => file.type === 'html').length, 2);
+});
+
+test('save and reload round-trip the full v3 project and active-file selection', async () => {
+    const first = await createStore();
+    first.store.load();
+    const html = first.store.getFileForLang('html');
+    first.store.createFile({ id: 'saved-extra', name: 'saved.html', type: 'html', content: 'persist me' });
+    first.store.setActiveFile('saved-extra');
+    first.store.updateFileContent('saved-extra', 'persisted content');
+    assert.equal(first.store.save(), true);
+    const second = await createStore({ storage: Object.fromEntries(first.values) });
+    const loaded = second.store.load();
+    assert.equal(loaded.activeFileId, 'saved-extra');
+    assert.equal(loaded.lastActiveByLang.html, 'saved-extra');
+    assert.equal(second.store.getFile('saved-extra').content, 'persisted content');
+    assert.equal(second.store.getFile(html.id).content, '<h1>Hello</h1>');
+});
+
+test('reset creates a fresh default project and can be persisted', async () => {
+    const { store, values } = await createStore();
+    store.load();
+    const previousHtml = store.getFileForLang('html');
+    store.updateFileContent(previousHtml.id, 'user changes');
+    const reset = store.reset();
+    assert.equal(reset.files.find((file) => file.type === 'html').content, '<h1>Hello</h1>');
+    assert.notEqual(reset.files.find((file) => file.type === 'html').id, previousHtml.id);
+    assert.equal(store.save(), true);
+    assert.equal(JSON.parse(values.get('html-editor-project-v3')).files[0].content, '<h1>Hello</h1>');
+});
+
 test('save reports storage failures instead of claiming success', async () => {
     const window = {};
     vm.runInNewContext(

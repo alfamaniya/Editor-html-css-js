@@ -6,7 +6,7 @@ import vm from 'node:vm';
 async function createStore(options = {}) {
     const window = {};
     vm.runInNewContext(
-        await readFile(new URL('../../../../src/features/workspace/project-storage/project-store.js', import.meta.url), 'utf8'),
+        await readFile(new URL('../../../src/features/workspace/project-storage/project-store.js', import.meta.url), 'utf8'),
         vm.createContext({ window })
     );
     const values = new Map(Object.entries(options.storage || {}));

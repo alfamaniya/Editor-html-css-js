@@ -140,22 +140,21 @@
             return saved;
         }
 
-        function getFile(id) {
-            return project.files.find(function(f) { return f.id === id; }) || null;
-        }
-        function getFileForLang(lang) {
-            const id = project.lastActiveByLang[lang];
-            let f = id ? getFile(id) : null;
-            if (f && f.type === lang) return f;
-            f = project.files.find(function(x) { return x.type === lang; });
-            if (f) project.lastActiveByLang[lang] = f.id;
-            return f || null;
+        function scheduleSaveProject() {
+            setDirty(true);
+            clearTimeout(autoSaveTimer);
+            clearTimeout(dirtyResetTimer);
+            autoSaveTimer = setTimeout(function() {
+                if (saveProject()) {
+                    dirtyResetTimer = setTimeout(function() { setDirty(false); }, 700);
+                } else {
+                    setDirty(true);
+                }
+            }, 120);
         }
 
-        function snapshotProjectFile(file) {
-            if (!file) return null;
-            return Object.freeze({ id: file.id, name: file.name, type: file.type, content: file.content });
-        }
+        function getFile(id) { return projectStore.getFile(id); }
+        function getFileForLang(lang) { return projectStore.getFileForLang(lang); }
 
         // The ProjectStore is the single owner behind the stable projectPort contract.
         const projectPort = Object.freeze({
@@ -1217,20 +1216,6 @@
         project = loadProject();
         projectStore.ensureRequiredFiles();
         project = projectStore.getStateForCompositionRoot();
-
-        LANGS.forEach(function(lang) {
-            if (!project.files.some(function(f) { return f.type === lang; })) {
-                const blank = { id: makeId(), name: 'untitled.' + lang, type: lang, content: '' };
-                project.files.push(blank);
-                project.lastActiveByLang[lang] = blank.id;
-            } else if (!project.lastActiveByLang[lang]) {
-                const f = project.files.find(function(x) { return x.type === lang; });
-                if (f) project.lastActiveByLang[lang] = f.id;
-            }
-        });
-        if (!project.activeFileId || !getFile(project.activeFileId)) {
-            project.activeFileId = project.files[0].id;
-        }
 
         LANGS.forEach(function(lang) {
             const f = getFileForLang(lang);

@@ -272,7 +272,11 @@
                 type: info.file.type, content: info.file.content
             };
             state.files.splice(Math.min(info.index, state.files.length), 0, restored);
-            if (!state.lastActiveByLang[restored.type] || !getFile(state.lastActiveByLang[restored.type])) {
+            const currentLastActive = state.lastActiveByLang[restored.type];
+            if (info.prevLastActive === restored.id &&
+                (!currentLastActive || currentLastActive === info.blankId)) {
+                state.lastActiveByLang[restored.type] = restored.id;
+            } else if (!currentLastActive || !getFile(currentLastActive)) {
                 state.lastActiveByLang[restored.type] = restored.id;
             }
             if (info.wasActive) state.activeFileId = restored.id;

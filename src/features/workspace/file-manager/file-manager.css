@@ -495,3 +495,94 @@ body.file-manager-drawer-active { overflow: hidden; }
     outline: 2px solid var(--workspace-drawer-accent);
     outline-offset: 2px;
 }
+
+
+/* Project file tabs: each file remains directly accessible beside the language tabs. */
+.file-tabs {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: stretch;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 5px 8px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    background: var(--workspace-drawer-surface, #172b40);
+    border-bottom: 1px solid var(--workspace-drawer-border, rgb(130 159 194 / 28%));
+}
+.file-tabs[hidden] { display: none !important; }
+.file-tab {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    max-width: min(240px, 58vw);
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: transparent;
+    color: var(--workspace-drawer-text, #d8e4f4);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.file-tab:hover { background: rgb(45 135 112 / 22%); }
+.file-tab.active {
+    background: var(--workspace-drawer-control, #244b50);
+    border-color: var(--workspace-drawer-border, rgb(130 159 194 / 28%));
+    color: #f1fff8;
+    box-shadow: inset 0 2px 0 #58dba9;
+}
+.file-tab-type {
+    flex: 0 0 auto;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: rgb(88 219 169 / 14%);
+    color: #8ce8c3;
+    font-size: 9px;
+    font-weight: 700;
+}
+.file-tab-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.file-tab:focus-visible {
+    outline: 2px solid var(--workspace-drawer-accent, #58dba9);
+    outline-offset: -2px;
+}
+
+/* Keep rename text and its selected state readable in both themes. */
+.file-explorer .fe-rename-input {
+    background: #102d34;
+    color: #f1fff8;
+    -webkit-text-fill-color: #f1fff8;
+    caret-color: #ffffff;
+}
+.file-explorer .fe-rename-input::selection,
+.file-explorer .fe-rename-input::-moz-selection {
+    background: #f7d774;
+    color: #172333;
+    -webkit-text-fill-color: #172333;
+}
+:root[data-theme="light"] .file-explorer .fe-rename-input {
+    background: #ffffff;
+    color: #24384e;
+    -webkit-text-fill-color: #24384e;
+    caret-color: #24384e;
+}
+:root[data-theme="light"] .file-explorer .fe-rename-input::selection,
+:root[data-theme="light"] .file-explorer .fe-rename-input::-moz-selection {
+    background: #1f6feb;
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+}
+@media (max-width: 760px) {
+    .file-tabs { gap: 3px; padding-inline: 5px; }
+    .file-tab { max-width: min(190px, 62vw); padding: 6px 8px; font-size: 11px; }
+}

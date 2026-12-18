@@ -872,7 +872,6 @@
                 let addedDirtyFile = false;
                 const file = projectPort.getFileForLang(lang);
                 if (file) {
-                    projectPort.setActiveFile(file.id);
                     projectPort.updateFileContent(file.id, ta.value);
                     if (!dirtyFileIds.has(file.id)) {
                         dirtyFileIds.add(file.id);

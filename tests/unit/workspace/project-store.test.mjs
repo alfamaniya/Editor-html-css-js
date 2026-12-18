@@ -105,9 +105,13 @@ test('CRUD operations preserve snapshots, ordering and undo placeholder behavior
     assert.equal(store.updateFileContent('extra', 'updated'), true);
     const info = store.deleteFile('extra');
     assert.equal(info.wasActive, true);
-    assert.ok(store.getSnapshot().files.some((file) => file.id === info.blankId));
+    assert.equal(info.blankId, null);
     assert.equal(store.restoreDeletedFile(info), true);
     assert.equal(store.getFile('extra').content, 'updated');
+    const lastHtml = store.deleteFile(html.id);
+    assert.ok(lastHtml.blankId);
+    assert.ok(store.getSnapshot().files.some((file) => file.id === lastHtml.blankId));
+    assert.equal(store.restoreDeletedFile(lastHtml), true);
     assert.equal(store.getSnapshot().files[0].id, html.id);
     assert.equal(Object.isFrozen(store.getSnapshot().files[0]), true);
 });
@@ -115,7 +119,7 @@ test('CRUD operations preserve snapshots, ordering and undo placeholder behavior
 test('save reports storage failures instead of claiming success', async () => {
     const window = {};
     vm.runInNewContext(
-        await readFile(new URL('../../../../src/features/workspace/project-storage/project-store.js', import.meta.url), 'utf8'),
+        await readFile(new URL('../../../src/features/workspace/project-storage/project-store.js', import.meta.url), 'utf8'),
         vm.createContext({ window })
     );
     const store = window.EditorProjectStore.create({

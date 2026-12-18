@@ -16,7 +16,7 @@ async function createStore(options = {}) {
         langs: ['html', 'css', 'js'],
         makeId: () => 'generated-' + (++nextId),
         storageGet: (key) => values.has(key) ? values.get(key) : null,
-        storageSet: (key, value) => { values.set(key, value); return true; },
+        storageSet: options.storageSet || ((key, value) => { values.set(key, value); return true; }),
         sessionStorage: {
             getItem: (key) => session.has(key) ? session.get(key) : null,
             removeItem: (key) => session.delete(key)
@@ -133,6 +133,51 @@ test('upgrades only a recognized untouched starter and keeps a recovery copy', a
     assert.equal(project.files[0].content, '<h1>Hello</h1>');
     assert.equal(values.get('html-editor-project-v3-recovery'), raw);
     assert.equal(JSON.parse(values.get('html-editor-project-v3')).files[0].content, '<h1>Hello</h1>');
+});
+
+test('does not overwrite a recognized starter if its recovery copy cannot be saved', async () => {
+    const raw = JSON.stringify({ files: [
+        { id: 'h', name: 'index.html', type: 'html', content: 'starter-html' },
+        { id: 'c', name: 'style.css', type: 'css', content: 'starter-css' },
+        { id: 'j', name: 'script.js', type: 'js', content: 'starter-js' }
+    ] });
+    const values = new Map([['html-editor-project-v3', raw]]);
+    const { store } = await createStore({
+        storage: { 'html-editor-project-v3': raw },
+        storageSet: (key, value) => {
+            if (key === 'html-editor-project-v3-recovery') return false;
+            values.set(key, value);
+            return true;
+        },
+        isUntouchedLegacyStarter: () => true
+    });
+    assert.equal(store.load().files[0].content, 'starter-html');
+    assert.equal(values.get('html-editor-project-v3'), raw);
+    assert.equal(store.hasRecoveryCopy(), false);
+    assert.match(store.getLoadWarning(), /recovery copy could not be saved/);
+});
+
+test('keeps the original project if saving the upgraded starter fails', async () => {
+    const raw = JSON.stringify({ files: [
+        { id: 'h', name: 'index.html', type: 'html', content: 'starter-html' },
+        { id: 'c', name: 'style.css', type: 'css', content: 'starter-css' },
+        { id: 'j', name: 'script.js', type: 'js', content: 'starter-js' }
+    ] });
+    const values = new Map([['html-editor-project-v3', raw]]);
+    const { store } = await createStore({
+        storage: { 'html-editor-project-v3': raw },
+        storageSet: (key, value) => {
+            if (key === 'html-editor-project-v3') return false;
+            values.set(key, value);
+            return true;
+        },
+        isUntouchedLegacyStarter: () => true
+    });
+    assert.equal(store.load().files[0].content, 'starter-html');
+    assert.equal(values.get('html-editor-project-v3'), raw);
+    assert.equal(values.get('html-editor-project-v3-recovery'), raw);
+    assert.equal(store.hasRecoveryCopy(), true);
+    assert.match(store.getLoadWarning(), /new project could not be saved/);
 });
 
 test('ensures one file per language without altering existing project content', async () => {

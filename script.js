@@ -386,7 +386,7 @@
             const activeId = project.activeFileId;
             fileTabs.innerHTML = project.files.map(function(file) {
                 const active = file.id === activeId;
-                const extensionMatch = String(file.name).match(/(\\.[^.]+)$/);
+                const extensionMatch = String(file.name).match(/(\.[^.]+)$/);
                 const extension = extensionMatch ? extensionMatch[1] : '';
                 const baseName = extension ? String(file.name).slice(0, -extension.length) : String(file.name);
                 return '<button type="button" class="file-tab file-tab-' + escHtml(file.type) + (active ? ' active' : '') +

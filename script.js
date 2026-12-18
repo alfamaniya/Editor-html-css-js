@@ -106,12 +106,14 @@
             return oldSingleCard || oldTenButtons || oldTwoHundredCodeCards || oldTagGallery;
         }
 
+        let projectSessionStorage = null;
+        try { projectSessionStorage = window.sessionStorage; } catch (e) {}
         const projectStore = window.EditorProjectStore.create({
             langs: LANGS,
             makeId: makeId,
             storageGet: storageGet,
             storageSet: storageSet,
-            sessionStorage: window.sessionStorage,
+            sessionStorage: projectSessionStorage,
             projectKey: PROJECT_KEY,
             legacyKey: STORAGE_KEY,
             recoveryKey: PROJECT_RECOVERY_KEY,

@@ -668,12 +668,21 @@
             if (saved) setDirty(false);
             renderFileExplorer();
             previewController.updateNow();
-            showToast(
-                saved ? '🗑 “' + file.name + '” deleted' : '⚠ File deleted in this session, but could not be saved.',
-                saved ? 'info' : 'error',
-                'Undo',
-                function() { restoreDeletedFile(undoInfo); }
-            );
+
+            // On small screens, close the file drawer before showing Undo so the
+            // closing backdrop animation cannot intercept the first tap.
+            const isMobileViewport = window.matchMedia('(max-width: 768px)').matches;
+            if (isMobileViewport) setFileExplorerCollapsed(true);
+            const showDeleteUndo = function() {
+                showToast(
+                    saved ? '🗑 “' + file.name + '” deleted' : '⚠ File deleted in this session, but could not be saved.',
+                    saved ? 'info' : 'error',
+                    'Undo',
+                    function() { restoreDeletedFile(undoInfo); }
+                );
+            };
+            if (isMobileViewport) window.setTimeout(showDeleteUndo, 320);
+            else showDeleteUndo();
         }
 
         function restoreDeletedFile(info) {

@@ -128,10 +128,10 @@
                             storageSet(recoveryKey, rawProject);
                             state = createDefaultProject();
                             storageSet(projectKey, JSON.stringify(state));
-                            return state;
+                            return snapshot();
                         }
                         state = normalized;
-                        return state;
+                        return snapshot();
                     }
                 }
             } catch (error) {}
@@ -163,16 +163,16 @@
                         if (isUntouchedLegacyStarter(migrated.files)) {
                             state = createDefaultProject();
                             storageSet(projectKey, JSON.stringify(state));
-                            return state;
+                            return snapshot();
                         }
                         state = migrated;
-                        return state;
+                        return snapshot();
                     }
                 }
             } catch (error) {}
 
             state = createDefaultProject();
-            return state;
+            return snapshot();
         }
 
         function save() {
@@ -310,7 +310,6 @@
             updateFileContent: updateFileContent,
             getLoadWarning: function () { return loadWarning; },
             hasRecoveryCopy: function () { return recoveryAvailable; },
-            getStateForCompositionRoot: function () { return state; }
         });
     }
 

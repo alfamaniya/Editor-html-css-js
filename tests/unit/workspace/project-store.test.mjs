@@ -152,6 +152,22 @@ test('ensures one file per language without altering existing project content', 
     assert.equal(project.activeFileId, 'only-html');
 });
 
+test('undo restores the previous last-active file without stealing another language selection', async () => {
+    const { store } = await createStore();
+    store.load();
+    const html = store.getFileForLang('html');
+    const css = store.getFileForLang('css');
+    store.setActiveFile(css.id);
+    const deletion = store.deleteFile(html.id);
+    assert.equal(deletion.wasActive, false);
+    assert.ok(deletion.blankId);
+    assert.equal(store.getSnapshot().activeFileId, css.id);
+    assert.equal(store.restoreDeletedFile(deletion), true);
+    const project = store.getSnapshot();
+    assert.equal(project.activeFileId, css.id);
+    assert.equal(project.lastActiveByLang.html, html.id);
+});
+
 test('snapshots stay detached when the live project changes', async () => {
     const { store } = await createStore();
     store.load();

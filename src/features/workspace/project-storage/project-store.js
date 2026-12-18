@@ -31,13 +31,19 @@
 
         function snapshot() {
             if (!state) return null;
-            return Object.freeze({
+            const result = {
                 files: Object.freeze(state.files.map(snapshotFile)),
                 activeFileId: state.activeFileId,
-                lastActiveByLang: Object.freeze(Object.assign({}, state.lastActiveByLang)),
-                documentTitle: state.documentTitle,
-                headExtras: state.headExtras
-            });
+                lastActiveByLang: Object.freeze(Object.assign({}, state.lastActiveByLang))
+            };
+            // Keep the legacy v2 migration shape intact; do not synthesize v3 metadata.
+            if (Object.prototype.hasOwnProperty.call(state, 'documentTitle')) {
+                result.documentTitle = state.documentTitle;
+            }
+            if (Object.prototype.hasOwnProperty.call(state, 'headExtras')) {
+                result.headExtras = state.headExtras;
+            }
+            return Object.freeze(result);
         }
 
         function createDefaultProject() {

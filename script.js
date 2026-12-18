@@ -386,12 +386,16 @@
             const activeId = project.activeFileId;
             fileTabs.innerHTML = project.files.map(function(file) {
                 const active = file.id === activeId;
+                const extensionMatch = String(file.name).match(/(\\.[^.]+)$/);
+                const extension = extensionMatch ? extensionMatch[1] : '';
+                const baseName = extension ? String(file.name).slice(0, -extension.length) : String(file.name);
                 return '<button type="button" class="file-tab file-tab-' + escHtml(file.type) + (active ? ' active' : '') +
                     '" role="tab" data-file-tab-id="' + escHtml(file.id) +
                     '" aria-selected="' + (active ? 'true' : 'false') +
                     '" title="' + escHtml(file.name) + '">' +
-                    '<span class="file-tab-type" aria-hidden="true">' + escHtml(file.type.toUpperCase()) + '</span>' +
-                    '<span class="file-tab-name">' + escHtml(file.name) + '</span></button>';
+                    '<span class="file-tab-name">' + escHtml(baseName) + '</span>' +
+                    (extension ? '<span class="file-tab-extension">' + escHtml(extension) + '</span>' : '') +
+                    '</button>';
             }).join('');
         }
 

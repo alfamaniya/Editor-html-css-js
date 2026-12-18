@@ -354,6 +354,7 @@
         //  File Explorer
         // ==========================================
         const feList      = document.getElementById('feList');
+        const fileTabs    = document.getElementById('fileTabs');
         const feAddBtn    = document.getElementById('feAddBtn');
         const fileExplorer = document.getElementById('fileExplorer');
         const fileManagerOpenButton = document.getElementById('fileManagerOpenButton');
@@ -381,8 +382,24 @@
         const feNewCreate = document.getElementById('feNewCreate');
         const feNewCancel = document.getElementById('feNewCancel');
 
+        function renderFileTabs() {
+            if (!fileTabs || !project) return;
+            const activeId = project.activeFileId;
+            fileTabs.innerHTML = project.files.map(function(file) {
+                const active = file.id === activeId;
+                return '<button type="button" class="file-tab' + (active ? ' active' : '') +
+                    '" role="tab" data-file-tab-id="' + escHtml(file.id) +
+                    '" aria-selected="' + (active ? 'true' : 'false') +
+                    '" title="' + escHtml(file.name) + '">' +
+                    '<span class="file-tab-type" aria-hidden="true">' + escHtml(file.type.toUpperCase()) + '</span>' +
+                    '<span class="file-tab-name">' + escHtml(file.name) + '</span></button>';
+            }).join('');
+            fileTabs.hidden = project.files.length === 0;
+        }
+
         function renderFileExplorer() {
             if (!project) return;
+            renderFileTabs();
             const query = feSearch ? feSearch.value.trim().toLowerCase() : '';
             const typeFilter = feTypeFilter ? feTypeFilter.value : 'all';
             const groupMode = feGroupMode ? feGroupMode.value : 'manual';
@@ -518,6 +535,13 @@
             if (e.key === 'Enter') { e.preventDefault(); feNewCreate.click(); }
             else if (e.key === 'Escape') { e.preventDefault(); feNewForm.hidden = true; }
         });
+
+        if (fileTabs) {
+            fileTabs.addEventListener('click', function(e) {
+                const tab = e.target.closest('[data-file-tab-id]');
+                if (tab) openFile(tab.dataset.fileTabId);
+            });
+        }
 
         feList.addEventListener('click', function(e) {
             const renameBtn = e.target.closest('[data-action="rename"]');

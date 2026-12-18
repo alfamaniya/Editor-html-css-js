@@ -15,7 +15,6 @@
 
         const outputFrame = document.getElementById('output');
         const editorsBox  = document.getElementById('editors');
-        const toast       = document.getElementById('toast');
         const dirtyBadge  = document.getElementById('dirtyBadge');
         const libsPanel   = document.getElementById('libsPanel');
         const editors     = {};
@@ -985,28 +984,13 @@
         // ==========================================
         //  Toast / Font
         // ==========================================
-        let toastTimer;
-        function showToast(msg, type, actionLabel, onAction) {
-            toast.replaceChildren();
-            const message = document.createElement('span');
-            message.textContent = msg;
-            toast.appendChild(message);
-            if (actionLabel && typeof onAction === 'function') {
-                const action = document.createElement('button');
-                action.type = 'button';
-                action.className = 'toast-action';
-                action.textContent = actionLabel;
-                action.addEventListener('click', function() {
-                    clearTimeout(toastTimer);
-                    toast.className = 'toast';
-                    onAction();
-                }, { once: true });
-                toast.appendChild(action);
-            }
-            toast.className = 'toast show ' + (type || '');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(function() { toast.className = 'toast ' + (type || ''); }, actionLabel ? 6000 : 2500);
-        }
+        const toastController = window.EditorToast.create({
+            element: document.getElementById('toast'),
+            document: document,
+            setTimeout: window.setTimeout.bind(window),
+            clearTimeout: window.clearTimeout.bind(window)
+        });
+        const showToast = toastController.show;
         let fontSize = parseInt(storageGet(FONT_KEY), 10) || 15;
         function applyFontSize(persist, notify) {
             fontSize = Math.max(10, Math.min(30, fontSize));

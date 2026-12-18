@@ -108,10 +108,13 @@ test('CRUD operations preserve snapshots, ordering and undo placeholder behavior
     assert.equal(info.blankId, null);
     assert.equal(store.restoreDeletedFile(info), true);
     assert.equal(store.getFile('extra').content, 'updated');
-    const lastHtml = store.deleteFile(html.id);
+    const firstHtml = store.deleteFile(html.id);
+    assert.equal(firstHtml.blankId, null);
+    const lastHtml = store.deleteFile('extra');
     assert.ok(lastHtml.blankId);
     assert.ok(store.getSnapshot().files.some((file) => file.id === lastHtml.blankId));
     assert.equal(store.restoreDeletedFile(lastHtml), true);
+    assert.equal(store.restoreDeletedFile(firstHtml), true);
     assert.equal(store.getSnapshot().files[0].id, html.id);
     assert.equal(Object.isFrozen(store.getSnapshot().files[0]), true);
 });

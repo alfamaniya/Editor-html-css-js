@@ -128,7 +128,7 @@
             const loaded = projectStore.load();
             projectLoadWarning = projectStore.getLoadWarning();
             projectRecoveryAvailable = projectStore.hasRecoveryCopy();
-            return projectStore.getStateForCompositionRoot();
+            return projectStore.getSnapshot();
         }
 
         function saveProject() {
@@ -153,25 +153,55 @@
             }, 120);
         }
 
+        function syncProjectSnapshot(result) {
+            project = projectStore.getSnapshot();
+            return result;
+        }
         function getFile(id) { return projectStore.getFile(id); }
-        function getFileForLang(lang) { return projectStore.getFileForLang(lang); }
+        function getFileForLang(lang) {
+            const file = projectStore.getFileForLang(lang);
+            if (file) project = projectStore.getSnapshot();
+            return file;
+        }
 
         // The ProjectStore is the single owner behind the stable projectPort contract.
         const projectPort = Object.freeze({
             getSnapshot: function () { return projectStore.getSnapshot(); },
             getFile: function (id) { return projectStore.getFile(id); },
-            getFileForLang: function (lang) { return projectStore.getFileForLang(lang); },
-            createFile: function (file) { return projectStore.createFile(file); },
-            renameFile: function (id, name) { return projectStore.renameFile(id, name); },
-            deleteFile: function (id) { return projectStore.deleteFile(id); },
-            restoreDeletedFile: function (info) { return projectStore.restoreDeletedFile(info); },
-            setActiveFile: function (id) { return projectStore.setActiveFile(id); },
+            getFileForLang: function (lang) {
+                const file = projectStore.getFileForLang(lang);
+                if (file) project = projectStore.getSnapshot();
+                return file;
+            },
+            createFile: function (file) {
+                const result = projectStore.createFile(file);
+                return result ? syncProjectSnapshot(result) : null;
+            },
+            renameFile: function (id, name) {
+                const result = projectStore.renameFile(id, name);
+                return result ? syncProjectSnapshot(result) : false;
+            },
+            deleteFile: function (id) {
+                const result = projectStore.deleteFile(id);
+                return result ? syncProjectSnapshot(result) : null;
+            },
+            restoreDeletedFile: function (info) {
+                const result = projectStore.restoreDeletedFile(info);
+                return result ? syncProjectSnapshot(result) : false;
+            },
+            setActiveFile: function (id) {
+                const result = projectStore.setActiveFile(id);
+                return result ? syncProjectSnapshot(result) : false;
+            },
             setActiveLanguageFile: function (lang) {
                 const file = projectStore.getFileForLang(lang);
                 if (!file || !projectStore.setActiveFile(file.id)) return null;
-                return projectStore.getFile(file.id);
+                return syncProjectSnapshot(projectStore.getFile(file.id));
             },
-            updateFileContent: function (id, content) { return projectStore.updateFileContent(id, content); },
+            updateFileContent: function (id, content) {
+                const result = projectStore.updateFileContent(id, content);
+                return result ? syncProjectSnapshot(result) : false;
+            },
             requestSave: function () { scheduleSaveProject(); return true; }
         });
 
@@ -1101,8 +1131,7 @@
             if (confirm('All files will be restored to their defaults. Are you sure?')) {
                 clearTimeout(autoSaveTimer);
                 clearTimeout(dirtyResetTimer);
-                projectStore.reset();
-                project = projectStore.getStateForCompositionRoot();
+                project = projectStore.reset();
                 const resetSaved = saveProject();
                 LANGS.forEach(function(lang) {
                     const f = getFileForLang(lang);
@@ -1215,7 +1244,7 @@
 
         project = loadProject();
         projectStore.ensureRequiredFiles();
-        project = projectStore.getStateForCompositionRoot();
+        project = projectStore.getSnapshot();
 
         LANGS.forEach(function(lang) {
             const f = getFileForLang(lang);

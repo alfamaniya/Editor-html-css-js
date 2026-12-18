@@ -43,6 +43,7 @@ const scriptFiles = [
     'src/features/libraries/library-manager.js',
     'src/features/editor/syntax-highlighter.js',
     'src/features/workspace/project-storage/project-store.js',
+    'src/shared/ui/toast.js',
     'script.js',
     'src/features/element-inspector/element-inspector.js',
     'src/features/settings/settings.js',

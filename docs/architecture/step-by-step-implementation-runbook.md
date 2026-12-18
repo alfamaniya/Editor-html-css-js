@@ -1193,8 +1193,13 @@ Paste در تمام سناریوهای پشتیبانی‌شده نتیجه مع
 - Store فقط snapshotهای عمیق و freeze‌شده را از API عمومی برمی‌گرداند؛ مرجع mutable داخلی را منتشر نمی‌کند.
 - زمان‌بندی autosave در composition root باقی مانده و مقادیر ۱۲۰ms و ۷۰۰ms بدون تغییر حفظ شده‌اند.
 - Editor input، Clear، Clear All و Reset از فرمان‌های Store استفاده می‌کنند؛ composition root پس از فرمان‌ها snapshot تازه می‌گیرد.
-- آزمون‌های واحد اولیه در `tests/unit/workspace/project-store.test.mjs` مسیرهای v3، دادهٔ خراب/recovery، v2، marker بازیابی، CRUD/Undo و شکست storage را پوشش می‌دهند.
-- این checkpoint به معنی پذیرش فاز ۱۴ نیست. هنوز باید CI نهایی، بررسی کامل callerها، آزمون‌های رفت‌وبرگشت Backup/Restore و آزمون دستی مرورگر انجام شود.
+- آزمون‌های واحد در `tests/unit/workspace/project-store.test.mjs` مسیرهای v3، دادهٔ خراب/recovery، v2، marker بازیابی، CRUD/Undo، حفظ انتخاب آخر هر زبان، snapshot مستقل، round-trip ذخیره/بارگذاری، reset و شکست نوشتن storage را پوشش می‌دهند.
+- Undo پس از حذف فایل غیرفعال، انتخاب قبلی همان زبان را بدون تغییر تب فعال برمی‌گرداند.
+- ارتقای Starter فقط پس از ذخیره موفق recovery و نوشتن موفق پروژه جدید انجام می‌شود؛ در صورت شکست هرکدام، داده اصلی حفظ و هشدار مناسب صادر می‌شود.
+- APIهای `EditorBackupAPI.getProject()` و `EditorVEditorAPI.getFiles/openSource()` همچنان snapshot/copy دریافت می‌کنند؛ Backup/Restore همچنان از کلید v3 و markerهای sessionStorage استفاده می‌کند و قالب Backup تغییر نکرده است.
+- CI آخرین commit این checkpoint: ۵۹ آزمون موفق، صفر شکست؛ syntax، whitespace، build تک‌فایلی و verify outputs موفق؛ خروجی ۱٬۰۷۱٬۸۰۵ بایت با ۴۶ asset تعبیه‌شده.
+- GitHub Pages آخرین commit نیز با موفقیت منتشر شد.
+- این checkpoint به معنی پذیرش فاز ۱۴ نیست. هنوز آزمون دستی مرورگر، شامل refresh، تغییر و انتخاب فایل‌ها و رفت‌وبرگشت Backup/Restore لازم است.
 
 ### ۱۴.۵. انتقال خواندن، اعتبارسنجی و نرمال‌سازی پروژه v3
 

@@ -131,9 +131,18 @@
                     const normalized = normalizeProject(parsed);
                     if (normalized) {
                         if (!skipLegacyStarterUpgrade && isUntouchedLegacyStarter(normalized.files)) {
-                            storageSet(recoveryKey, rawProject);
-                            state = createDefaultProject();
-                            storageSet(projectKey, JSON.stringify(state));
+                            recoveryAvailable = storageSet(recoveryKey, rawProject);
+                            if (recoveryAvailable) {
+                                const upgraded = createDefaultProject();
+                                if (storageSet(projectKey, JSON.stringify(upgraded))) {
+                                    state = upgraded;
+                                    return snapshot();
+                                }
+                                loadWarning = 'The starter project was not upgraded because the new project could not be saved. The original project is preserved in recovery.';
+                            } else {
+                                loadWarning = 'The starter project was not upgraded because a recovery copy could not be saved. The original project remains unchanged.';
+                            }
+                            state = normalized;
                             return snapshot();
                         }
                         state = normalized;

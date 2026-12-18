@@ -119,6 +119,39 @@ test('CRUD operations preserve snapshots, ordering and undo placeholder behavior
     assert.equal(Object.isFrozen(store.getSnapshot().files[0]), true);
 });
 
+test('upgrades only a recognized untouched starter and keeps a recovery copy', async () => {
+    const raw = JSON.stringify({ files: [
+        { id: 'h', name: 'index.html', type: 'html', content: 'starter-html' },
+        { id: 'c', name: 'style.css', type: 'css', content: 'starter-css' },
+        { id: 'j', name: 'script.js', type: 'js', content: 'starter-js' }
+    ] });
+    const { store, values } = await createStore({
+        storage: { 'html-editor-project-v3': raw },
+        isUntouchedLegacyStarter: () => true
+    });
+    const project = store.load();
+    assert.equal(project.files[0].content, '<h1>Hello</h1>');
+    assert.equal(values.get('html-editor-project-v3-recovery'), raw);
+    assert.equal(JSON.parse(values.get('html-editor-project-v3')).files[0].content, '<h1>Hello</h1>');
+});
+
+test('ensures one file per language without altering existing project content', async () => {
+    const raw = JSON.stringify({
+        files: [{ id: 'only-html', name: 'custom.html', type: 'html', content: 'keep-me' }],
+        activeFileId: 'invalid',
+        lastActiveByLang: {}
+    });
+    const { store } = await createStore({ storage: { 'html-editor-project-v3': raw } });
+    store.load();
+    assert.equal(store.ensureRequiredFiles(), true);
+    const project = store.getSnapshot();
+    assert.equal(project.files.length, 3);
+    assert.equal(project.files.find((file) => file.id === 'only-html').content, 'keep-me');
+    assert.ok(project.files.some((file) => file.type === 'css'));
+    assert.ok(project.files.some((file) => file.type === 'js'));
+    assert.equal(project.activeFileId, 'only-html');
+});
+
 test('save reports storage failures instead of claiming success', async () => {
     const window = {};
     vm.runInNewContext(

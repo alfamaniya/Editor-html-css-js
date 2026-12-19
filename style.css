@@ -455,7 +455,8 @@
             pointer-events: none;
             color: #f8f8f2;
             background: transparent;
-            z-index: 1;
+            /* Keep syntax colors above the readable textarea fallback. */
+            z-index: 3;
             scrollbar-width: none;
         }
         .highlight::-webkit-scrollbar { display: none; }
@@ -470,7 +471,8 @@
         }
 
         .input {
-            color: transparent;
+            /* The source must remain readable even if the highlight layer fails to paint. */
+            color: #f8f8f2;
             background: transparent;
             caret-color: #f8f8f2;
             resize: none;

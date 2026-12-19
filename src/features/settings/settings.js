@@ -155,6 +155,15 @@
         });
     }
 
+    function updateNavigation(activeTargetId) {
+        settingsScreen.querySelectorAll('[data-settings-nav]').forEach(function (button) {
+            const isActive = button.dataset.settingsNav === activeTargetId;
+            button.classList.toggle('is-active', isActive);
+            if (isActive) button.setAttribute('aria-current', 'location');
+            else button.removeAttribute('aria-current');
+        });
+    }
+
     settingsScreen.querySelectorAll('[data-settings-nav]').forEach(function (button) {
         button.addEventListener('click', function () {
             const target = document.getElementById(button.dataset.settingsNav);

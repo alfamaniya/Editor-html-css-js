@@ -20,6 +20,34 @@
                 const status = document.getElementById('quickInsertStatus');
                 const managerCard = document.getElementById('settingsQuickInsertCard');
                 if (!tabSelect || !labelInput || !codeInput || !addButton || !cancelButton || !list || !emptyMessage || !status || !managerCard) return false;
+
+                const managerHeader = managerCard.querySelector('.settings-card-header');
+                if (!managerHeader || !document.body || typeof document.createElement !== 'function') return false;
+
+                let editingItemId = null;
+                let editingItemType = null;
+                let returnFocusTarget = null;
+
+                const modalOverlay = document.createElement('div');
+                modalOverlay.className = 'settings-quickinsert-modal-overlay';
+                modalOverlay.id = 'settingsQuickInsertModalOverlay';
+                modalOverlay.hidden = true;
+                modalOverlay.setAttribute('aria-hidden', 'true');
+
+                const closeButton = document.createElement('button');
+                closeButton.type = 'button';
+                closeButton.className = 'settings-quickinsert-modal-close';
+                closeButton.setAttribute('aria-label', 'بستن پنجرهٔ مدیریت درج سریع');
+                closeButton.title = 'بستن';
+                closeButton.textContent = '×';
+
+                managerCard.classList.add('settings-quickinsert-modal-card');
+                managerCard.setAttribute('role', 'dialog');
+                managerCard.setAttribute('aria-modal', 'true');
+                managerCard.tabIndex = -1;
+                managerHeader.appendChild(closeButton);
+                modalOverlay.appendChild(managerCard);
+                document.body.appendChild(modalOverlay);
         
                 const readQuickInsertItems = quickInsertStore.readQuickInsertItems;
                 const readBuiltinSettings = quickInsertStore.readBuiltinSettings;

@@ -717,7 +717,6 @@ input {
 .fe-new-form select { border-radius: 10px; }
 .help-card, .help-hero, .lib-preset, .lib-item, .lib-form,
 .demo-card, .intro-panel, .demo-form, .task-panel, .table-wrap { border-radius: 14px; }
-.page-symbol-header[hidden] { display: none !important; }
 
 @media (max-width: 760px) {
     .page-symbol-header { border-radius: 0 0 12px 12px; }

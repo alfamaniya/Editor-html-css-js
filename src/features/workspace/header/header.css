@@ -258,3 +258,91 @@ body { padding-top: var(--workspace-header-height); font-family: var(--ui-font-f
   }
   .workspace-header-main #elementInspectorToggle svg { width: 16px; height: 16px; }
 }
+
+/* ---- Header consistency pass: one control height, one palette, no clipped labels. ---- */
+:root { --header-control-h: 34px; --header-control-radius: 8px; }
+.workspace-header-main {
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: linear-gradient(180deg, var(--blue-bg-2), var(--blue-bg-1));
+  border-bottom-color: var(--blue-border);
+  color: var(--blue-text);
+}
+.workspace-header-main .workspace-header-side-end { grid-column: 2; flex: 0 0 auto; gap: 6px; }
+.workspace-header-main .workspace-header-side-start { grid-column: 1; }
+.workspace-header-main-brand { border-inline-end-color: var(--blue-border); }
+
+/* Same size, border, radius and colours for every header button. */
+.workspace-header-main .header-history-button,
+.workspace-header-main .workspace-menu-button,
+.workspace-header-main .workspace-search,
+.workspace-header-main .workspace-search-toggle,
+.workspace-header-main #elementInspectorToggle {
+  box-sizing: border-box;
+  height: var(--header-control-h); min-height: var(--header-control-h);
+  border: 1px solid var(--blue-border); border-radius: var(--header-control-radius);
+  color: var(--blue-text); background: var(--blue-bg-3);
+}
+.workspace-header-main .workspace-search { border: 0; background: none; }
+.workspace-header-main .header-history-button,
+.workspace-header-main .workspace-menu-button:not(#elementInspectorToggle),
+.workspace-header-main .workspace-search,
+.workspace-header-main .workspace-search-toggle {
+  flex: 0 0 var(--header-control-h); width: var(--header-control-h); min-width: var(--header-control-h);
+}
+.workspace-header-main .header-history-button:hover,
+.workspace-header-main .workspace-menu-button:hover,
+.workspace-header-main .workspace-search-toggle:hover { background: var(--blue-bg-4); }
+.workspace-header-main .search-glyph { width: 12px; height: 12px; }
+
+/* Visual-edit button: keep icon + label on one line, in reading order, never clipped. */
+.workspace-header-main #elementInspectorToggle {
+  display: inline-flex !important; flex: 0 0 auto; flex-direction: row; gap: 6px;
+  width: auto; min-width: 0; padding: 0 10px; direction: ltr; unicode-bidi: isolate;
+  font: 600 12px/1 'Segoe UI', Tahoma, sans-serif;
+}
+.workspace-header-main #elementInspectorToggle .element-inspector-label { direction: auto; unicode-bidi: plaintext; white-space: nowrap; }
+.workspace-header-main #elementInspectorToggle[aria-pressed="true"] { background: #1d4ed8; border-color: #2563eb; color: #fff; }
+
+/* Menu bar and popups follow the same palette. */
+.workspace-header-main .workspace-menu-dropdown > summary { color: var(--blue-text); }
+.workspace-header-main .workspace-menu-dropdown[open] > summary,
+.workspace-header-main .workspace-menu-dropdown > summary:hover { background: var(--blue-bg-4); }
+.workspace-header-main .workspace-menu-popup { background: var(--blue-bg-1); border-color: var(--blue-border); }
+.workspace-header-main .workspace-menu-popup > i { background: var(--blue-border); opacity: .5; }
+.workspace-header-main .workspace-menu-item { color: var(--blue-text); }
+.workspace-header-main .header-dirty-badge { margin-inline-start: 4px; font-size: 11px; white-space: nowrap; color: #f0b429; }
+.workspace-header-main .header-dirty-badge[hidden] { display: none !important; }
+
+/* Expanded search panel opens over the header instead of squeezing it. */
+.workspace-header-main .workspace-search-panel { background: var(--blue-bg-1); border-color: var(--blue-border); }
+
+:root[data-theme="light"] .workspace-header-main { background: #f3f6fa; color: #29415b; border-bottom-color: #c5d0dc; }
+:root[data-theme="light"] .workspace-header-main .workspace-menu-dropdown > summary { color: #35485c; }
+:root[data-theme="light"] .workspace-header-main .workspace-menu-dropdown[open] > summary,
+:root[data-theme="light"] .workspace-header-main .workspace-menu-dropdown > summary:hover { background: #dce5ef; color: #172b40; }
+:root[data-theme="light"] .workspace-header-main .workspace-menu-popup { background: #f7f9fc; border-color: #c5d0dc; }
+:root[data-theme="light"] .workspace-header-main .workspace-menu-item { color: #26394d; }
+:root[data-theme="light"] .workspace-header-main .header-history-button,
+:root[data-theme="light"] .workspace-header-main .workspace-menu-button,
+:root[data-theme="light"] .workspace-header-main .workspace-search-toggle,
+:root[data-theme="light"] .workspace-header-main #elementInspectorToggle { color: #29415b; background: #e5edf6; border-color: #afc2d6; }
+:root[data-theme="light"] .workspace-header-main #elementInspectorToggle[aria-pressed="true"] { color: #fff; background: #1d4ed8; border-color: #2563eb; }
+:root[data-theme="light"] .workspace-header-main .workspace-search-panel { background: #f4f8fc; border-color: #bdcddd; }
+
+@media (max-width: 900px) {
+  :root { --header-control-h: 32px; }
+  .workspace-header-main #elementInspectorToggle { padding: 0 8px; font-size: 11px; }
+}
+@media (max-width: 640px) {
+  .workspace-header-main #elementInspectorToggle .element-inspector-label { display: none; }
+  .workspace-header-main #elementInspectorToggle { flex: 0 0 var(--header-control-h); width: var(--header-control-h); padding: 0; }
+}
+@media (max-width: 480px) {
+  :root { --header-control-h: 32px; }
+  .workspace-header-main { grid-template-columns: minmax(0, 1fr); }
+  .workspace-header-main .workspace-header-side-start,
+  .workspace-header-main .workspace-header-side-end { grid-column: 1 / -1; }
+  .workspace-header-main #elementInspectorToggle { display: inline-flex !important; }
+  .workspace-header-main .workspace-history-controls { display: flex !important; }
+  .workspace-header-main .header-dirty-badge { display: none; }
+}

@@ -57,6 +57,7 @@
     "Download HTML": "دریافت HTML",
     "Backup & restore": "پشتیبان‌گیری و بازیابی",
     "Edit": "ویرایش",
+    "Visual edit": "ویرایش بصری",
     "Undo": "واگرد",
     "Redo": "ازنو",
     "Find in code": "جست‌وجو در کد",

@@ -64,6 +64,7 @@
     "ذخیرهٔ پروژه": "Save project",
     "دریافت HTML": "Download HTML",
     "ویرایش": "Edit",
+    "ویرایش بصری": "Visual edit",
     "واگرد": "Undo",
     "ازنو": "Redo",
     "پاک‌کردن فایل فعلی": "Clear current file",

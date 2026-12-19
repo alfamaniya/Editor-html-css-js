@@ -2070,3 +2070,13 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 - commit کد: `22219a637afdef2468271306677b2eed01aea101`؛ CI شامل ۱۱۴ تست موفق، بررسی syntax و whitespace و ساخت/اعتبارسنجی HTML تک‌فایلی با حجم ۱٬۱۱۰٬۳۳۹ بایت و ۷۴ asset جاسازی‌شده است. GitHub Pages نیز با موفقیت منتشر شد.
 
 **محدودهٔ باز:** CSS پایهٔ ساختار Workspace، ویرایشگر و File Manager هنوز در `style.css` باقی است؛ انتقال آن‌ها فقط پس از تطبیق ترتیب cascade و overrideها انجام می‌شود. آزمون بصری دستی در پوستهٔ روشن/تاریک و موبایل همچنان باز است.
+
+
+## ۲۵.۲۹. پاک‌سازی حالت منسوخ جمع‌شدن File Manager — ۱۹ دسامبر ۲۰۲۶
+
+- جست‌وجوی سراسری مخزن نشان داد کلاس `.is-collapsed` برای `.file-explorer` دیگر در HTML یا JavaScript اعمال نمی‌شود؛ فقط قواعد CSS قدیمی و متغیر `--file-explorer-collapsed-width` باقی مانده بود.
+- قواعد حالت جمع‌شده از `style.css` و `src/features/workspace/file-manager/file-manager.css` حذف شدند. شرط‌های `:not(.is-collapsed)` به selector سادهٔ `.file-explorer` تبدیل شدند، چون حالت منسوخ دیگر قابل اعمال نیست. متغیر بلااستفاده از `src/shared/styles/tokens.css` نیز حذف شد.
+- مجموع کاهش اندازهٔ سه فایل: ۱٬۵۳۴ بایت. هیچ کد اجرایی یا رفتار Drawer فعلی تغییر نکرد.
+- commit کد: `14b794d925ac96caf1b9de54e69b50c8891c3bed`؛ CI شامل ۱۱۴ تست موفق، بررسی syntax و whitespace و ساخت/اعتبارسنجی HTML تک‌فایلی با حجم ۱٬۱۰۸٬۸۰۵ بایت و ۷۴ asset جاسازی‌شده است. GitHub Pages نیز با موفقیت منتشر شد.
+
+**محدودهٔ باز:** قواعد پایهٔ Workspace و File Manager که هنوز واقعاً استفاده می‌شوند، بدون نقشهٔ کامل cascade جابه‌جا نمی‌شوند. آزمون بصری دستی در موبایل و هر دو پوسته همچنان باز است.

@@ -62,21 +62,21 @@
                 });
             }
             function getBaseline() {
-                return JSON.stringify({ data: getSnapshot(), customBanks: customBanks, categoryLabels: categoryLabels });
+                return JSON.stringify({ data: getSnapshot(), customBanks: getCustomBanks(), categoryLabels: getCategoryLabels() });
             }
             function loadSaved() {
                 try {
-                    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                    var saved = JSON.parse(storage.getItem(storageKey) || 'null');
                     if (saved && saved.version === 1 && saved.data) {
                         applySnapshot(saved.data);
-                        customBanks = Array.isArray(saved.customBanks) ? clone(saved.customBanks) : [];
-                        categoryLabels = saved.categoryLabels && typeof saved.categoryLabels === 'object' ? clone(saved.categoryLabels) : {};
+                        setCustomBanks(Array.isArray(saved.customBanks) ? clone(saved.customBanks) : []);
+                        setCategoryLabels(saved.categoryLabels && typeof saved.categoryLabels === 'object' ? clone(saved.categoryLabels) : {});
                     }
                 } catch (error) { console.warn('بارگذاری بانک پیشنهادها انجام نشد.', error); }
                 normalizeCustomIds();
                 syncCustomBanks();
+                return getBaseline();
             }
-            loadSaved();
         
             function arraysFor(lang) {
                 var result = [];
@@ -124,7 +124,7 @@
             }
             function normalizeCustomIds() {
                 var seenBanks = [];
-                customBanks.forEach(function (bank) {
+                getCustomBanks().forEach(function (bank) {
                     if (!bank || typeof bank !== 'object') return;
                     if (!bank.id || seenBanks.indexOf(bank.id) !== -1) bank.id = makeUniqueId('custom-', seenBanks.map(function (id) { return { id: id }; }));
                     seenBanks.push(bank.id);

@@ -2121,3 +2121,14 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 - CI و انتشار برای commit این تغییرات هنوز باید اجرا شوند.
 
 **محدودهٔ باز:** ادامهٔ ممیزی قواعد بلااستفاده و declarationهای تکراری، با حفظ overrideهای وابسته به breakpoint و پوسته.
+
+
+## ۲۵.۳۴. یکسان‌سازی مالکیت قواعد مشترک و حذف overrideهای تکراری File Manager — ۱۹ دسامبر ۲۰۲۶
+
+- قواعد تکراری `#btnHelp { margin-left: 0 }` از stylesheet قابلیت و نسخهٔ موازی عرض/حداکثرعرض فایل‌منیجر در breakpoint موبایل از `style.css` حذف شد؛ مقدار واقعی عرض موبایل از `file-manager.css` تأمین می‌شود.
+- دو override پوستهٔ روشن برای hover و active آیتم فایل‌منیجر از `file-manager.css` حذف شدند، چون declarationهای دقیقاً یکسان در `workspace-preferences.css` باقی هستند.
+- قاعدهٔ نمایش backdrop فایل‌منیجر در حالت visible از `file-manager.css` حذف شد؛ قاعدهٔ یکسان در stylesheet مشترک سایدبارها (`toolbar-sidebar.css`) حفظ شده است.
+- قواعد feature-specific و مقدارهای اصلی ظاهری/واکنش‌گرا حذف نشدند. نسخهٔ cache دو stylesheet تغییرکرده در `index.html` افزایش یافت.
+- CI و انتشار برای این commit باید نتیجه‌سنجی شوند.
+
+**محدودهٔ باز:** کلاس‌هایی که در زمان اجرا ساخته می‌شوند یا به breakpointهای خاص وابسته‌اند، تنها با ردیابی منبع و تقدم stylesheetها حذف می‌شوند.

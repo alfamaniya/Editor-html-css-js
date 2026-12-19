@@ -746,7 +746,6 @@ input {
 .help-content, .modal-actions { border-radius: 14px; }
 .highlight, .input { border-radius: 12px; }
 
-#btnHelp { margin-left: 0; }
 /* اصلاح واکنش‌گرایی نوار ابزار، پنل فایل‌ها و فضای پیش‌نمایش */
 body,
 .page-symbol-header,
@@ -802,12 +801,6 @@ iframe#output {
 }
 
 @media (max-width: 760px) {
-    :root { --file-explorer-width: min(56vw, 240px); }
-
-    .file-explorer {
-        max-width: var(--file-explorer-width);
-    }
-
     .page-symbol-header .symbol-toolbar {
         gap: 3px;
         padding: 5px;

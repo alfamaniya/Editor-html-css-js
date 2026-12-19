@@ -31,8 +31,6 @@
     font-size: 14px;
 }
 .fe-library-btn:hover { background: var(--blue-bg-4); }
-.file-explorer.is-collapsed .fe-library-btn,
-.file-explorer.is-collapsed .fe-title { display: none; }
 .fe-new-form input { font-size: 13px; padding: 8px; }
 .fe-help { font-size: 11px; }
 .pane-label .toolbar { flex: 1 1 auto; min-width: 0; margin-inline: 0; justify-content: center; }
@@ -41,13 +39,10 @@
 .arrow-btn:hover { transform: scale(1.04); }
 .arrow-btn:active { transform: scale(.96); }
 .dirty { position: static; margin-left: 0; white-space: nowrap; }
-.file-explorer.is-collapsed .fe-item { justify-content: center; }
-.file-explorer.is-collapsed .fe-open { flex: 0 0 auto; justify-content: center; }
-.file-explorer.is-collapsed .fe-library-btn { display: none; }
 
 @media (max-width: 760px) {
     :root { --file-explorer-width: min(78vw, 250px); }
-    .file-explorer:not(.is-collapsed) {
+    .file-explorer {
         max-width: var(--file-explorer-width);
     }
     .pane-label { flex-wrap: wrap; justify-content: flex-start; padding: 6px; }
@@ -639,8 +634,6 @@ body.file-manager-drawer-active { overflow: hidden; }
         .fe-del:hover { background: rgba(231, 76, 60, 0.2); color: #8ab9e8; }
         .fe-rename:focus-visible,
         .fe-del:focus-visible { opacity: 1; outline: 2px solid var(--blue-accent); }
-        .file-explorer.is-collapsed .fe-rename,
-        .file-explorer.is-collapsed .fe-del { display: none; }
 
 @media (max-width: 768px) {
     .fe-del { opacity: 1; min-width: 28px; min-height: 28px; font-size: 12px; }

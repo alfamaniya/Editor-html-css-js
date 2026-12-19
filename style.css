@@ -212,11 +212,6 @@ overflow: hidden;
             font-size: 11px;
             transition: width 0.18s ease, flex-basis 0.18s ease;
         }
-        .file-explorer.is-collapsed {
-            width: var(--file-explorer-collapsed-width);
-            flex-basis: var(--file-explorer-collapsed-width);
-        }
-
         .fe-header {
             display: flex;
             justify-content: space-between;
@@ -252,15 +247,6 @@ overflow: hidden;
             border-color: var(--blue-border);
         }
         .fe-title { flex: 1; min-width: 0; }
-        .file-explorer.is-collapsed .fe-title { display: none; }
-        .file-explorer.is-collapsed .fe-header { flex-direction: column; padding: 6px 0; gap: 7px; }
-        .file-explorer.is-collapsed .fe-add-btn { flex: 0 0 24px; }
-        .file-explorer.is-collapsed .fe-item { justify-content: center; padding: 7px 0; }
-        .file-explorer.is-collapsed .fe-open { flex: 0 0 auto; justify-content: center; }
-        .file-explorer.is-collapsed .fe-name { display: none; }
-        .file-explorer.is-collapsed .fe-item { gap: 0; }
-        .file-explorer.is-collapsed .fe-list { padding-left: 4px; padding-right: 4px; }
-        .file-explorer.is-collapsed .fe-item[title] { overflow: hidden; }
 
         .fe-title {
             font-size: 11px;
@@ -302,7 +288,6 @@ overflow: hidden;
             border-radius: 5px; background: #172333; color: var(--blue-text); font: inherit;
         }
         .fe-controls input:focus-visible, .fe-controls select:focus-visible { outline: 2px solid var(--blue-accent); outline-offset: 1px; }
-        .file-explorer.is-collapsed .fe-controls { display: none; }
         .fe-help { color: #b6c9dc; font-size: 9px; line-height: 1.35; }
         .fe-empty { padding: 14px 6px; text-align: center; color: #a8b9ca; font-size: 11px; }
         .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -394,7 +379,6 @@ overflow: hidden;
 
         .fe-icon { font-size: 11px; flex-shrink: 0; }
         .fe-dirty-dot { color: #f5c56b; font-size: 9px; flex-shrink: 0; }
-        .file-explorer.is-collapsed .fe-dirty-dot { display: none; }
         .fe-open {
             display: flex;
             align-items: center;
@@ -598,7 +582,7 @@ overflow: hidden;
             .tab { font-size: 11px; padding: 5px 4px; }
             .lib-presets-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
 
-            .file-explorer:not(.is-collapsed) { max-width: min(78vw, 250px); }
+            .file-explorer { max-width: min(78vw, 250px); }
 
             .fe-item { min-height: 34px; }
         }
@@ -838,7 +822,7 @@ iframe#output {
 @media (max-width: 760px) {
     :root { --file-explorer-width: min(56vw, 240px); }
 
-    .file-explorer:not(.is-collapsed) {
+    .file-explorer {
         max-width: var(--file-explorer-width);
     }
 

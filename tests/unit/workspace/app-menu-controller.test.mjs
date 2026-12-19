@@ -11,6 +11,7 @@ async function setup() {
         getElementById(id) { return id === 'menu-one' ? menu : null; }
     };
     const menu = { hidden: true };
+    const detailsMenu = { open: false };
     const trigger = {
         expanded: 'false',
         getAttribute(name) { return name === 'aria-controls' ? 'menu-one' : this.expanded; },
@@ -21,7 +22,10 @@ async function setup() {
         addEventListener(type, callback) { barListeners[type] = callback; },
         removeEventListener(type) { delete barListeners[type]; },
         querySelectorAll(selector) {
-            return selector === '.app-menu-dropdown' ? [menu] : [trigger];
+            if (selector === '.app-menu-dropdown') return [menu];
+            if (selector === '.app-menu-trigger') return [trigger];
+            if (selector === '.workspace-menu-dropdown[open]') return [detailsMenu];
+            return [];
         },
         contains(target) { return target === trigger || target === item; }
     };
@@ -31,7 +35,7 @@ async function setup() {
         await readFile(new URL('../../../src/features/workspace/app-menu/app-menu-controller.js', import.meta.url), 'utf8'),
         vm.createContext({ window })
     );
-    return { EditorAppMenu: window.EditorAppMenu, document, listeners, bar, barListeners, menu, trigger, item };
+    return { EditorAppMenu: window.EditorAppMenu, document, listeners, bar, barListeners, menu, detailsMenu, trigger, item };
 }
 
 test('opens and closes menu triggers with aria state', async () => {
@@ -51,10 +55,12 @@ test('dispatches menu actions after closing menus', async () => {
     ctx.EditorAppMenu.create({ element: ctx.bar, document: ctx.document, actions: { save() { called++; } } });
     ctx.menu.hidden = false;
     ctx.trigger.expanded = 'true';
+    ctx.detailsMenu.open = true;
     ctx.barListeners.click({ target: { closest(selector) { return selector === '[data-menu-action]' ? ctx.item : null; } } });
     assert.equal(called, 1);
     assert.equal(ctx.menu.hidden, true);
     assert.equal(ctx.trigger.expanded, 'false');
+    assert.equal(ctx.detailsMenu.open, false);
 });
 
 test('closes menus when clicking outside and removes listeners on destroy', async () => {

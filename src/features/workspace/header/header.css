@@ -154,7 +154,7 @@ body { padding-top: var(--workspace-header-height); font-family: var(--ui-font-f
 .workspace-header-main .workspace-menu-button:hover { background: #444; }
 .workspace-header-main .header-settings-button { font: 700 20px/1 'Segoe UI', Tahoma, sans-serif; }
 .workspace-header-main .language-toggle-button { font: 700 11px/1 'Segoe UI', Tahoma, sans-serif; }
-.workspace-header-main .element-inspector-toggle { font: 600 11px/1 'Segoe UI', Tahoma, sans-serif; }
+
 .workspace-header-main .menu-glyph {
   position: relative; display: block; width: 18px; height: 14px;
   border-top: 2px solid currentColor; border-bottom: 2px solid currentColor;
@@ -200,7 +200,7 @@ body { padding-top: var(--workspace-header-height); font-family: var(--ui-font-f
   .workspace-header-main .workspace-menu-dropdown > summary { padding-inline: 6px; font-size: 12px; }
   .workspace-header-main .workspace-menu-button { flex-basis: 31px; width: 31px; min-width: 31px; height: 33px; min-height: 33px; }
   .workspace-header-main .header-history-button { flex-basis: 26px; width: 26px; min-width: 26px; height: 31px; }
-  .workspace-header-main .element-inspector-toggle { font-size: 10px; }
+
 }
 @media (max-width: 480px) {
   :root { --workspace-header-height: 82px; }
@@ -228,4 +228,33 @@ body { padding-top: var(--workspace-header-height); font-family: var(--ui-font-f
 @media (prefers-reduced-motion: reduce) {
   .workspace-header-main .workspace-menu-popup { animation: none !important; }
   .workspace-header-main * { scroll-behavior: auto !important; }
+}
+/* The existing Element Inspector is exposed as a persistent header action. */
+.workspace-header-main #elementInspectorToggle {
+  display: inline-flex !important; flex: 0 0 auto; gap: 6px;
+  width: auto; min-width: 0; min-height: 36px; padding: 0 9px;
+  color: #ddd; background: #333;
+  font: 600 11px/1 'Segoe UI', Tahoma, sans-serif; white-space: nowrap;
+}
+.workspace-header-main #elementInspectorToggle svg {
+  display: block; width: 17px; height: 17px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.workspace-header-main #elementInspectorToggle[aria-pressed="true"] {
+  color: #fff; border-color: #2563eb; background: #1d4ed8;
+}
+:root[data-theme="light"] .workspace-header-main #elementInspectorToggle {
+  color: #29415b; background: #e5edf6; border-color: #afc2d6;
+}
+:root[data-theme="light"] .workspace-header-main #elementInspectorToggle[aria-pressed="true"] {
+  color: #fff; background: #1d4ed8; border-color: #2563eb;
+}
+@media (max-width: 900px) {
+  .workspace-header-main #elementInspectorToggle { gap: 4px; padding-inline: 7px; font-size: 10px; }
+}
+@media (max-width: 480px) {
+  .workspace-header-main #elementInspectorToggle {
+    flex-basis: auto; width: auto; min-width: 0; min-height: 32px; height: 32px; padding-inline: 7px;
+  }
+  .workspace-header-main #elementInspectorToggle svg { width: 16px; height: 16px; }
 }

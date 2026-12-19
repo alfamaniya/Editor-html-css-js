@@ -1,0 +1,322 @@
+/* =========================================================
+   تنظیمات ظاهری فعال: پوسته، رنگ تأکیدی و تراکم رابط کاربری
+   این قواعد روی محیط ویرایشگر اعمال می‌شوند، نه خروجی iframe.
+   ========================================================= */
+:root {
+    color-scheme: dark;
+    --accent-color: #56a5ff;
+    --accent-strong: #2674ca;
+    --accent-soft: rgb(86 165 255 / 18%);
+    --accent-border: #528fcf;
+    --accent-shadow: rgb(86 165 255 / 24%);
+    --editor-line-height: 1.5;
+}
+
+:root[data-accent="red"] {
+    --accent-color: #ff5252;
+    --accent-strong: #d32f2f;
+    --accent-soft: rgb(255 82 82 / 18%);
+    --accent-border: #e53935;
+    --accent-shadow: rgb(255 82 82 / 24%);
+    --blue-accent: #ff5252;
+    --blue-border: #e53935;
+    --blue-shadow: rgb(255 82 82 / 24%);
+}
+:root[data-accent="blue"] {
+    --accent-color: #56a5ff;
+    --accent-strong: #2674ca;
+    --accent-soft: rgb(86 165 255 / 18%);
+    --accent-border: #528fcf;
+    --accent-shadow: rgb(86 165 255 / 24%);
+    --blue-accent: #8ab9e8;
+    --blue-border: #527da8;
+    --blue-shadow: rgb(138 185 232 / 25%);
+}
+:root[data-accent="yellow"] {
+    --accent-color: #ffd54f;
+    --accent-strong: #f57f17;
+    --accent-soft: rgb(255 213 79 / 18%);
+    --accent-border: #fbc02d;
+    --accent-shadow: rgb(255 213 79 / 24%);
+    --blue-accent: #ffd54f;
+    --blue-border: #fbc02d;
+    --blue-shadow: rgb(255 213 79 / 24%);
+}
+:root[data-accent="green"] {
+    --accent-color: #53d3a0;
+    --accent-strong: #167d5a;
+    --accent-soft: rgb(83 211 160 / 18%);
+    --accent-border: #3d8d70;
+    --accent-shadow: rgb(83 211 160 / 24%);
+    --blue-accent: #53d3a0;
+    --blue-border: #3d8d70;
+    --blue-shadow: rgb(83 211 160 / 24%);
+}
+
+/* رنگ انتخاب‌شده روی اجزای فعال، فوکوس و کنترل‌های اصلی قابل مشاهده است. */
+:root .toolbar button:hover,
+:root .toolbar button:focus-visible,
+:root .symbol-toolbar button:hover,
+:root .symbol-toolbar button:focus-visible,
+:root .fe-add-btn:hover,
+:root .fe-new-actions button.primary {
+    border-color: var(--accent-border);
+    box-shadow: 0 3px 13px var(--accent-shadow);
+}
+:root .tab.active {
+    border-color: var(--accent-border);
+    box-shadow: inset 0 2px 0 var(--accent-color);
+}
+:root .fe-item.active {
+    background: linear-gradient(180deg, var(--accent-soft), transparent);
+    border-color: var(--accent-border);
+    color: var(--blue-text);
+    box-shadow: 0 0 8px var(--accent-shadow);
+}
+
+/* پوستهٔ روشن: اجزای اصلی محیط برنامه و پنل تنظیمات */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --blue-bg-1: #edf3fa;
+    --blue-bg-2: #e5edf6;
+    --blue-bg-3: #f7faff;
+    --blue-bg-4: #d8e4f1;
+    --blue-text: #263b52;
+    --editor-navy: #f8fbff;
+    --editor-gutter: #eaf1f8;
+    --editor-border: #c5d3e1;
+}
+:root[data-theme="light"] body {
+    background: #f1f5fa;
+    color: #24364b;
+}
+:root[data-theme="light"] .pane-label,
+:root[data-theme="light"] .tabs,
+:root[data-theme="light"] .fe-header {
+    background: linear-gradient(180deg, #f8fbff, #e6edf6);
+    color: #263b52;
+    border-color: #bdcddd;
+    box-shadow: 0 2px 9px rgb(30 54 80 / 8%);
+}
+:root[data-theme="light"] .toolbar button,
+:root[data-theme="light"] .arrow-btn,
+:root[data-theme="light"] .symbol-toolbar button,
+:root[data-theme="light"] .fe-toggle-btn,
+:root[data-theme="light"] .fe-add-btn,
+:root[data-theme="light"] .fe-new-actions button,
+:root[data-theme="light"] .tab {
+    background: linear-gradient(180deg, #f9fbfe, #dfe8f2);
+    color: #29415b;
+    border-color: #afc2d6;
+}
+:root[data-theme="light"] .toolbar button:hover,
+:root[data-theme="light"] .arrow-btn:hover,
+:root[data-theme="light"] .symbol-toolbar button:hover,
+:root[data-theme="light"] .fe-add-btn:hover,
+:root[data-theme="light"] .fe-new-actions button:hover {
+    background: var(--accent-soft);
+    color: #20364d;
+}
+:root[data-theme="light"] .tab.active {
+    background: #fff;
+    color: #193955;
+    border-color: var(--accent-border);
+}
+:root[data-theme="light"] .dirty { color: #8d5a00; }
+:root[data-theme="light"] .file-explorer {
+    background: #f4f8fc;
+    border-color: #c4d2e0;
+    color: #283b50;
+}
+:root[data-theme="light"] .fe-controls,
+:root[data-theme="light"] .fe-new-form {
+    background: #edf3f9;
+    border-color: #c6d3e0;
+}
+:root[data-theme="light"] .fe-controls input,
+:root[data-theme="light"] .fe-controls select,
+:root[data-theme="light"] .fe-new-form input,
+:root[data-theme="light"] .fe-new-form select,
+:root[data-theme="light"] .fe-rename-input {
+    background: #fff;
+    color: #24384e;
+    border-color: #b9c9d9;
+}
+:root[data-theme="light"] .fe-title,
+:root[data-theme="light"] .fe-item,
+:root[data-theme="light"] .fe-empty,
+:root[data-theme="light"] .fe-help { color: #425a72; }
+:root[data-theme="light"] .fe-item:hover {
+    background: #e4edf6;
+    border-color: #c2d1e0;
+}
+:root[data-theme="light"] .fe-item.active {
+    background: var(--accent-soft);
+    color: #213a53;
+    border-color: var(--accent-border);
+}
+:root[data-theme="light"] .editors,
+:root[data-theme="light"] .editor-wrap {
+    background: #f8fbff;
+}
+:root[data-theme="light"] .line-numbers {
+    background: #eaf1f8;
+    color: #7b8da1;
+    border-right: 1px solid #d0dce7;
+}
+:root[data-theme="light"] .highlight { color: #27384b; }
+:root[data-theme="light"] .input { caret-color: #20384f; }
+:root[data-theme="light"] .input::selection,
+:root[data-theme="light"] .input::-moz-selection { background: var(--accent-soft); }
+:root[data-theme="light"] .hl-tag { color: #b4235c; }
+:root[data-theme="light"] .hl-attr { color: #276b35; }
+:root[data-theme="light"] .hl-string { color: #8b5810; }
+:root[data-theme="light"] .hl-comment { color: #687b8b; }
+:root[data-theme="light"] .hl-doctype { color: #087b91; }
+:root[data-theme="light"] .hl-num { color: #7049b8; }
+
+
+:root[data-theme="light"] .search-input {
+    background: #fff;
+    color: #24384e;
+    border-color: #b9c9d9;
+}
+
+:root[data-theme="light"] .modal-box {
+    background: #f8fbff;
+    color: #24384e;
+    border-color: #c4d2e0;
+}
+:root[data-theme="light"] .modal-title { color: #223a52; }
+
+/* تراکم روی فاصله‌ها و ارتفاع خطوط کد اثر می‌گذارد؛ پیش‌نمایش ثابت می‌ماند. */
+:root[data-density="compact"] { --editor-line-height: 1.32; }
+:root[data-density="normal"] { --editor-line-height: 1.5; }
+:root[data-density="comfortable"] { --editor-line-height: 1.72; }
+:root[data-density="compact"] .pane-label { min-height: 34px; padding: 3px 8px; gap: 4px; }
+:root[data-density="compact"] .toolbar { gap: 3px; }
+:root[data-density="compact"] .toolbar button,
+:root[data-density="compact"] .symbol-toolbar button { padding: 3px 7px; min-height: 26px; }
+:root[data-density="compact"] .tabs { gap: 2px; padding: 3px 5px 0; }
+:root[data-density="compact"] .tab { padding: 4px 5px; }
+:root[data-density="compact"] .fe-header { padding: 3px 5px; min-height: 30px; }
+:root[data-density="compact"] .fe-item { padding: 2px 4px; gap: 3px; }
+:root[data-density="compact"] .fe-controls { padding: 4px; gap: 3px; }
+:root[data-density="comfortable"] .pane-label { min-height: 46px; padding: 8px 14px; gap: 9px; }
+:root[data-density="comfortable"] .toolbar { gap: 7px; }
+:root[data-density="comfortable"] .toolbar button,
+:root[data-density="comfortable"] .symbol-toolbar button { padding: 8px 13px; min-height: 34px; }
+:root[data-density="comfortable"] .tabs { gap: 6px; padding: 8px 10px 0; }
+:root[data-density="comfortable"] .tab { padding: 9px 8px; }
+:root[data-density="comfortable"] .fe-header { padding: 9px; min-height: 40px; }
+:root[data-density="comfortable"] .fe-item { padding: 7px 8px; gap: 6px; }
+:root[data-density="comfortable"] .fe-controls { padding: 8px; gap: 6px; }
+.line-numbers,
+.highlight,
+.input { line-height: var(--editor-line-height, 1.5); }
+
+
+/* تنظیمات اجرایی پنل‌ها و خوانایی کد؛ مقادیر از settings.js کنترل می‌شوند. */
+:root { --editor-pane-ratio: 60%; }
+
+:root[data-line-numbers="off"] .line-numbers {
+    display: none !important;
+}
+
+:root[data-wrap-lines="on"] .code-wrap .highlight,
+:root[data-wrap-lines="on"] .code-wrap .input {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    overflow-x: hidden !important;
+}
+
+:root[data-wrap-lines="off"] .code-wrap .highlight,
+:root[data-wrap-lines="off"] .code-wrap .input {
+    white-space: pre !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    overflow-x: auto !important;
+}
+
+/* دو پنل می‌توانند کنار هم یا روی هم قرار بگیرند؛ نسبت با متغیر مشترک کنترل می‌شود. */
+:root[data-layout="side-by-side"] .container {
+    flex-direction: row !important;
+}
+:root[data-layout="side-by-side"] .editor-pane {
+    width: var(--editor-pane-ratio, 50%) !important;
+    height: 100% !important;
+    border-left: 2px solid #1e1e1e;
+    border-bottom: 0;
+}
+:root[data-layout="side-by-side"] .preview-pane {
+    width: auto !important;
+    height: 100% !important;
+    flex: 1 1 0 !important;
+}
+:root[data-layout="stacked"] .container {
+    flex-direction: column !important;
+}
+:root[data-layout="stacked"] .editor-pane {
+    width: 100% !important;
+    height: var(--editor-pane-ratio, 50%) !important;
+    border-left: 0;
+    border-bottom: 2px solid #1e1e1e;
+}
+:root[data-layout="stacked"] .preview-pane {
+    width: 100% !important;
+    height: calc(100% - var(--editor-pane-ratio, 50%) - 6px) !important;
+    flex: 0 0 auto !important;
+}
+:root[data-layout="stacked"] .divider {
+    display: block;
+    width: 100%;
+    height: 6px;
+    flex: 0 0 6px;
+    cursor: row-resize;
+}
+:root[data-layout="stacked"] .divider::before {
+    width: 44px;
+    height: 2px;
+}
+:root[data-layout="stacked"] .divider:hover::before,
+:root[data-layout="stacked"] .divider.dragging::before {
+    width: 70px;
+    height: 2px;
+}
+
+
+/* در نمایشگر کوچک، پنل‌ها عمودی می‌مانند تا فضای کدنویسی و پیش‌نمایش بیش از حد باریک نشود. */
+@media (max-width: 768px) {
+    :root[data-layout="side-by-side"] .container {
+        flex-direction: column !important;
+    }
+    :root[data-layout="side-by-side"] .editor-pane {
+        width: 100% !important;
+        height: var(--editor-pane-ratio, 50%) !important;
+        border-left: 0;
+        border-bottom: 2px solid #1e1e1e;
+    }
+    :root[data-layout="side-by-side"] .preview-pane {
+        width: 100% !important;
+        height: calc(100% - var(--editor-pane-ratio, 50%) - 6px) !important;
+        flex: 0 0 auto !important;
+    }
+    :root[data-layout="side-by-side"] .divider {
+        display: block !important;
+        width: 100% !important;
+        height: 6px !important;
+        flex: 0 0 6px !important;
+        cursor: row-resize !important;
+        touch-action: none;
+    }
+    :root[data-layout="side-by-side"] .divider::before {
+        width: 44px;
+        height: 2px;
+    }
+    :root[data-layout="side-by-side"] .divider:hover::before,
+    :root[data-layout="side-by-side"] .divider.dragging::before {
+        width: 70px;
+        height: 2px;
+    }
+}

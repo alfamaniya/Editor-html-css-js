@@ -684,14 +684,17 @@
         // ==========================================
         
         // ==========================================
+        const editorHistory = window.EditorHistory.create({
+            document: document,
+            Event: Event,
+            setTimeout: setTimeout,
+            getActiveTab: function() { return activeTab; },
+            editors: editors,
+            setDirty: setDirty,
+            schedulePreview: function() { previewController.schedule(); }
+        });
         function insertText(ta, text) {
-            ta.focus();
-            let ok = false;
-            try { ok = document.execCommand('insertText', false, text); } catch (e) { ok = false; }
-            if (!ok) {
-                ta.setRangeText(text, ta.selectionStart, ta.selectionEnd, 'end');
-                ta.dispatchEvent(new Event('input', { bubbles: true }));
-            }
+            editorHistory.insertText(ta, text);
         }
 
         // نوار درج سریع در ماژول مستقل نگهداری می‌شود؛ وابستگی‌ها از محیط ویرایشگر تزریق می‌شوند.
@@ -706,26 +709,10 @@
         renderSymbolToolbar(activeTab);
 
         function doUndo() {
-            const ed = editors[activeTab];
-            if (!ed) return;
-            ed.ta.focus();
-            try { document.execCommand('undo'); } catch (e) {}
-            setTimeout(function() {
-                ed.refresh();
-                setDirty(true);
-                previewController.schedule();
-            }, 0);
+            editorHistory.undo();
         }
         function doRedo() {
-            const ed = editors[activeTab];
-            if (!ed) return;
-            ed.ta.focus();
-            try { document.execCommand('redo'); } catch (e) {}
-            setTimeout(function() {
-                ed.refresh();
-                setDirty(true);
-                previewController.schedule();
-            }, 0);
+            editorHistory.redo();
         }
 
         // ==========================================

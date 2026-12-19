@@ -2007,3 +2007,15 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 - commit: `c6310ab612fc8cc3bcd867a13856af5b25364270`؛ CI شامل ۱۱۴ تست موفق، syntax/whitespace، ساخت و اعتبارسنجی HTML تک‌فایلی و انتشار موفق GitHub Pages است. خروجی ۱٬۱۱۲٬۶۳۵ بایت با ۷۲ asset جاسازی‌شده دارد.
 
 **باقی‌ماندهٔ P3:** قواعد پایه و overrideهای File Manager، Search Header، Workspace layout، density/theme و modalهای مشترک هنوز باید با حفظ ترتیب cascade بررسی شوند. آزمون بصری دستی پوستهٔ تاریک/روشن و موبایل برای تمام انتقال‌های P3 باز است.
+
+
+## ۲۵.۲۳. پیشرفت P3 — جداسازی Editor Search CSS — ۱۹ دسامبر ۲۰۲۶
+
+- قواعد نمایش نتایج جست‌وجوی کد، دکمه‌های شمارهٔ خط، جداکننده‌ها، برجسته‌سازی match و پوستهٔ روشن به `src/features/workspace/search/editor-search.css` منتقل شدند.
+- قواعد ورودی جست‌وجو، شمارنده، حالت صفر، focus و placeholder نیز به همان stylesheet منتقل شدند. قواعد اختصاصی `.workspace-search-panel` در `search-header.css` باقی مانده‌اند؛ بنابراین مالکیت پنل هدر با ظاهر نتایج جست‌وجوی ویرایشگر تفکیک شده است.
+- stylesheet جدید در `index.html` پس از `search-header.css` بارگذاری می‌شود و در manifest ساخت تک‌فایلی نیز ثبت شده است. override پوستهٔ روشن ورودی جست‌وجو همراه با قواعد feature منتقل شده است.
+- حجم `style.css` اکنون ۴۳٬۱۰۴ بایت است؛ نسبت به baseline اولیهٔ ۷۵٬۶۸۲ بایت، ۳۲٬۵۷۸ بایت (حدود ۴۳٫۱٪) کاهش یافته است.
+- commitهای این مرحله: `c235ad2b0db8e49075ecb2ec076566c67f567a54` و `327abd0927a88b6c8b7c5163d1ae3e08cd34b634`.
+- CI روی commit دوم موفق: ۱۱۴ تست از ۱۱۴، بررسی syntax و whitespace، ساخت و اعتبارسنجی HTML تک‌فایلی با حجم ۱٬۱۱۲٬۷۸۷ بایت و ۷۳ asset جاسازی‌شده؛ GitHub Pages نیز با موفقیت منتشر شد.
+
+**محدودهٔ باز:** ظاهر جست‌وجوی کد، حالت‌های focus/zero، پوستهٔ روشن و تاریک و اندازهٔ موبایل هنوز smoke-test دستی نشده‌اند. CSS باقی‌ماندهٔ File Manager با stylesheet اختصاصی آن هم‌پوشانی و overrideهای چندمرحله‌ای دارد؛ انتقال کامل آن تا تعیین ترتیب دقیق cascade متوقف می‌ماند.

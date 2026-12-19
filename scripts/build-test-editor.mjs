@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 await import('./generate-build-info.mjs');
 const htmlPath = resolve(root, 'index.html');
-const cssFiles = ['src/shared/styles/tokens.css', 'style.css', 'src/shared/styles/workspace-preferences.css', 'src/shared/styles/accessibility.css', 'src/shared/ui/toast.css', 'src/features/editor/color-picker.css', 'src/features/help/help.css', 'src/features/libraries/library-manager.css', 'src/features/suggestions/intellisense.css', 'src/features/word-tree/word-tree.css', 'src/features/quick-insert/quick-insert.css', 'src/features/workspace/toolbar/toolbar-sidebar.css', 'src/features/workspace/file-manager/file-manager.css', 'src/features/workspace/search/search-header.css', 'src/features/workspace/header/header.css', 'src/features/workspace/search/editor-search.css', 'src/features/settings/settings.css', 'src/features/suggestions/manager/suggestion-manager.css', 'src/features/backup-restore/backup-restore.css', 'src/features/element-inspector/element-inspector.css'];
+const cssFiles = ['src/shared/styles/tokens.css', 'style.css', 'src/shared/styles/workspace-preferences.css', 'src/shared/styles/accessibility.css', 'src/shared/ui/toast.css', 'src/features/editor/color-picker.css', 'src/features/help/help.css', 'src/features/libraries/library-manager.css', 'src/features/suggestions/intellisense.css', 'src/features/word-tree/word-tree.css', 'src/features/quick-insert/quick-insert.css', 'src/features/workspace/toolbar/toolbar-sidebar.css', 'src/features/workspace/file-manager/file-manager.css', 'src/features/workspace/search/search-header.css', 'src/features/workspace/header/header.css', 'src/features/workspace/side-panels/side-panels.css', 'src/features/workspace/search/editor-search.css', 'src/features/settings/settings.css', 'src/features/suggestions/manager/suggestion-manager.css', 'src/features/backup-restore/backup-restore.css', 'src/features/element-inspector/element-inspector.css'];
 const outputPath = resolve(root, 'index-test-etitor.html');
 const temporaryPath = outputPath + '.tmp';
 
@@ -69,6 +69,7 @@ const scriptFiles = [
     'src/features/workspace/file-manager/file-manager-drawer.js',
     'src/features/workspace/search/search-header.js',
     'src/features/workspace/header/header.js',
+    'src/features/workspace/side-panels/side-panels.js',
     'locales/en.js',
     'locales/fa.js',
     'src/shared/i18n/translation-engine.js',

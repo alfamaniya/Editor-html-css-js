@@ -115,6 +115,8 @@ The reference is a visual/interaction prototype, not a feature specification. It
 
 ### Phase 3 — Implement the coordinated left and right workspace panels
 
+**Current implementation slice:** Permanent left/right activity rails wrap the existing file-manager, search, tools, and inspector controls. The original feature controllers remain authoritative; the rails only delegate and reflect their state.
+
 - Use the supplied activity-rail/panel pattern as the visual model.
 - Reuse `EditorDrawerController` behavior where it fits; extend the shared controller only when the extension remains generic and backward-compatible.
 - Give left and right panels explicit ownership, stable IDs, accessible labels, and panel-switching state.
@@ -175,8 +177,8 @@ The reference is a visual/interaction prototype, not a feature specification. It
 |---|---|---|
 | 0. Revalidate and map | Complete | Duplicate headers, visible controls, panel owners, and legacy action map verified. |
 | 1. Structure/behavior contract | Complete | Existing controls mapped; desktop/mobile, accessibility, and RTL/LTR behavior specified. |
-| 2. Header/menu replacement | In progress | Replacing stacked visual-only + functional headers with one action-connected header. |
-| 3. Left/right panels | Not started | |
+| 2. Header/menu replacement | Automated checks passed; manual verification pending | One header now owns the top menu and preserves the existing action map. The previous visual-only header and duplicate functional header were consolidated. |
+| 3. Left/right panels | In progress | Adding permanent activity rails that delegate to the existing file manager, search, tools, and inspector controls. |
 | 4. Style/legacy migration | Not started | |
 | 5. Tests/regression | Not started | |
 | 6. Documentation/completion | Not started | |

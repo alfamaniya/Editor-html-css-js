@@ -179,6 +179,6 @@ The reference is a visual/interaction prototype, not a feature specification. It
 | 1. Structure/behavior contract | Complete | Existing controls mapped; desktop/mobile, accessibility, and RTL/LTR behavior specified. |
 | 2. Header/menu replacement | Automated checks passed; manual verification pending | One header now owns the top menu and preserves the existing action map. The previous visual-only header and duplicate functional header were consolidated. |
 | 3. Left/right panels | Automated checks passed; manual verification pending | Added permanent left/right activity rails for Explorer, Search, Tools, and Element Inspector; existing feature controllers remain authoritative. Drawer/inspector mutual exclusion is coordinated. |
-| 4. Style/legacy migration | Not started | |
+| 4. Style/legacy migration | In progress | Header-shell and menu styling removed from search-header.css; search widget styling remains with the search feature. Further dead-selector checks remain. |
 | 5. Tests/regression | In progress | Latest validation run passed syntax checks, whitespace checks, focused unit tests, standalone build, and build-output verification. Manual device/browser checks remain. |
 | 6. Documentation/completion | Not started | |

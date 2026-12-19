@@ -960,78 +960,27 @@
         //  Toast / Font
         // ==========================================
 
-        let fontSize = parseInt(storageGet(FONT_KEY), 10) || 15;
+        const layoutController = window.EditorLayoutController.create({
+            root: document.documentElement,
+            window: window,
+            document: document,
+            divider: document.getElementById('divider'),
+            container: document.querySelector('.container'),
+            storageGet: storageGet,
+            storageSet: storageSet,
+            fontKey: FONT_KEY,
+            splitKey: SPLIT_KEY,
+            initialFontSize: 15,
+            initialSplitRatio: 60,
+            isAutoSaveEnabled: function() { return settingsAutoSaveEnabled; },
+            getActiveEditor: function() { return editors[activeTab]; }
+        });
         function applyFontSize(persist, notify) {
-            fontSize = Math.max(10, Math.min(30, fontSize));
-            document.documentElement.style.setProperty('--editor-font', fontSize + 'px');
-            if (persist !== false && settingsAutoSaveEnabled) storageSet(FONT_KEY, fontSize);
-            if (editors[activeTab]) editors[activeTab].syncScroll();
-            if (notify !== false) {
-                window.dispatchEvent(new CustomEvent('editor-font-size-change', { detail: { value: fontSize } }));
-            }
+            return layoutController.applyFontSize(persist, notify);
         }
-
-        // ==========================================
-        //  Divider (تغییر اندازه پنل‌ها)
-        // ==========================================
-        const divider     = document.getElementById('divider');
-        const containerEl = document.querySelector('.container');
-
-        function isVerticalSplit() {
-            const layout = document.documentElement.dataset.layout;
-            return layout === 'stacked' || (layout !== 'stacked' && window.matchMedia('(max-width: 768px)').matches);
-        }
-
         function applySplitRatio(value, persist) {
-            const ratio = Number(value);
-            if (!Number.isFinite(ratio)) return;
-            currentSplitRatio = Math.max(15, Math.min(85, ratio));
-            document.documentElement.style.setProperty('--editor-pane-ratio', currentSplitRatio + '%');
-            if (persist !== false && settingsAutoSaveEnabled) storageSet(SPLIT_KEY, currentSplitRatio);
+            return layoutController.applySplitRatio(value, persist);
         }
-
-        (function initDivider() {
-            const saved = parseFloat(storageGet(SPLIT_KEY));
-            if (!isNaN(saved) && saved >= 15 && saved <= 85) applySplitRatio(saved, false);
-
-            let dragging = false;
-
-            divider.addEventListener('pointerdown', function(e) {
-                e.preventDefault();
-                dragging = true;
-                divider.classList.add('dragging');
-                document.body.style.userSelect = 'none';
-                const stacked = isVerticalSplit();
-                document.body.style.cursor = stacked ? 'row-resize' : 'col-resize';
-                try { divider.setPointerCapture(e.pointerId); } catch (err) {}
-            });
-
-            divider.addEventListener('pointermove', function(e) {
-                if (!dragging) return;
-                const rect = containerEl.getBoundingClientRect();
-                const stacked = isVerticalSplit();
-                const extent = stacked ? rect.height : rect.width;
-                if (extent <= 0) return;
-                let pct = ((stacked ? e.clientY - rect.top : e.clientX - rect.left) / extent) * 100;
-                pct = Math.max(15, Math.min(85, pct));
-                applySplitRatio(pct, false);
-            });
-
-            function endDrag(e) {
-                if (!dragging) return;
-                dragging = false;
-                divider.classList.remove('dragging');
-                document.body.style.userSelect = '';
-                document.body.style.cursor = '';
-                try { divider.releasePointerCapture(e.pointerId); } catch (err) {}
-                if (settingsAutoSaveEnabled) storageSet(SPLIT_KEY, currentSplitRatio);
-                window.dispatchEvent(new CustomEvent('editor-split-ratio-change', {
-                    detail: { value: currentSplitRatio }
-                }));
-            }
-            divider.addEventListener('pointerup', endDrag);
-            divider.addEventListener('pointercancel', endDrag);
-        })();
 
         window.addEventListener('editor-settings-change', function(event) {
             const detail = event.detail || {};
@@ -1042,8 +991,7 @@
             if (key === 'autoSaveSettings') {
                 settingsAutoSaveEnabled = value === 'on';
             } else if (key === 'fontSize') {
-                fontSize = Number(value) || 15;
-                applyFontSize(settingsAutoSaveEnabled, false);
+                layoutController.setFontSize(value, settingsAutoSaveEnabled, false);
             } else if (key === 'lineNumbers') {
                 root.dataset.lineNumbers = value;
             } else if (key === 'wrapLines') {
@@ -1068,7 +1016,7 @@
                 applySplitRatio(value, false);
             } else if (key === 'layout') {
                 root.dataset.layout = value;
-                applySplitRatio(currentSplitRatio, false);
+                applySplitRatio(layoutController.getSplitRatio(), false);
             }
         });
 
@@ -1137,12 +1085,12 @@
         });
 
         document.getElementById('btnFontInc').addEventListener('click', function() {
-            fontSize++; applyFontSize();
-            showToast('Font size: ' + fontSize + 'px', 'info');
+            layoutController.changeFontSize(1);
+            showToast('Font size: ' + layoutController.getFontSize() + 'px', 'info');
         });
         document.getElementById('btnFontDec').addEventListener('click', function() {
-            fontSize--; applyFontSize();
-            showToast('Font size: ' + fontSize + 'px', 'info');
+            layoutController.changeFontSize(-1);
+            showToast('Font size: ' + layoutController.getFontSize() + 'px', 'info');
         });
 
         // ==========================================

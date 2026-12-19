@@ -1148,24 +1148,30 @@
         // ==========================================
         //  Shortcuts
         // ==========================================
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && !nameModal.hidden) { e.preventDefault(); closeNameModal(); return; }
-            if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
-            const k = String(e.key).toLowerCase();
-            if (k === 's' && e.shiftKey) { e.preventDefault(); openNameModal(); return; }
-            if (k === 's') { e.preventDefault(); if (project) { clearTimeout(autoSaveTimer); if (saveProject()) { setDirty(false); showToast('✅ Auto-saved', 'success'); } } return; }
-            if (k === 'f') {
-                e.preventDefault();
-                if (window.EditorSearchHeader) window.EditorSearchHeader.open({ focus: false, select: true });
-                editorSearch.focusInput(true);
-                return;
+        const keyboardShortcuts = window.EditorKeyboardShortcuts.create({
+            document: document,
+            nameModal: nameModal,
+            getActiveTab: function() { return activeTab; },
+            actions: {
+                closeNameModal: closeNameModal,
+                saveAs: openNameModal,
+                save: function() {
+                    if (project) {
+                        clearTimeout(autoSaveTimer);
+                        if (saveProject()) {
+                            setDirty(false);
+                            showToast('✅ Auto-saved', 'success');
+                        }
+                    }
+                },
+                find: function() {
+                    if (window.EditorSearchHeader) window.EditorSearchHeader.open({ focus: false, select: true });
+                    editorSearch.focusInput(true);
+                },
+                undo: doUndo,
+                redo: doRedo
             }
-            const tag = (e.target && e.target.tagName || '').toUpperCase();
-            if (tag === 'TEXTAREA' || tag === 'INPUT') return;
-            if (activeTab === 'libs') return;
-            if (k === 'z' && !e.shiftKey) { e.preventDefault(); doUndo(); }
-            else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); doRedo(); }
-        }, true);
+        });
 
         // ==========================================
         //  Init

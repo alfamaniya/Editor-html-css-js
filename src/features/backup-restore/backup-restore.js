@@ -98,6 +98,7 @@
         version: VERSION,
         appId: APP_ID
     });
+    var getStorage = backupData.getStorage;
     var rawValue = backupData.rawValue;
     var jsonValue = backupData.jsonValue;
     var createBackup = backupData.createBackup;

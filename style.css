@@ -895,14 +895,6 @@ input {
     margin-left: var(--file-explorer-width);
     width: calc(100% - var(--file-explorer-width));
 }#btnHelp { margin-left: 0; }
-.file-explorer .fe-toggle-btn:focus-visible,
-.file-explorer .fe-add-btn:focus-visible,
-.file-explorer .fe-library-btn:focus-visible {
-    outline: 2px solid var(--blue-accent);
-    outline-offset: 2px;
-}
-
-
 /* =========================================================
    تنظیمات ظاهری فعال: پوسته، رنگ تأکیدی و تراکم رابط کاربری
    این قواعد روی محیط ویرایشگر اعمال می‌شوند، نه خروجی iframe.
@@ -1283,9 +1275,6 @@ body,
 .editor-pane,
 .preview-pane {
     min-height: 0;
-}
-.file-explorer {
-    min-width: 0;
 }
 iframe#output {
     display: block;

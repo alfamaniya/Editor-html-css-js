@@ -606,3 +606,15 @@ body.file-manager-drawer-active { overflow: hidden; }
     .tabs { gap: 3px; padding-inline: 5px; }
     .file-tab { max-width: min(190px, 62vw); padding: 6px 8px; font-size: 11px; }
 }
+
+/* Focus visibility and sizing rules formerly shared by the workspace stylesheet. */
+.file-explorer .fe-toggle-btn:focus-visible,
+.file-explorer .fe-add-btn:focus-visible,
+.file-explorer .fe-library-btn:focus-visible {
+    outline: 2px solid var(--blue-accent);
+    outline-offset: 2px;
+}
+
+.file-explorer {
+    min-width: 0;
+}

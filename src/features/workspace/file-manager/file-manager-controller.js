@@ -15,17 +15,11 @@
             throw new TypeError('FileManagerController requires a mutable projectPort and makeId.');
         }
 
-        function validateName(name, excludeId) {
-            const value = String(name == null ? '' : name);
-            if (!value) return 'Enter a file name.';
-            if (value.length > maxLength) return 'File names must be ' + maxLength + ' characters or fewer.';
-            if (/[\\/:*?"<>|\u0000-\u001f\u007f-\u009f]/.test(value)) return 'File names cannot contain \\ / : * ? " < > | or control characters.';
-            const snapshot = port.getSnapshot();
-            if (snapshot.files.some(function (file) {
-                return file.id !== excludeId && file.name.toLowerCase() === value.toLowerCase();
-            })) return 'A file with that name already exists.';
-            return '';
-        }
+        const fileNameRules = global.EditorFileNameRules.create({
+            maxLength: maxLength,
+            getFiles: function () { return port.getSnapshot().files; }
+        });
+        const validateName = fileNameRules.validateName;
 
         function listFiles(options) {
             const settings = options || {};
@@ -47,18 +41,8 @@
             return files;
         }
 
-        function getTypeFromName(name) {
-            const match = String(name == null ? '' : name).match(/\.([^.]+)$/);
-            const extension = match ? match[1].toLowerCase() : '';
-            return ({ html: 'html', htm: 'html', css: 'css', js: 'js', mjs: 'js' })[extension] || null;
-        }
-
-        function getExtensionWarning(name, type) {
-            const inferredType = getTypeFromName(name);
-            return inferredType && inferredType !== type
-                ? 'The file extension does not match the selected ' + String(type).toUpperCase() + ' type.'
-                : '';
-        }
+        const getTypeFromName = fileNameRules.getTypeFromName;
+        const getExtensionWarning = fileNameRules.getExtensionWarning;
 
         function createFile(name, type) {
             if (validateName(name, null) || !['html', 'css', 'js'].includes(type)) return null;

@@ -13,6 +13,9 @@
             bar.querySelectorAll('.app-menu-trigger').forEach(function(trigger) {
                 trigger.setAttribute('aria-expanded', 'false');
             });
+            bar.querySelectorAll('.workspace-menu-dropdown[open]').forEach(function(menu) {
+                menu.open = false;
+            });
         }
 
         function onBarClick(event) {

@@ -1,6 +1,6 @@
 # Workspace Menu and Side Panel Replacement Plan
 
-**Status:** Phase 1 — structure and behavior contract in progress  
+**Status:** Phase 2 — top header/menu replacement in progress  
 **Target branch:** `main`  
 **Created:** 2026-12-19  
 **Reference:** Conversation attachment `header (1).html`  
@@ -174,8 +174,8 @@ The reference is a visual/interaction prototype, not a feature specification. It
 | Phase | Status | Notes |
 |---|---|---|
 | 0. Revalidate and map | Complete | Duplicate headers, visible controls, panel owners, and legacy action map verified. |
-| 1. Structure/behavior contract | In progress | Control mapping and desktop/mobile behavior documented above. |
-| 2. Header/menu replacement | Not started | |
+| 1. Structure/behavior contract | Complete | Existing controls mapped; desktop/mobile, accessibility, and RTL/LTR behavior specified. |
+| 2. Header/menu replacement | In progress | Replacing stacked visual-only + functional headers with one action-connected header. |
 | 3. Left/right panels | Not started | |
 | 4. Style/legacy migration | Not started | |
 | 5. Tests/regression | Not started | |

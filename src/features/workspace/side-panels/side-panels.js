@@ -25,7 +25,8 @@
       setActive(tools, tools.getAttribute('aria-expanded') === 'true', 'aria-expanded');
       const inspectorMode = inspector.getAttribute('aria-pressed') === 'true';
       inspector.classList.toggle('is-active', inspectorMode || !inspectorPanel.hidden);
-      inspector.setAttribute('aria-pressed', String(inspectorMode));
+      const inspectorValue = String(inspectorMode);
+      if (inspector.getAttribute('aria-pressed') !== inspectorValue) inspector.setAttribute('aria-pressed', inspectorValue);
     }
     function onSearchClick() { searchToggle.click(); }
     searchRail.addEventListener('click', onSearchClick);

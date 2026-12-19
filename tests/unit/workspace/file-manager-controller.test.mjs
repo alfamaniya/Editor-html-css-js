@@ -6,7 +6,9 @@ import vm from 'node:vm';
 async function loadController() {
     const window = {};
     const context = vm.createContext({ window });
+    const validator = await readFile(new URL('../../../src/shared/validation/file-name.js', import.meta.url), 'utf8');
     const source = await readFile(new URL('../../../src/features/workspace/file-manager/file-manager-controller.js', import.meta.url), 'utf8');
+    vm.runInContext(validator, context);
     vm.runInContext(source, context);
 
     let files = [

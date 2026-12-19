@@ -279,7 +279,7 @@ style.css در snapshot مبنا ۲۰۷۵ خط دارد و صرفاً reset و t
 | فایل | یافته | اقدام |
 |---|---|---|
 | src/features/settings/settings.css | از حدود خط ۳۵۱ به بعد استایل Quick Insert Manager و modal آن قرار دارد. | به quick-insert-manager.css منتقل شود. |
-| src/features/workspace/search/search-header.css | workspace header و app menu و search panel را هم استایل می‌کند. | Header، app menu و search panel بر اساس مالکیت تقسیم شوند. |
+| src/features/workspace/search/search-header.css | هدر ثابت، ظرف اطلاعات نسخه و پنل جست‌وجو را استایل می‌کند؛ selectorهای منوی قدیمی حذف شده‌اند. | Header، build metadata و search panel بر اساس مالکیت تقسیم شوند. کنترلر منوی باقی‌مانده باید پیش از حذف جداگانه بررسی شود. |
 | src/features/workspace/file-manager/file-manager.css | قواعد toolbar عمومی، pane-label، dirty و ظاهر سایدبار را همراه File Manager دارد؛ selector قدیمی arrow-btn حذف شده است. | selectorهای عمومیِ باقی‌مانده به Workspace/Toolbar و قواعد Drawer مشترک به Drawer Shell بروند. |
 | src/features/workspace/toolbar/toolbar-sidebar.css | علاوه بر Sidebar، backdrop/متغیرها و بعضی selectorهای File Manager را پوشش می‌دهد. | قواعد مشترک drawer به فایل مشترک منتقل شوند. |
 | src/features/quick-insert/quick-insert.css | مالکیت نسبتاً روشن دارد. | حفظ شود. |

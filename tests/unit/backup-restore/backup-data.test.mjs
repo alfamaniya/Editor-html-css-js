@@ -44,11 +44,11 @@ async function loadService({ storage = new Map(), bridge = {}, document = {} } =
     return { service, storage, keys, window };
 }
 
-const project = { version: 3, files: [
+const project = { files: [
     { id: 'html-1', name: 'index.html', type: 'html', content: '<h1>Hi</h1>' },
     { id: 'css-1', name: 'style.css', type: 'css', content: 'h1{}' },
     { id: 'js-1', name: 'script.js', type: 'js', content: 'run();' }
-], activeFileId: 'html-1' };
+], activeFileId: 'html-1', lastActiveByLang: { html: 'html-1', css: 'css-1', js: 'js-1' } };
 
 const settings = {
     theme: 'dark', accentColor: 'blue', density: 'normal', autoSaveSettings: 'on',
@@ -86,8 +86,8 @@ test('builds replacement storage changes for settings and project without changi
 });
 
 test('merges library data while preserving existing records on duplicate identity', async () => {
-    const existing = { items: [{ id: 'keep', name: 'Existing', type: 'css', code: 'a{}', enabled: true }] };
-    const { service, keys } = await loadService({ storage: new Map([[keysPlaceholder(), JSON.stringify(existing)]]) });
+    const existing = [{ id: 'keep', name: 'Existing', type: 'css', code: 'a{}', enabled: true }];
+    const { service } = await loadService({ storage: new Map([[keysPlaceholder(), JSON.stringify(existing)]]) });
     const payload = { sections: { libraries: { items: [
         { id: 'keep', name: 'Incoming duplicate', type: 'css', code: 'b{}', enabled: false },
         { id: 'new', name: 'New item', type: 'js', code: 'run();', enabled: true }

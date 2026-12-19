@@ -135,24 +135,6 @@ body { padding-top: var(--workspace-header-height); font-family: var(--ui-font-f
   display: block; flex: 0 0 1px; height: 1px; margin: 4px 0; background: #3c3c3c;
 }
 .workspace-header-main .workspace-menu-popup[role="menu"] { outline: none; }
-.workspace-header-main .workspace-build-meta {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  min-width: 0;
-  color: #d7e4f3;
-  font: 500 9px/1.15 'Segoe UI', Tahoma, sans-serif;
-  white-space: nowrap;
-}
-.workspace-header-main .workspace-build-meta-row {
-  display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0;
-}
-.workspace-header-main .workspace-build-meta-row > span:first-child { color: #aabbd0; }
-.workspace-header-main .workspace-build-meta time,
-.workspace-header-main .workspace-build-meta [dir="ltr"] { color: #f0f5fb; font-variant-numeric: tabular-nums; }
 .workspace-header-main .workspace-history-controls { display: flex; align-items: center; flex: 0 0 auto; gap: 4px; min-width: 0; }
 .workspace-header-main .header-history-button {
   display: inline-flex; flex: 0 0 30px; align-items: center; justify-content: center;
@@ -210,10 +192,6 @@ body { padding-top: var(--workspace-header-height); font-family: var(--ui-font-f
 :root[data-theme="light"] .workspace-header-main .workspace-search-toggle {
   color: #29415b; background: #e5edf6; border-color: #afc2d6;
 }
-:root[data-theme="light"] .workspace-header-main .workspace-build-meta { color: #29415b; }
-:root[data-theme="light"] .workspace-header-main .workspace-build-meta-row > span:first-child { color: #647c96; }
-:root[data-theme="light"] .workspace-header-main .workspace-build-meta time,
-:root[data-theme="light"] .workspace-header-main .workspace-build-meta [dir="ltr"] { color: #203c59; }
 @media (max-width: 760px) { :root { --workspace-header-height: 56px; } }
 @media (max-width: 900px) {
   .workspace-header-main { gap: 4px; padding-inline: 6px; }
@@ -233,10 +211,6 @@ body { padding-top: var(--workspace-header-height); font-family: var(--ui-font-f
   }
   .workspace-header-main .workspace-header-side-start { grid-column: 1 / -1; grid-row: 2; }
   .workspace-header-main .workspace-header-side-end { grid-column: 1 / -1; grid-row: 1; justify-self: end; }
-  .workspace-header-main .workspace-build-meta {
-    position: absolute; top: 5px; left: 6px; grid-column: auto;
-    align-items: flex-start; font-size: 8px;
-  }
   .workspace-header-main .workspace-history-controls,
   .workspace-header-main .element-inspector-toggle,
   .workspace-header-main .toolbar-sidebar-open-button { display: none !important; }

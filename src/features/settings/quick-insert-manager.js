@@ -109,21 +109,6 @@
                     cancelButton.hidden = true;
                 }
         
-                const quickInsertStore = window.EditorQuickInsertStore.create({
-                    window: window,
-                    storageGet: storageGet,
-                    storageSet: storageSet,
-                    readObject: readObject,
-                    quickInsertStorageKey: quickInsertStorageKey,
-                    builtinStorageKey: builtinStorageKey
-                });
-                const readQuickInsertItems = quickInsertStore.readQuickInsertItems;
-                const readBuiltinSettings = quickInsertStore.readBuiltinSettings;
-                const saveBuiltinSettings = quickInsertStore.saveBuiltinSettings;
-                const getBuiltinItems = quickInsertStore.getBuiltinItems;
-                const getAllVisibleItems = quickInsertStore.getAllVisibleItems;
-                const saveQuickInsertItems = quickInsertStore.saveQuickInsertItems;
-        
                 function renderQuickInsertList() {
                     const language = tabSelect.value;
                     const items = getAllVisibleItems(language);

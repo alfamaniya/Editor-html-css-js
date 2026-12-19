@@ -115,7 +115,7 @@ The reference is a visual/interaction prototype, not a feature specification. It
 
 ### Phase 3 — Implement the coordinated left and right workspace panels
 
-**Current implementation slice:** Permanent left/right activity rails wrap the existing file-manager, search, tools, and inspector controls. The original feature controllers remain authoritative; the rails only delegate and reflect their state.
+**Current implementation slice:** Permanent left/right activity rails wrap the existing file-manager, search, tools, and inspector controls. The original feature controllers remain authoritative; the rails only delegate and reflect their state. The Inspector now closes conflicting drawers and is itself closed when another workspace drawer opens. A dedicated unit test covers rail delegation, state synchronization, and listener cleanup.
 
 - Use the supplied activity-rail/panel pattern as the visual model.
 - Reuse `EditorDrawerController` behavior where it fits; extend the shared controller only when the extension remains generic and backward-compatible.
@@ -178,7 +178,7 @@ The reference is a visual/interaction prototype, not a feature specification. It
 | 0. Revalidate and map | Complete | Duplicate headers, visible controls, panel owners, and legacy action map verified. |
 | 1. Structure/behavior contract | Complete | Existing controls mapped; desktop/mobile, accessibility, and RTL/LTR behavior specified. |
 | 2. Header/menu replacement | Automated checks passed; manual verification pending | One header now owns the top menu and preserves the existing action map. The previous visual-only header and duplicate functional header were consolidated. |
-| 3. Left/right panels | In progress | Adding permanent activity rails that delegate to the existing file manager, search, tools, and inspector controls. |
+| 3. Left/right panels | Automated checks passed; manual verification pending | Added permanent left/right activity rails for Explorer, Search, Tools, and Element Inspector; existing feature controllers remain authoritative. Drawer/inspector mutual exclusion is coordinated. |
 | 4. Style/legacy migration | Not started | |
-| 5. Tests/regression | Not started | |
+| 5. Tests/regression | In progress | Latest validation run passed syntax checks, whitespace checks, focused unit tests, standalone build, and build-output verification. Manual device/browser checks remain. |
 | 6. Documentation/completion | Not started | |

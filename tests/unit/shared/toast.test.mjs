@@ -57,7 +57,7 @@ test('runs an action once and gives actionable toasts a longer timeout', async (
     listeners.get(action).callback();
     assert.equal(calls, 1);
     assert.equal(toast.className, 'toast');
-    assert.deepEqual(cleared, [1]);
+    assert.deepEqual(cleared, [null, 1]);
 });
 
 test('does not render when the toast host is unavailable', async () => {
@@ -66,6 +66,6 @@ test('does not render when the toast host is unavailable', async () => {
         await readFile(new URL('../../../src/shared/ui/toast.js', import.meta.url), 'utf8'),
         vm.createContext({ window })
     );
-    const api = window.EditorToast.create({ element: null, document: {} });
+    const api = window.EditorToast.create({ element: null, document: {}, setTimeout: () => 1, clearTimeout: () => {} });
     assert.equal(api.show('Ignored', 'info'), false);
 });

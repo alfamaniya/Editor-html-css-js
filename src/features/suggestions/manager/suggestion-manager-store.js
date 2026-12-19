@@ -190,7 +190,7 @@
                         });
                     });
                 });
-                customBanks.forEach(function (bank) {
+                getCustomBanks().forEach(function (bank) {
                     if (!bank || !bank.id || !bank.lang || !Array.isArray(bank.words)) return;
                     var target = bank.target || defaultTarget(bank.lang);
                     var list = targetList(target, bank.lang);

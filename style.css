@@ -588,10 +588,6 @@ overflow: hidden;
         }
     
 
-@media (hover: none) {
-
-}
-
 /* Unified rounded components and deliberately distinct workspace surfaces. */
 /* Workspace color tokens are defined together in the main :root block. */
 body { background-color: #0e1725; }

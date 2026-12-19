@@ -1250,7 +1250,9 @@
         renderFileExplorer();
 
         applyFontSize();
-        activateTab(storageGet(TAB_KEY) || 'html');
+        const savedEditorTab = storageGet(TAB_KEY);
+        // Auxiliary panels are not source editors; always reopen a code tab after reload.
+        activateTab(LANGS.includes(savedEditorTab) ? savedEditorTab : 'html');
 
         /* دسترسی فقط‌خواندنی به وضعیت زندهٔ پروژه پیش از تکمیل autosave */
         window.EditorBackupAPI = window.EditorBackupAPI || {};

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const header = document.querySelector('.workspace-header-preview');
+  const header = document.querySelector('.workspace-header-main');
   if (!header) return;
 
   const menus = Array.from(header.querySelectorAll('.workspace-menu-dropdown'));

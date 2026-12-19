@@ -19,7 +19,7 @@ The reference is a visual/interaction prototype, not a feature specification. It
 ## 2. Verified current repository facts
 
 - `index.html` remains the canonical application markup. `header.html` is a non-runtime reference note because GitHub Pages serves `index.html` directly; it must not become a second independently edited copy.
-- The page currently renders **two stacked fixed headers**:
+- The initial audit found **two stacked fixed headers**; Phase 2 consolidated them into one live header. The old preview class has since been renamed to `workspace-header-main` so the production header is no longer identified as a preview:
   - `#workspaceHeaderPreview`: 42px visual-only menu bar with File/Edit/Selection/View/Go/Run/Terminal/Help. Its menu items are spans with no actions.
   - `#workspaceHeader`: the existing functional header containing file-manager open, Undo/Redo, build metadata, search, Settings, Element Inspector, language, and toolbar-sidebar controls.
 - `src/features/workspace/header/` contains `header.html`, `header.css`, and `header.js`. The current JS controls only the visual preview menu; it does not connect menu entries to application features.
@@ -179,6 +179,6 @@ The reference is a visual/interaction prototype, not a feature specification. It
 | 1. Structure/behavior contract | Complete | Existing controls mapped; desktop/mobile, accessibility, and RTL/LTR behavior specified. |
 | 2. Header/menu replacement | Automated checks passed; manual verification pending | One header now owns the top menu and preserves the existing action map. The previous visual-only header and duplicate functional header were consolidated. |
 | 3. Left/right panels | Automated checks passed; manual verification pending | Added permanent left/right activity rails for Explorer, Search, Tools, and Element Inspector; existing feature controllers remain authoritative. Drawer/inspector mutual exclusion is coordinated. |
-| 4. Style/legacy migration | In progress | Header-shell and menu styling removed from search-header.css; search widget styling remains with the search feature. Further dead-selector checks remain. |
+| 4. Style/legacy migration | In progress | Header-shell/menu styles moved to header.css, search-header.css now owns only search-widget styling, and the live header no longer carries preview naming. Remaining dead-selector and legacy-controller checks continue. |
 | 5. Tests/regression | In progress | Latest validation run passed syntax checks, whitespace checks, focused unit tests, standalone build, and build-output verification. Manual device/browser checks remain. |
 | 6. Documentation/completion | Not started | |

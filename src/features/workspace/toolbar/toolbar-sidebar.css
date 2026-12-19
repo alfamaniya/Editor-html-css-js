@@ -1,24 +1,27 @@
 /* نوار ابزار کناری ویرایشگر؛ مستقل از استایل‌های عمومی برنامه */
-:root { --toolbar-sidebar-width: 276px; }
 /* سایدبار روی محتوای صفحه قرار می‌گیرد و عرض و چیدمان صفحه را تغییر نمی‌دهد. */
 body.toolbar-sidebar-active { overflow: hidden; }
 
 .toolbar-sidebar {
-    position: fixed; z-index: 8101; top: 0; right: 0; bottom: 0;
-    width: var(--toolbar-sidebar-width); max-width: 100vw; display: flex;
-    flex-direction: column; gap: 0; overflow-x: hidden; overflow-y: auto;
-    overscroll-behavior: contain; direction: inherit; color: var(--blue-text);
-    background: linear-gradient(180deg, var(--chrome-purple), var(--chrome-purple-deep));
-    border-left: 1px solid var(--chrome-purple-border);
-    box-shadow: -8px 0 28px rgb(0 0 0 / 22%);
-    transition: transform .22s ease, visibility .22s ease;
+    position: fixed;
+    z-index: 8101;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    direction: inherit;
 }
-body:not(.toolbar-sidebar-open) .toolbar-sidebar { transform: translateX(calc(100% + 12px)); visibility: hidden; pointer-events: none; }
 .toolbar-sidebar-heading {
-    flex: 0 0 auto; min-height: 56px; display: flex; align-items: center;
-    justify-content: space-between; gap: 12px; padding: 10px 14px;
-    color: var(--blue-text); font-size: 14px; font-weight: 700;
-    border-bottom: 1px solid var(--chrome-purple-border); background: rgb(0 0 0 / 12%);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--chrome-purple-border);
 }
 .toolbar-sidebar-close-button, .toolbar-sidebar-open-button {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -30,17 +33,6 @@ body:not(.toolbar-sidebar-open) .toolbar-sidebar { transform: translateX(calc(10
 .toolbar-sidebar-close-button { flex: 0 0 34px; padding: 0; font-size: 24px; line-height: 1; }
 .toolbar-sidebar-close-button:hover, .toolbar-sidebar-open-button:hover { background: var(--blue-bg-4); }
 .toolbar-sidebar-open-button { position: fixed; z-index: 6000; top: 12px; right: 12px; box-shadow: 0 4px 18px rgb(0 0 0 / 24%); }
-.toolbar-sidebar-backdrop {
-    position: fixed;
-    z-index: 8100;
-    inset: 0;
-    background: rgb(5 10 18 / 58%);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    pointer-events: none;
-    cursor: pointer;
-}
-.toolbar-sidebar-backdrop[hidden] { display: none !important; }
 .toolbar-sidebar .pane-label {
     width: 100%; display: flex; flex: 0 0 auto; flex-direction: column;
     align-items: stretch; justify-content: flex-start; gap: 12px; padding: 14px 12px 18px;
@@ -56,21 +48,12 @@ body:not(.toolbar-sidebar-open) .toolbar-sidebar { transform: translateX(calc(10
 }
 .toolbar-sidebar .pane-label > .toolbar #btnSettings { grid-column: 1 / -1; min-height: 44px; }
 .toolbar-sidebar button:focus-visible { outline: 2px solid var(--blue-accent); outline-offset: 2px; }
-:root[data-theme="light"] .toolbar-sidebar {
-    color: #263b52; background: linear-gradient(180deg, #f8fbff, #e6edf6);
-    border-left-color: #bdcddd; box-shadow: -8px 0 28px rgb(30 54 80 / 16%);
-}
-:root[data-theme="light"] .toolbar-sidebar-heading { color: #263b52; border-bottom-color: #bdcddd; }
 :root[data-theme="light"] .toolbar-sidebar-close-button,
 :root[data-theme="light"] .toolbar-sidebar-open-button {
     color: #29415b; background: linear-gradient(180deg, #fff, #dfe8f2); border-color: #afc2d6;
 }
 :root[data-theme="light"] .toolbar-sidebar-close-button:hover,
 :root[data-theme="light"] .toolbar-sidebar-open-button:hover { background: var(--accent-soft, #dcecf8); }
-@media (max-width: 760px) {
-    .toolbar-sidebar { width: min(86vw, 330px); box-shadow: -12px 0 32px rgb(0 0 0 / 30%); }
-}
-@media (prefers-reduced-motion: reduce) { .toolbar-sidebar { transition: none; } }
 
 
 /* دکمهٔ مدیریت کتابخانه‌ها که از فایل‌منیجر به سایدبار ابزارها منتقل شده است */

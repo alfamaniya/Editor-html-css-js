@@ -51,6 +51,7 @@ const scriptFiles = [
     'script.js',
     'src/features/element-inspector/element-inspector.js',
     'src/features/settings/settings.js',
+    'src/features/backup-restore/backup-schema.js',
     'src/features/backup-restore/backup-restore.js',
     'src/features/word-tree/word-tree.js',
     'src/features/workspace/file-manager/file-manager-drawer.js',

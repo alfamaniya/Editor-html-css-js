@@ -71,5 +71,11 @@
 .help-persian .help-shortcuts { direction: rtl; }
 .help-persian code, .help-persian kbd { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 .help-persian details p { text-align: right; }
-@media (max-width: 760px) { .help-language-switch { gap: 6px; } .help-language-btn { flex: 1; } }
+@media (max-width: 760px) {
+    .help-panel { padding: 10px; }
+    .help-hero { padding: 15px; }
+    .help-content { grid-template-columns: minmax(0, 1fr); }
+    .help-language-switch { gap: 6px; }
+    .help-language-btn { flex: 1; }
+}
 

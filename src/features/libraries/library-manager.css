@@ -287,9 +287,6 @@
 .lib-preset { text-align: left; }
 .lib-preset-name, .lib-preset-desc { overflow-wrap: anywhere; }
 @media (max-width: 760px) {
-    .help-panel { padding: 10px; }
-    .help-hero { padding: 15px; }
-    .help-content { grid-template-columns: minmax(0, 1fr); }
     .lib-catalog-controls { grid-template-columns: 1fr; }
     .lib-catalog-count { white-space: normal; }
 }

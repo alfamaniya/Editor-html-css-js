@@ -7,72 +7,54 @@ async function setup() {
     const listeners = {};
     const document = {
         addEventListener(type, callback) { listeners[type] = callback; },
-        removeEventListener(type) { delete listeners[type]; },
-        getElementById(id) { return id === 'menu-one' ? menu : null; }
+        removeEventListener(type) { delete listeners[type]; }
     };
-    const menu = { hidden: true };
     const detailsMenu = { open: false };
-    const trigger = {
-        expanded: 'false',
-        getAttribute(name) { return name === 'aria-controls' ? 'menu-one' : this.expanded; },
-        setAttribute(_name, value) { this.expanded = value; }
-    };
+    const item = { dataset: { menuAction: 'save' } };
     const barListeners = {};
     const bar = {
         addEventListener(type, callback) { barListeners[type] = callback; },
         removeEventListener(type) { delete barListeners[type]; },
         querySelectorAll(selector) {
-            if (selector === '.app-menu-dropdown') return [menu];
-            if (selector === '.app-menu-trigger') return [trigger];
-            if (selector === '.workspace-menu-dropdown[open]') return [detailsMenu];
-            return [];
+            return selector === '.workspace-menu-dropdown[open]' && detailsMenu.open ? [detailsMenu] : [];
         },
-        contains(target) { return target === trigger || target === item; }
+        contains(target) { return target === item; }
     };
-    const item = { dataset: { menuAction: 'save' } };
     const window = {};
     vm.runInNewContext(
         await readFile(new URL('../../../src/features/workspace/app-menu/app-menu-controller.js', import.meta.url), 'utf8'),
         vm.createContext({ window })
     );
-    return { EditorAppMenu: window.EditorAppMenu, document, listeners, bar, barListeners, menu, detailsMenu, trigger, item };
+    return { EditorAppMenu: window.EditorAppMenu, document, listeners, bar, barListeners, detailsMenu, item };
 }
 
-test('opens and closes menu triggers with aria state', async () => {
+test('closes native workspace dropdowns on Escape', async () => {
     const ctx = await setup();
     ctx.EditorAppMenu.create({ element: ctx.bar, document: ctx.document, actions: {} });
-    ctx.barListeners.click({ target: { closest(selector) { return selector === '.app-menu-trigger' ? ctx.trigger : null; } } });
-    assert.equal(ctx.menu.hidden, false);
-    assert.equal(ctx.trigger.expanded, 'true');
-    ctx.listeners.keydown({ key: 'Escape' });
-    assert.equal(ctx.menu.hidden, true);
-    assert.equal(ctx.trigger.expanded, 'false');
-});
-
-test('dispatches menu actions after closing menus', async () => {
-    const ctx = await setup();
-    let called = 0;
-    ctx.EditorAppMenu.create({ element: ctx.bar, document: ctx.document, actions: { save() { called++; } } });
-    ctx.menu.hidden = false;
-    ctx.trigger.expanded = 'true';
     ctx.detailsMenu.open = true;
-    ctx.barListeners.click({ target: { closest(selector) { return selector === '[data-menu-action]' ? ctx.item : null; } } });
-    assert.equal(called, 1);
-    assert.equal(ctx.menu.hidden, true);
-    assert.equal(ctx.trigger.expanded, 'false');
+    ctx.listeners.keydown({ key: 'Escape' });
     assert.equal(ctx.detailsMenu.open, false);
 });
 
-test('closes menus when clicking outside and removes listeners on destroy', async () => {
+test('dispatches menu actions after closing native dropdowns', async () => {
+    const ctx = await setup();
+    let called = 0;
+    ctx.EditorAppMenu.create({ element: ctx.bar, document: ctx.document, actions: { save() { called++; } } });
+    ctx.detailsMenu.open = true;
+    ctx.barListeners.click({ target: { closest(selector) { return selector === '[data-menu-action]' ? ctx.item : null; } } });
+    assert.equal(called, 1);
+    assert.equal(ctx.detailsMenu.open, false);
+});
+
+test('closes dropdowns outside the menu and removes listeners on destroy', async () => {
     const ctx = await setup();
     const controller = ctx.EditorAppMenu.create({ element: ctx.bar, document: ctx.document, actions: {} });
-    ctx.menu.hidden = false;
-    ctx.trigger.expanded = 'true';
+    ctx.detailsMenu.open = true;
     ctx.listeners.click({ target: {} });
-    assert.equal(ctx.menu.hidden, true);
-    ctx.menu.hidden = false;
+    assert.equal(ctx.detailsMenu.open, false);
+    ctx.detailsMenu.open = true;
     controller.destroy();
-    assert.equal(ctx.menu.hidden, true);
+    assert.equal(ctx.detailsMenu.open, false);
     assert.equal(ctx.barListeners.click, undefined);
     assert.equal(ctx.listeners.click, undefined);
 });

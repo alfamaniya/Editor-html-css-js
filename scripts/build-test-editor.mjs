@@ -21,6 +21,7 @@ const scriptFiles = [
     'src/features/suggestions/data/html-suggestions.js',
     'src/features/suggestions/data/css-suggestions.js',
     'src/features/suggestions/data/js-suggestions.js',
+    'src/features/suggestions/manager/suggestion-manager-store.js',
     'src/features/suggestions/manager/suggestion-manager.js',
     'src/features/suggestions/next-word/next-word-suggestions.js',
     'src/features/suggestions/intellisense-engine.js',

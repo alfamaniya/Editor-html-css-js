@@ -31,7 +31,7 @@
 <header class="workspace-header workspace-header-preview" id="workspaceHeader" aria-label="CodeEditor workspace">
   <div class="workspace-header-side workspace-header-side-start">
     <button type="button" class="file-manager-open-button workspace-menu-button" id="fileManagerOpenButton"
-            aria-controls="fileExplorer" aria-expanded="false" aria-label="Open file manager" title="Open file manager">
+            aria-controls="fileExplorer" aria-expanded="false" aria-label="باز کردن فایل‌منیجر" title="باز کردن فایل‌منیجر">
       <span class="menu-glyph" aria-hidden="true"></span>
     </button>
     <div class="workspace-header-preview-brand">CodeEditor</div>
@@ -40,11 +40,11 @@
         <summary>File</summary>
         <div class="workspace-menu-popup" role="menu">
           <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="new-file"><span>New File</span><kbd>Ctrl+N</kbd></button>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="open-files"><span>Open Files</span><kbd>Ctrl+O</kbd></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="open-files"><span>Open files</span><kbd>Ctrl+O</kbd></button>
           <i role="separator"></i>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="save-project"><span>Save Project</span><kbd>Ctrl+S</kbd></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="save-project"><span>Save project</span><kbd>Ctrl+S</kbd></button>
           <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="download"><span>Download</span></button>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="backup"><span>Backup &amp; Restore</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="backup"><span>Backup &amp; restore</span></button>
         </div>
       </details>
       <details class="workspace-menu-dropdown">
@@ -53,27 +53,27 @@
           <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="undo"><span>Undo</span><kbd>Ctrl+Z</kbd></button>
           <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="redo"><span>Redo</span><kbd>Ctrl+Y</kbd></button>
           <i role="separator"></i>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="find"><span>Find</span><kbd>Ctrl+F</kbd></button>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="clear-file"><span>Clear Current File</span></button>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="clear-all"><span>Clear All Files</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="find"><span>Find in code</span><kbd>Ctrl+F</kbd></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="clear-file"><span>Clear current file</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="clear-all"><span>Clear all files</span></button>
         </div>
       </details>
       <details class="workspace-menu-dropdown">
         <summary>View</summary>
         <div class="workspace-menu-popup" role="menu">
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="view-html"><span>HTML Editor</span></button>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="view-css"><span>CSS Editor</span></button>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="view-js"><span>JavaScript Editor</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="view-html"><span>HTML editor</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="view-css"><span>CSS editor</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="view-js"><span>JavaScript editor</span></button>
           <i role="separator"></i>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="refresh-preview"><span>Refresh Preview</span></button>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="editor-tools"><span>Open Tools Panel</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="refresh-preview"><span>Refresh preview</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="editor-tools"><span>Open tools sidebar</span></button>
         </div>
       </details>
       <details class="workspace-menu-dropdown">
         <summary>Tools</summary>
         <div class="workspace-menu-popup" role="menu">
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="font-decrease"><span>Decrease Font Size</span></button>
-          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="font-increase"><span>Increase Font Size</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="font-decrease"><span>Decrease font size</span></button>
+          <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="font-increase"><span>Increase font size</span></button>
           <i role="separator"></i>
           <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="settings"><span>Settings</span></button>
           <button type="button" class="workspace-menu-item" role="menuitem" data-menu-action="libraries"><span>Libraries</span></button>
@@ -82,41 +82,41 @@
       </details>
     </nav>
   </div>
-  <div class="workspace-build-meta" aria-label="Build information">
-    <div class="workspace-build-meta-row"><span>Last change</span><time id="workspaceBuildDate" dir="ltr">—</time></div>
+  <div class="workspace-build-meta" aria-label="اطلاعات نسخه">
+    <div class="workspace-build-meta-row"><span>آخرین تغییر</span><time id="workspaceBuildDate" dir="ltr">—</time></div>
     <div class="workspace-build-meta-row"><span>Version</span><span id="workspaceBuildVersion" dir="ltr">—</span></div>
   </div>
   <div class="workspace-header-side workspace-header-side-end">
-    <div class="workspace-history-controls" role="group" aria-label="Edit history">
+    <div class="workspace-history-controls" role="group" aria-label="تاریخچه ویرایش">
       <button type="button" class="header-history-button" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
       <button type="button" class="header-history-button" id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
       <span class="dirty header-dirty-badge" id="dirtyBadge" hidden>● Unsaved changes</span>
     </div>
     <div class="workspace-search" id="workspaceSearch">
       <button type="button" class="workspace-search-toggle" id="searchExpandButton"
-              aria-controls="searchPanel" aria-expanded="false" aria-label="Open search" title="Search code">
+              aria-controls="searchPanel" aria-expanded="false" aria-label="باز کردن جست‌وجو" title="جست‌وجو در کد">
         <span class="search-glyph" aria-hidden="true"></span>
       </button>
       <div class="workspace-search-panel" id="searchPanel" hidden>
-        <label class="visually-hidden" for="searchInput">Search code</label>
-        <input type="text" class="search-input" id="searchInput" placeholder="Search code… (Ctrl+F)"
+        <label class="visually-hidden" for="searchInput">جست‌وجو در کد</label>
+        <input type="text" class="search-input" id="searchInput" placeholder="جست‌وجو در کد… (Ctrl+F)"
                dir="auto" spellcheck="false" autocomplete="off" aria-label="Search code">
         <span class="search-count zero" id="searchCount">0</span>
-        <button type="button" id="searchPrev" title="Previous result (Shift+Enter)" aria-label="Previous result">▲</button>
-        <button type="button" id="searchNext" title="Next result (Enter)" aria-label="Next result">▼</button>
-        <button type="button" id="searchClear" title="Clear search (Esc)" aria-label="Clear search">✕</button>
+        <button type="button" id="searchPrev" title="Previous result (Shift+Enter)" aria-label="نتیجهٔ قبلی">▲</button>
+        <button type="button" id="searchNext" title="Next result (Enter)" aria-label="نتیجهٔ بعدی">▼</button>
+        <button type="button" id="searchClear" title="پاک‌کردن جست‌وجو (Esc)" aria-label="پاک‌کردن جست‌وجو">✕</button>
         <div class="search-results" id="searchResults" hidden></div>
       </div>
     </div>
     <button type="button" class="header-settings-button workspace-menu-button" id="btnSettings"
             aria-controls="settingsScreen" aria-haspopup="dialog" aria-expanded="false"
-            aria-label="Open editor settings" title="Editor settings"><span aria-hidden="true">⚙</span></button>
+            aria-label="باز کردن تنظیمات ویرایشگر" title="تنظیمات ویرایشگر"><span aria-hidden="true">⚙</span></button>
     <button type="button" class="element-inspector-toggle workspace-menu-button" id="elementInspectorToggle"
-            aria-pressed="false" aria-controls="elementInspectorPanel" title="Inspect element">Inspect</button>
+            aria-pressed="false" aria-controls="elementInspectorPanel" title="بررسی المان">Inspect element</button>
     <button type="button" class="language-toggle-button workspace-menu-button" id="languageToggleButton"
-            aria-label="Switch language" title="Switch language">EN</button>
+            aria-label="تغییر زبان به انگلیسی" title="تغییر زبان به انگلیسی">EN</button>
     <button type="button" class="toolbar-sidebar-open-button workspace-menu-button" id="toolbarSidebarOpen"
-            aria-controls="toolbarSidebar" aria-expanded="false" aria-label="Open tools panel" title="Open tools panel">
+            aria-controls="toolbarSidebar" aria-expanded="false" aria-label="باز کردن سایدبار ابزارها" title="باز کردن سایدبار ابزارها">
       <span class="menu-glyph" aria-hidden="true"></span>
     </button>
   </div>

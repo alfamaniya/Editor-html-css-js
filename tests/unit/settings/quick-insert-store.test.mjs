@@ -70,6 +70,6 @@ test('returns empty custom and built-in state for malformed stored JSON', async 
     const { store } = await createStore(new Map([['quick', '{'], ['builtins', '{']]));
     assert.equal(JSON.stringify(store.readQuickInsertItems()), JSON.stringify({ html: [], css: [], js: [] }));
     const builtins = store.readBuiltinSettings();
-    assert.deepEqual(builtins.html.deleted, []);
+    assert.equal(builtins.html.deleted.length, 0);
     assert.equal(JSON.stringify(builtins.html.overrides), '{}');
 });

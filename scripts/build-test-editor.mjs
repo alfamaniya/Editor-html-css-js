@@ -66,6 +66,7 @@ const scriptFiles = [
     'src/features/word-tree/word-tree-data.js',
     'src/features/word-tree/word-tree-model.js',
     'src/features/word-tree/word-tree.js',
+    'src/features/workspace/drawers/drawer-controller.js',
     'src/features/workspace/file-manager/file-manager-drawer.js',
     'src/features/workspace/search/search-header.js',
     'locales/en.js',

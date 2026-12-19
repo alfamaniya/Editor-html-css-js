@@ -9,6 +9,7 @@
 import { readFile, writeFile, rename, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assembleWorkspaceHeader } from './lib/workspace-header.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 await import('./generate-build-info.mjs');
@@ -229,6 +230,8 @@ function assertEmbeddedAssetsMatch(html, expectedContent) {
 
 async function build() {
     let html = await readText(htmlPath);
+    const headerMarkup = await readText(resolve(root, 'src/features/workspace/header/header.html'));
+    html = assembleWorkspaceHeader(html, headerMarkup);
     const expectedContent = new Map();
 
     assertSourceAssetContract(html);

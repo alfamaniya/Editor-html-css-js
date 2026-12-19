@@ -72,7 +72,6 @@ body:not(.toolbar-sidebar-open) .toolbar-sidebar { transform: translateX(calc(10
 :root[data-theme="light"] .toolbar-sidebar-open-button:hover { background: var(--accent-soft, #dcecf8); }
 @media (max-width: 760px) {
     .toolbar-sidebar { width: min(86vw, 330px); box-shadow: -12px 0 32px rgb(0 0 0 / 30%); }
-    .toolbar-sidebar-heading { min-height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .toolbar-sidebar { transition: none; } }
 

@@ -504,7 +504,6 @@ body { font-family: var(--ui-font-family, 'Segoe UI', Tahoma, sans-serif); }
     }
 }
 @media (max-width: 360px) {
-    :root { --workspace-header-height: 78px; }
     .workspace-header {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr) auto;

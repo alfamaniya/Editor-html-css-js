@@ -94,9 +94,9 @@ test('merges library data while preserving existing records on duplicate identit
     ] } } };
     const changes = service.buildChanges(['libraries'], payload, 'merge');
     const merged = JSON.parse(changes['html-editor-libs-v1']);
-    assert.equal(merged.items.length, 2);
-    assert.equal(merged.items[0].name, 'Existing');
-    assert.equal(merged.items[1].id, 'new');
+    assert.equal(merged.length, 2);
+    assert.equal(merged[0].name, 'Existing');
+    assert.equal(merged[1].id, 'new');
 });
 
 function keysPlaceholder() { return 'html-editor-libs-v1'; }

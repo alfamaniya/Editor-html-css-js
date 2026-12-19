@@ -35,7 +35,10 @@ function init(){
         toggle.setAttribute('aria-label',toggleLabel);
         toggle.title=toggleLabel;
         frame.contentWindow.postMessage({version:1,type:'inspector:mode',enabled:enabled},'*');
-        if(enabled) status.textContent=t('Move over a Preview element, then select it.');
+        if(enabled) {
+            document.dispatchEvent(new window.CustomEvent('workspace-drawer-open',{detail:'element-inspector'}));
+            status.textContent=t('Move over a Preview element, then select it.');
+        }
         else if(!selected) status.textContent=t('Inspector is inactive.');
     }
     function clearList(language){
@@ -106,6 +109,11 @@ function init(){
         }
         return false;
     }
+    document.addEventListener('workspace-drawer-open',function(event){
+        if(event.detail==='element-inspector') return;
+        if(enabled) setMode(false);
+        if(!panel.hidden) panel.hidden=true;
+    });
     toggle.addEventListener('click',function(){setMode(!enabled);});
     closeButton.addEventListener('click',function(){panel.hidden=true;toggle.focus();});
     cancelButton.addEventListener('click',function(){setMode(false);selected=null;panel.hidden=true;summary.textContent='';toggle.focus();});

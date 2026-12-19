@@ -62,6 +62,8 @@ const scriptFiles = [
     'src/features/backup-restore/backup-schema.js',
     'src/features/backup-restore/backup-data.js',
     'src/features/backup-restore/backup-restore.js',
+    'src/features/word-tree/word-tree-data.js',
+    'src/features/word-tree/word-tree-model.js',
     'src/features/word-tree/word-tree.js',
     'src/features/workspace/file-manager/file-manager-drawer.js',
     'src/features/workspace/search/search-header.js',

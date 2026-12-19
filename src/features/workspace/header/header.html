@@ -1,6 +1,10 @@
 <!-- Unified workspace header: real actions are delegated to existing feature controllers. -->
 <header class="workspace-header workspace-header-main" id="workspaceHeader" aria-label="CodeEditor workspace">
   <div class="workspace-header-side workspace-header-side-start">
+    <button type="button" class="workspace-menu-button header-panel-button file-manager-open-button" id="fileManagerOpenButton"
+            aria-controls="fileExplorer" aria-expanded="false" aria-label="باز کردن فایل‌منیجر" title="باز کردن فایل‌منیجر">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    </button>
     <div class="workspace-header-main-brand">CodeEditor</div>
     <nav class="app-menu-bar workspace-main-menus" aria-label="Application menus">
       <details class="workspace-menu-dropdown">
@@ -75,6 +79,10 @@
             aria-pressed="false" aria-controls="elementInspectorPanel" aria-label="ویرایش بصری" title="ویرایش بصری">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l7 18 3-7 7-3z"/><path d="m13 14 7 7"/></svg>
       <span class="element-inspector-label">ویرایش بصری</span>
+    </button>
+    <button type="button" class="workspace-menu-button header-panel-button toolbar-sidebar-open-button" id="toolbarSidebarOpen"
+            aria-controls="toolbarSidebar" aria-expanded="false" aria-label="باز کردن سایدبار ابزارها" title="باز کردن سایدبار ابزارها">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
     </button>
     <button type="button" class="header-settings-button workspace-menu-button" id="btnSettings"
             aria-controls="settingsScreen" aria-haspopup="dialog" aria-expanded="false"

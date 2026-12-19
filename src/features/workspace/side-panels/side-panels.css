@@ -1,87 +1,19 @@
-/* Activity rails inspired by the supplied two-sided workspace layout. */
-:root { --workspace-activity-rail-width: 44px; }
-body { padding-inline: var(--workspace-activity-rail-width); }
-.workspace-activity-rail {
-  position: fixed; z-index: 8300; top: var(--workspace-header-height, 60px); bottom: 0;
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-  width: var(--workspace-activity-rail-width); padding: 8px 4px;
-  background: #252526; border-color: #3a3a3a; border-style: solid;
-}
-.workspace-activity-rail-left { left: 0; border-width: 0 1px 0 0; }
-.workspace-activity-rail-right { right: 0; border-width: 0 0 0 1px; }
-.workspace-activity-button {
-  position: static !important; inset: auto !important; display: inline-flex !important;
-  flex: 0 0 38px; align-items: center; justify-content: center;
-  width: 36px; min-width: 36px; height: 38px; min-height: 38px;
-  padding: 7px; border: 0; border-radius: 6px; color: #858585;
-  background: transparent; cursor: pointer; transition: color .14s ease, background .14s ease;
-}
-.workspace-activity-button svg {
-  display: block; width: 21px; height: 21px; fill: none; stroke: currentColor;
-  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-}
-.workspace-activity-button:hover,
-.workspace-activity-button:focus-visible { color: #fff; background: #3a3a3a; }
-.workspace-activity-button.is-active,
-.workspace-activity-button[aria-expanded="true"],
-.workspace-activity-button[aria-pressed="true"] {
-  color: #fff; background: #343b42; box-shadow: inset 2px 0 #4fc3f7;
-}
-.workspace-activity-rail-right .workspace-activity-button.is-active,
-.workspace-activity-rail-right .workspace-activity-button[aria-expanded="true"],
-.workspace-activity-rail-right .workspace-activity-button[aria-pressed="true"] { box-shadow: inset -2px 0 #4fc3f7; }
-.workspace-activity-button:focus-visible { outline: 2px solid #4fc3f7; outline-offset: -2px; }
-
+/* Side panels (file manager, tools, inspector) are toggled from header buttons; no permanent rails. */
+:root { --workspace-panel-gap: 8px; }
 .file-explorer.file-manager-drawer-open {
-  top: calc(var(--workspace-header-height, 60px) + 8px); bottom: 8px;
-  left: calc(var(--workspace-activity-rail-width) + 8px);
-  width: min(320px, calc(100vw - var(--workspace-activity-rail-width) - 24px));
-  max-width: calc(100vw - var(--workspace-activity-rail-width) - 24px); border-radius: 12px;
+  top: calc(var(--workspace-header-height, 60px) + var(--workspace-panel-gap)); bottom: var(--workspace-panel-gap);
+  left: var(--workspace-panel-gap);
+  width: min(320px, calc(100vw - 16px)); max-width: calc(100vw - 16px); border-radius: 12px;
 }
 .toolbar-sidebar {
-  top: calc(var(--workspace-header-height, 60px) + 8px);
-  right: calc(var(--workspace-activity-rail-width) + 8px); bottom: 8px;
-  width: min(320px, calc(100vw - var(--workspace-activity-rail-width) - 24px));
-  max-width: calc(100vw - var(--workspace-activity-rail-width) - 24px); border-radius: 12px;
+  top: calc(var(--workspace-header-height, 60px) + var(--workspace-panel-gap));
+  right: var(--workspace-panel-gap); bottom: var(--workspace-panel-gap);
+  width: min(320px, calc(100vw - 16px)); max-width: calc(100vw - 16px); border-radius: 12px;
 }
-.workspace-activity-rail .toolbar-sidebar-open-button {
-  position: static !important; top: auto !important; right: auto !important;
-  z-index: auto !important; box-shadow: none !important;
-}
-#elementInspectorToggle {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; min-width: 36px; height: 38px; min-height: 38px;
-  padding: 7px; border: 0; border-radius: 6px; background: transparent;
-}
-#elementInspectorToggle:hover { background: #3a3a3a; }
-#elementInspectorPanel { right: calc(var(--workspace-activity-rail-width) + 8px); inset-inline-end: auto; bottom: 12px; }
-:root[data-theme="light"] .workspace-activity-rail { background: #f3f6fa; border-color: #c5d0dc; }
-:root[data-theme="light"] .workspace-activity-button { color: #718196; }
-:root[data-theme="light"] .workspace-activity-button:hover,
-:root[data-theme="light"] .workspace-activity-button:focus-visible { color: #172b40; background: #dce5ef; }
-:root[data-theme="light"] .workspace-activity-button.is-active,
-:root[data-theme="light"] .workspace-activity-button[aria-expanded="true"],
-:root[data-theme="light"] .workspace-activity-button[aria-pressed="true"] { color: #172b40; background: #dce5ef; }
+#elementInspectorPanel { right: var(--workspace-panel-gap); inset-inline-end: auto; bottom: 12px; }
 @media (max-width: 480px) {
-  :root { --workspace-activity-rail-width: 38px; }
-  .workspace-activity-rail { padding: 7px 3px; gap: 4px; }
-  .workspace-activity-button {
-    flex-basis: 34px; width: 32px; min-width: 32px; height: 34px; min-height: 34px; padding: 6px;
-  }
-  .workspace-activity-button svg { width: 19px; height: 19px; }
-  .file-explorer.file-manager-drawer-open {
-    top: calc(var(--workspace-header-height, 82px) + 6px); bottom: 6px;
-    left: calc(var(--workspace-activity-rail-width) + 5px);
-    width: min(82vw, 300px); max-width: calc(100vw - var(--workspace-activity-rail-width) - 12px);
-  }
-  .toolbar-sidebar {
-    top: calc(var(--workspace-header-height, 82px) + 6px);
-    right: calc(var(--workspace-activity-rail-width) + 5px); bottom: 6px;
-    width: min(82vw, 300px); max-width: calc(100vw - var(--workspace-activity-rail-width) - 12px);
-  }
-  #elementInspectorPanel {
-    right: calc(var(--workspace-activity-rail-width) + 5px); bottom: 8px;
-    width: calc(100vw - var(--workspace-activity-rail-width) - 13px); max-height: 58vh;
-  }
+  :root { --workspace-panel-gap: 5px; }
+  .file-explorer.file-manager-drawer-open,
+  .toolbar-sidebar { width: min(88vw, 320px); }
+  #elementInspectorPanel { bottom: 8px; width: calc(100vw - 10px); max-height: 58vh; }
 }
-@media (prefers-reduced-motion: reduce) { .workspace-activity-button { transition: none !important; } }

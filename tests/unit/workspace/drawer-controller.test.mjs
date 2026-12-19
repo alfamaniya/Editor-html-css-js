@@ -30,6 +30,7 @@ async function createDrawer() {
     const openButton = target(), closeButton = target(), panel = target(), backdrop = target(), body = target();
     const documentListeners = {};
     const document = {
+        listeners: documentListeners,
         body, activeElement: null,
         addEventListener(type, callback) { (documentListeners[type] ||= []).push(callback); },
         removeEventListener(type, callback) { documentListeners[type] = (documentListeners[type] || []).filter(fn => fn !== callback); },

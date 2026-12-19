@@ -68,8 +68,8 @@ test('combines built-in and custom items and persists both data sets', async () 
 
 test('returns empty custom and built-in state for malformed stored JSON', async () => {
     const { store } = await createStore(new Map([['quick', '{'], ['builtins', '{']]));
-    assert.deepEqual(store.readQuickInsertItems(), { html: [], css: [], js: [] });
+    assert.equal(JSON.stringify(store.readQuickInsertItems()), JSON.stringify({ html: [], css: [], js: [] }));
     const builtins = store.readBuiltinSettings();
     assert.deepEqual(builtins.html.deleted, []);
-    assert.deepEqual(builtins.html.overrides, {});
+    assert.equal(JSON.stringify(builtins.html.overrides), '{}');
 });

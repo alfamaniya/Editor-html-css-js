@@ -1,6 +1,6 @@
 # Workspace Menu and Side Panel Replacement Plan
 
-**Status:** Phase 2 — top header/menu replacement in progress  
+**Status:** Phase 4 — CSS ownership and legacy cleanup in progress  
 **Target branch:** `main`  
 **Created:** 2026-12-19  
 **Reference:** Conversation attachment `header (1).html`  
@@ -23,13 +23,14 @@ The reference is a visual/interaction prototype, not a feature specification. It
   - `#workspaceHeaderPreview`: 42px visual-only menu bar with File/Edit/Selection/View/Go/Run/Terminal/Help. Its menu items are spans with no actions.
   - `#workspaceHeader`: the existing functional header containing file-manager open, Undo/Redo, build metadata, search, Settings, Element Inspector, language, and toolbar-sidebar controls.
 - `src/features/workspace/header/` contains `header.html`, `header.css`, and `header.js`. The current JS controls only the visual preview menu; it does not connect menu entries to application features.
-- The current `.app-menu-bar` in `index.html` contains only build timestamp/version metadata. However, `script.js` still initializes `EditorAppMenu.create()` and defines a useful action map (new file, open files, save project, download, backup, undo/redo, find, clear actions, font size, HTML/CSS/JS tabs, preview refresh, tools, settings, help, libraries). There are no current `.app-menu-trigger` or `[data-menu-action]` elements in that bar, so this action map is not exposed through the visible UI.
+- `script.js` initializes `EditorAppMenu.create()` and provides the action map (new file, open files, save project, download, backup, undo/redo, find, clear actions, font size, HTML/CSS/JS tabs, preview refresh, tools, settings, help, libraries). The unified top menu now exposes the supported actions through native `<details>` groups and `[data-menu-action]` buttons; the controller closes open native dropdowns before dispatching actions.
 - The current left-side project/file experience is `#fileExplorer`, opened by `#fileManagerOpenButton`. It includes file creation, search, type filtering, ordering, project file tabs/list, and a link to libraries. `src/features/workspace/file-manager/file-manager-drawer.js` configures it with the shared drawer controller.
 - The current tools experience is `#toolbarSidebar`, opened by `#toolbarSidebarOpen`. It contains Download, Reset, Clear, Clear All, font size, Help, Word Tree, and Libraries actions. Its lifecycle is implemented separately in `src/features/workspace/toolbar/toolbar-sidebar.js`, including a separate backdrop, Escape handling, focus management, and coordination through `workspace-drawer-open`.
 - The Element Inspector is a separate `#elementInspectorPanel` complementary panel, not currently part of either drawer.
 - `src/features/workspace/drawers/drawer-controller.js` is a shared accessible drawer controller. It provides open/close state, backdrop handling, Escape dismissal, focus trapping, focus restoration, and mutual exclusion through `workspace-drawer-open`. The toolbar sidebar currently duplicates much of this lifecycle instead of using it.
 - `src/features/workspace/app-menu/app-menu-controller.js` is still referenced by `script.js` and has unit tests. Do not delete it before migrating its action map and updating/removing its tests.
 - `src/features/workspace/search/search-header.css` currently owns substantial existing header layout and visual rules, including current header, side controls, and old menu-bar styles. The preview-specific styles also exist in `header.css`; the two ownership areas must be consolidated carefully.
+- `src/features/workspace/side-panels/` now contains `side-panels.css` and `side-panels.js`. The left rail delegates to the existing file manager and search controls; the right rail delegates to the existing tools and inspector controls. Original feature controllers remain authoritative.
 - `scripts/build-test-editor.mjs` has an explicit asset manifest. Any new CSS/JS source must be registered in the same order as its references in `index.html`.
 - Classic scripts/IIFEs and current initialization order remain in force. No bundler/runtime dependency is to be added.
 - The standalone single-file build and all existing functional controls must remain operational.
@@ -74,7 +75,7 @@ The reference is a visual/interaction prototype, not a feature specification. It
 | Menu actions | Existing feature controllers / explicit action adapters | Invoke real project capabilities; no duplicate business logic |
 | Side-panel shared lifecycle | `src/features/workspace/drawers/drawer-controller.js` | Accessibility, focus, backdrop, mutual exclusion |
 | Left/right panel presentation | Dedicated workspace panel modules/styles, selected after inventory | Activity rails, panel switching, expand/collapse, responsive layout |
-| Legacy app-menu | `src/features/workspace/app-menu/app-menu-controller.js` | Retain until its action map is migrated and tests are updated |
+| Menu action dispatcher | `src/features/workspace/app-menu/app-menu-controller.js` | Dispatch supported `data-menu-action` items to existing feature actions and close native dropdowns |
 | Search/header legacy styles | `src/features/workspace/search/search-header.css` | Search-specific styling only after safe extraction |
 
 ## 5. Implementation phases

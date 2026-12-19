@@ -1996,3 +1996,14 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 - commit: `a6ac68533ba8255077e1bc5e3ee0efddc83b2036`؛ CI شامل ۱۱۴ تست موفق، syntax/whitespace، ساخت و اعتبارسنجی HTML تک‌فایلی و انتشار موفق GitHub Pages است. خروجی ۱٬۱۱۲٬۰۴۳ بایت با ۷۰ asset جاسازی‌شده دارد.
 
 **وضعیت P3:** انتقال امن IntelliSense، Word Tree، Toast، Color Picker و Design Tokens انجام شده است. Libraries، In-app Guide، بخشی از File Manager/Search و قواعد مشترک Workspace هنوز نیازمند بررسی rule-by-rule و انتقال همراه با overrideهایشان هستند. آزمون بصری دستی در هر دو پوسته و موبایل همچنان باز است.
+
+
+## ۲۵.۲۲. پیشرفت P3 — جداسازی Help و Libraries CSS — ۱۹ دسامبر ۲۰۲۶
+
+- بلوک راهنمای درون‌برنامه از `style.css` به `src/features/help/help.css` منتقل شده است؛ قواعد واکنش‌گرایی و جهت فارسی حفظ شده‌اند و overrideهای سطح مشترک radius در stylesheet قابلیت دوباره تثبیت شده‌اند.
+- بلوک پنل کتابخانه‌ها و کنترل‌های جست‌وجو/فیلتر به `src/features/libraries/library-manager.css` منتقل شده است؛ overrideهای پوستهٔ روشن و geometry مؤثر نیز در همان فایل حفظ شده‌اند.
+- هر دو stylesheet در `index.html` و manifest build ثبت شده‌اند.
+- حجم `style.css` اکنون ۴۵٬۹۰۸ بایت است؛ نسبت به baseline اولیهٔ ۷۵٬۶۸۲ بایت، ۲۹٬۷۷۴ بایت (حدود ۳۹٫۳٪) کاهش یافته است.
+- commit: `c6310ab612fc8cc3bcd867a13856af5b25364270`؛ CI شامل ۱۱۴ تست موفق، syntax/whitespace، ساخت و اعتبارسنجی HTML تک‌فایلی و انتشار موفق GitHub Pages است. خروجی ۱٬۱۱۲٬۶۳۵ بایت با ۷۲ asset جاسازی‌شده دارد.
+
+**باقی‌ماندهٔ P3:** قواعد پایه و overrideهای File Manager، Search Header، Workspace layout، density/theme و modalهای مشترک هنوز باید با حفظ ترتیب cascade بررسی شوند. آزمون بصری دستی پوستهٔ تاریک/روشن و موبایل برای تمام انتقال‌های P3 باز است.

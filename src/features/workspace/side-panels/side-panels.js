@@ -15,7 +15,8 @@
     let destroyed = false;
     function setActive(button, active, attribute) {
       button.classList.toggle('is-active', Boolean(active));
-      button.setAttribute(attribute, String(Boolean(active)));
+      const value = String(Boolean(active));
+      if (button.getAttribute(attribute) !== value) button.setAttribute(attribute, value);
     }
     function sync() {
       if (destroyed) return;
@@ -30,6 +31,16 @@
     searchRail.addEventListener('click', onSearchClick);
     document.addEventListener('click', sync);
     document.addEventListener('keydown', sync);
+    const observer = typeof global.MutationObserver === 'function'
+      ? new global.MutationObserver(sync)
+      : null;
+    if (observer) {
+      observer.observe(explorer, { attributes: true, attributeFilter: ['aria-expanded'] });
+      observer.observe(searchPanel, { attributes: true, attributeFilter: ['hidden'] });
+      observer.observe(tools, { attributes: true, attributeFilter: ['aria-expanded'] });
+      observer.observe(inspector, { attributes: true, attributeFilter: ['aria-pressed'] });
+      observer.observe(inspectorPanel, { attributes: true, attributeFilter: ['hidden'] });
+    }
     sync();
     return Object.freeze({
       sync: sync,
@@ -39,6 +50,7 @@
         searchRail.removeEventListener('click', onSearchClick);
         document.removeEventListener('click', sync);
         document.removeEventListener('keydown', sync);
+        if (observer) observer.disconnect();
       }
     });
   }

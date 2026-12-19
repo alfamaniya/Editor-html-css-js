@@ -116,7 +116,7 @@ The reference is a visual/interaction prototype, not a feature specification. It
 
 ### Phase 3 — Implement the coordinated left and right workspace panels
 
-**Current implementation slice:** Permanent left/right activity rails wrap the existing file-manager, search, tools, and inspector controls. The original feature controllers remain authoritative; the rails only delegate and reflect their state. The Inspector now closes conflicting drawers and is itself closed when another workspace drawer opens. A dedicated unit test covers rail delegation, state synchronization, and listener cleanup.
+**Current implementation slice:** Permanent left/right activity rails wrap the existing file-manager, search, tools, and inspector controls. The original feature controllers remain authoritative; the rails only delegate and reflect their state. A MutationObserver also reflects panel visibility changes originating from the preview iframe. The Inspector now closes conflicting drawers and is itself closed when another workspace drawer opens. A dedicated unit test covers rail delegation, state synchronization, and listener cleanup.
 
 - Use the supplied activity-rail/panel pattern as the visual model.
 - Reuse `EditorDrawerController` behavior where it fits; extend the shared controller only when the extension remains generic and backward-compatible.

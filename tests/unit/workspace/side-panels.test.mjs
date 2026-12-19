@@ -33,9 +33,16 @@ async function setup() {
         removeEventListener(type, fn) { listeners[type] = (listeners[type] || []).filter(item => item !== fn); },
         dispatch(type, event = {}) { (listeners[type] || []).forEach(fn => fn(event)); }
     };
-    const window = { document };
+    const observers = [];
+    class MockMutationObserver {
+        constructor(callback) { this.callback = callback; this.disconnected = false; observers.push(this); }
+        observe() {}
+        disconnect() { this.disconnected = true; }
+        trigger() { this.callback([]); }
+    }
+    const window = { document, MutationObserver: MockMutationObserver };
     vm.runInNewContext(await readFile(new URL('../../../src/features/workspace/side-panels/side-panels.js', import.meta.url), 'utf8'), vm.createContext({ window }));
-    return { window, document, listeners, explorer, searchRail, searchToggle, searchPanel, tools, inspector, inspectorPanel };
+    return { window, document, listeners, observers, explorer, searchRail, searchToggle, searchPanel, tools, inspector, inspectorPanel };
 }
 test('activity rail search delegates to the existing search control', async () => {
     const ui = await setup();
@@ -57,4 +64,16 @@ test('activity rails mirror panel state and clean up listeners', async () => {
     controller.destroy();
     assert.equal((ui.listeners.click || []).length, 0);
     assert.equal((ui.listeners.keydown || []).length, 0);
+});
+
+test('reflects inspector panel visibility changes originating inside the preview iframe', async () => {
+    const ui = await setup();
+    const controller = ui.window.EditorWorkspaceSidePanels.create({ document: ui.document });
+    ui.inspector.setAttribute('aria-pressed', 'false');
+    ui.inspectorPanel.hidden = false;
+    ui.observers[0].trigger();
+    assert.equal(ui.inspector.classList.contains('is-active'), true);
+    assert.equal(ui.inspector.getAttribute('aria-pressed'), 'false');
+    controller.destroy();
+    assert.equal(ui.observers[0].disconnected, true);
 });

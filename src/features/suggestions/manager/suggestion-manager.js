@@ -461,9 +461,8 @@
     }
     function saveChanges() {
         try {
-            var snapshot = getSnapshot();
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, data: snapshot, customBanks: readCustomBanks(), categoryLabels: categoryLabels }));
-            baseline = getBaseline(); dirty = false;
+            baseline = store.save();
+            dirty = false;
             var save = modal && modal.querySelector('#smSave');
             if (save) save.disabled = true;
             setStatus('تغییرات با موفقیت ذخیره شد؛ پیشنهادهای فعال در همین ویرایشگر به‌روزرسانی شدند.');
@@ -482,11 +481,7 @@
         if (dirty && !window.confirm('تغییراتی دارید که هنوز ذخیره نشده‌اند. بدون ذخیره خارج می‌شوید؟')) return;
         if (dirty) {
             try {
-                var saved = JSON.parse(baseline);
-                applySnapshot(saved.data || {});
-                customBanks = Array.isArray(saved.customBanks) ? clone(saved.customBanks) : [];
-                categoryLabels = saved.categoryLabels && typeof saved.categoryLabels === 'object' ? clone(saved.categoryLabels) : {};
-                syncCustomBanks();
+                baseline = store.restoreBaseline(baseline);
             } catch (error) { setStatus('بازگردانی تغییرات ناموفق بود؛ پنجره باز می‌ماند.', true); return; }
             dirty = false;
             var save = modal.querySelector('#smSave'); if (save) save.disabled = true;

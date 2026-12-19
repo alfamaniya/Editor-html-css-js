@@ -20,7 +20,8 @@ async function createStore({ data, saved = null } = {}) {
         getCustomBanks: () => customBanks, setCustomBanks: value => { customBanks = value; },
         getCategoryLabels: () => categoryLabels, setCategoryLabels: value => { categoryLabels = value; }
     });
-    return { store, storage, getBanks: () => customBanks, getLabels: () => categoryLabels };
+    return { store, storage, getBanks: () => customBanks, getLabels: () => categoryLabels,
+        setBanks: value => { customBanks = value; }, setLabels: value => { categoryLabels = value; } };
 }
 
 test('loads saved banks and synchronizes active custom words into live suggestion data', async () => {
@@ -77,4 +78,21 @@ test('normalizes missing and duplicate custom bank and word identifiers', async 
     assert.notEqual(banks[0].id, banks[1].id);
     assert.notEqual(banks[0].words[0].id, banks[0].words[1].id);
     assert.ok(banks[1].words[0].id);
+});
+
+
+test('persists and restores the complete manager baseline', async () => {
+    const data = { htmlTags: [{ label: 'original' }], cssProperties: [], jsWords: [] };
+    const { store, getBanks, getLabels, setBanks, setLabels } = await createStore({ data });
+    setBanks([{ id: 'bank-1', lang: 'html', name: 'Original bank', words: [] }]);
+    setLabels({ htmlTags: 'Original label' });
+    const baseline = store.save();
+    data.htmlTags.push({ label: 'temporary' });
+    setBanks([]);
+    setLabels({});
+    store.restoreBaseline(baseline);
+    assert.equal(data.htmlTags.length, 1);
+    assert.equal(data.htmlTags[0].label, 'original');
+    assert.equal(getBanks()[0].name, 'Original bank');
+    assert.equal(getLabels().htmlTags, 'Original label');
 });

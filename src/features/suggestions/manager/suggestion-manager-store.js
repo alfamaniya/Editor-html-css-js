@@ -78,6 +78,24 @@
                 return getBaseline();
             }
         
+            function save() {
+                storage.setItem(storageKey, JSON.stringify({
+                    version: 1,
+                    data: getSnapshot(),
+                    customBanks: getCustomBanks(),
+                    categoryLabels: getCategoryLabels()
+                }));
+                return getBaseline();
+            }
+            function restoreBaseline(value) {
+                var saved = typeof value === 'string' ? JSON.parse(value) : value;
+                if (!saved || typeof saved !== 'object') throw new Error('نقطهٔ بازگشت بانک پیشنهادها معتبر نیست.');
+                applySnapshot(saved.data || {});
+                setCustomBanks(Array.isArray(saved.customBanks) ? clone(saved.customBanks) : []);
+                setCategoryLabels(saved.categoryLabels && typeof saved.categoryLabels === 'object' ? clone(saved.categoryLabels) : {});
+                syncCustomBanks();
+                return getBaseline();
+            }
             function arraysFor(lang) {
                 var result = [];
                 Object.keys(data).forEach(function (key) {
@@ -207,7 +225,8 @@
         return Object.freeze({
             clone: clone, languageForKey: languageForKey,
             getSnapshot: getSnapshot, applySnapshot: applySnapshot, getBaseline: getBaseline,
-            loadSaved: loadSaved, arraysFor: arraysFor, listForKey: listForKey, setList: setList,
+            loadSaved: loadSaved, save: save, restoreBaseline: restoreBaseline,
+            arraysFor: arraysFor, listForKey: listForKey, setList: setList,
             makeUniqueId: makeUniqueId, normalizeCustomIds: normalizeCustomIds,
             categoryKeyExists: categoryKeyExists, defaultTarget: defaultTarget,
             isReservedTargetKey: isReservedTargetKey, isSafeBankTarget: isSafeBankTarget,

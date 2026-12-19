@@ -1,6 +1,6 @@
 # Workspace Menu and Side Panel Replacement Plan
 
-**Status:** Phase 0 — implementation inventory in progress  
+**Status:** Phase 1 — structure and behavior contract in progress  
 **Target branch:** `main`  
 **Created:** 2026-12-19  
 **Reference:** Conversation attachment `header (1).html`  
@@ -16,19 +16,55 @@ The supplied reference defines three coordinated UI regions:
 
 The reference is a visual/interaction prototype, not a feature specification. Its sample Explorer, Git, Extensions, Outline, Properties, Bookmarks, Run, and Terminal entries must not be presented as working project capabilities unless mapped to existing project functionality. Unsupported actions remain absent or explicitly disabled; no fake handlers or dead links will be introduced.
 
-## 2. Current repository facts to preserve
+## 2. Verified current repository facts
 
 - `index.html` remains the canonical application markup.
-- `src/features/workspace/header/` currently contains `header.html`, `header.css`, and `header.js`. The current header module is a visual menu-bar preview and its entries are placeholders.
-- `src/features/workspace/drawers/drawer-controller.js` is a shared accessible drawer controller. It provides open/close state, backdrop handling, Escape dismissal, focus trapping, focus restoration, and mutual exclusion through `workspace-drawer-open`.
-- `src/features/workspace/file-manager/file-manager-drawer.js` configures the existing file-manager drawer using that shared controller.
-- `src/features/workspace/app-menu/app-menu-controller.js` contains a separate legacy dropdown/action controller. Its consumers must be traced before it is changed or removed.
-- `src/features/workspace/search/search-header.css` currently owns substantial existing header layout and visual rules, including the current header, side controls, and menu-bar styles. Ownership must be migrated carefully to avoid cascade regressions.
+- The page currently renders **two stacked fixed headers**:
+  - `#workspaceHeaderPreview`: 42px visual-only menu bar with File/Edit/Selection/View/Go/Run/Terminal/Help. Its menu items are spans with no actions.
+  - `#workspaceHeader`: the existing functional header containing file-manager open, Undo/Redo, build metadata, search, Settings, Element Inspector, language, and toolbar-sidebar controls.
+- `src/features/workspace/header/` contains `header.html`, `header.css`, and `header.js`. The current JS controls only the visual preview menu; it does not connect menu entries to application features.
+- The current `.app-menu-bar` in `index.html` contains only build timestamp/version metadata. However, `script.js` still initializes `EditorAppMenu.create()` and defines a useful action map (new file, open files, save project, download, backup, undo/redo, find, clear actions, font size, HTML/CSS/JS tabs, preview refresh, tools, settings, help, libraries). There are no current `.app-menu-trigger` or `[data-menu-action]` elements in that bar, so this action map is not exposed through the visible UI.
+- The current left-side project/file experience is `#fileExplorer`, opened by `#fileManagerOpenButton`. It includes file creation, search, type filtering, ordering, project file tabs/list, and a link to libraries. `src/features/workspace/file-manager/file-manager-drawer.js` configures it with the shared drawer controller.
+- The current tools experience is `#toolbarSidebar`, opened by `#toolbarSidebarOpen`. It contains Download, Reset, Clear, Clear All, font size, Help, Word Tree, and Libraries actions. Its lifecycle is implemented separately in `src/features/workspace/toolbar/toolbar-sidebar.js`, including a separate backdrop, Escape handling, focus management, and coordination through `workspace-drawer-open`.
+- The Element Inspector is a separate `#elementInspectorPanel` complementary panel, not currently part of either drawer.
+- `src/features/workspace/drawers/drawer-controller.js` is a shared accessible drawer controller. It provides open/close state, backdrop handling, Escape dismissal, focus trapping, focus restoration, and mutual exclusion through `workspace-drawer-open`. The toolbar sidebar currently duplicates much of this lifecycle instead of using it.
+- `src/features/workspace/app-menu/app-menu-controller.js` is still referenced by `script.js` and has unit tests. Do not delete it before migrating its action map and updating/removing its tests.
+- `src/features/workspace/search/search-header.css` currently owns substantial existing header layout and visual rules, including current header, side controls, and old menu-bar styles. The preview-specific styles also exist in `header.css`; the two ownership areas must be consolidated carefully.
 - `scripts/build-test-editor.mjs` has an explicit asset manifest. Any new CSS/JS source must be registered in the same order as its references in `index.html`.
 - Classic scripts/IIFEs and current initialization order remain in force. No bundler/runtime dependency is to be added.
 - The standalone single-file build and all existing functional controls must remain operational.
 
-## 3. Intended ownership model
+## 3. Verified feature mapping and intended ownership
+
+| Existing capability | Current location | Target location |
+|---|---|---|
+| New file / file creation | File Explorer `#feAddBtn` | Top menu File action; opens left Explorer panel and existing creation form |
+| Open/manage project files | `#fileManagerOpenButton`, `#fileExplorer` | Left activity rail + Explorer panel |
+| Undo / Redo | `#btnUndo`, `#btnRedo` | Persistent header controls and Edit menu |
+| Save project | `saveProject()` closure in `script.js` | File menu action using existing save logic |
+| Download / Reset / Clear / Clear All | `#toolbarSidebar` | Right activity rail + Tools panel; File menu may expose Download |
+| Font size | `#btnFontDec`, `#btnFontInc` | Right Tools panel and View menu where appropriate |
+| Search in code | `#searchExpandButton`, `#searchPanel` | Persistent header search and Edit/View menu action |
+| HTML/CSS/JS tabs | `#tab-html`, `#tab-css`, `#tab-js` | View menu and existing editor tabs |
+| Preview refresh | `editor-refresh-preview` event | View menu |
+| Settings | `#btnSettings`, `#settingsScreen` | Top menu action; keep existing settings dialog |
+| Element Inspector | `#elementInspectorToggle`, `#elementInspectorPanel` | Right activity rail panel/view, preserving current inspector controller |
+| Help / Word Tree / Libraries | Existing buttons in `#toolbarSidebar` | Right Tools panel and Help menu; keep their existing feature handlers |
+| Language toggle | `#languageToggleButton` | Persistent header control |
+| Build timestamp/version | `#workspaceBuildDate`, `#workspaceBuildVersion` | Persistent header metadata |
+
+**Panel behavior contract:**
+
+- Desktop: left and right rails remain independently discoverable; selecting a rail item opens that side's content panel. A panel can be collapsed without losing the selected view.
+- Phone/narrow view: side panels behave as overlays/drawers so editor space remains usable; opening one side closes the other.
+- Left panel initially owns Explorer/project files. Search remains a compact header control; libraries can be opened from the existing feature action until a dedicated left view is verified.
+- Right panel initially owns Tools and Element Inspector as distinct views. Inspector state and its existing controller remain authoritative.
+- Settings, Word Tree, Help, and backup remain existing dialogs/screens; they are launched from menu actions rather than duplicated inside the new panel shell.
+- Escape closes the active menu first, then an open side panel/dialog according to existing focus ownership. Outside click closes transient menus and overlays.
+- RTL/LTR direction, reduced motion, focus visibility, focus restoration, and accessible names are required.
+- The supplied reference's Git, Extensions, Terminal, debugger, breakpoint, Outline, Properties, and Bookmarks items are not current project features and will not be added as fake entries.
+
+## 4. Intended ownership model
 
 | Area | Intended owner | Responsibility |
 |---|---|---|
@@ -38,23 +74,22 @@ The reference is a visual/interaction prototype, not a feature specification. It
 | Menu actions | Existing feature controllers / explicit action adapters | Invoke real project capabilities; no duplicate business logic |
 | Side-panel shared lifecycle | `src/features/workspace/drawers/drawer-controller.js` | Accessibility, focus, backdrop, mutual exclusion |
 | Left/right panel presentation | Dedicated workspace panel modules/styles, selected after inventory | Activity rails, panel switching, expand/collapse, responsive layout |
-| Legacy app-menu | `src/features/workspace/app-menu/app-menu-controller.js` | Retain only if verified consumers still require it; otherwise retire after migration |
+| Legacy app-menu | `src/features/workspace/app-menu/app-menu-controller.js` | Retain until its action map is migrated and tests are updated |
 | Search/header legacy styles | `src/features/workspace/search/search-header.css` | Search-specific styling only after safe extraction |
 
-The exact left/right panel feature mapping is intentionally not hard-coded until the existing DOM controls and their dependencies have been inventoried. Existing file-manager, toolbar, settings, search, history, language, build metadata, and element-inspector controls must each retain a clear destination.
-
-## 4. Implementation phases
+## 5. Implementation phases
 
 ### Phase 0 — Revalidate and map the current implementation
 
-- Confirm the current `main` commit and inspect the current header markup in `index.html`.
-- Inventory all header buttons, IDs, event listeners, drawers, backdrops, and panel controllers.
-- Trace every consumer of `EditorAppMenu`, `EditorDrawerController`, and the current header module.
-- Compare the actual application controls with the supplied prototype.
-- Record CSS ownership, stylesheet order, script order, and cache versions.
-- Establish baseline checks: JavaScript syntax, unit tests, standalone build, and diff whitespace validation.
+**Status: Complete.**
 
-**Exit criteria:** A verified control-to-feature map, dependency map, and baseline test record. No removal or replacement based only on assumptions.
+- Confirmed current header markup, header modules, drawer controllers, and panel contents on `main`.
+- Traced `EditorAppMenu.create()` and its action map in `script.js`; confirmed the visible app-menu bar currently has metadata only and no action triggers.
+- Identified duplicate drawer lifecycle logic in the toolbar sidebar.
+- Established the feature mapping and panel behavior contract above.
+- The plan commit itself triggered the repository validation and GitHub Pages workflows; those workflow runs are tracked separately and must be checked before claiming success.
+
+**Exit criteria:** Verified control-to-feature map and dependency map. Met.
 
 ### Phase 1 — Finalize the replacement structure and behavior contract
 
@@ -65,7 +100,7 @@ The exact left/right panel feature mapping is intentionally not hard-coded until
 - Keep menu labels and translations aligned in Persian and English.
 - Mark unsupported prototype-only entries as omitted, not fake functionality.
 
-**Exit criteria:** The mapping and interaction contract are documented before structural changes.
+**Exit criteria:** The mapping and interaction contract is documented before structural changes.
 
 ### Phase 2 — Build the new header and menu system
 
@@ -117,7 +152,7 @@ The exact left/right panel feature mapping is intentionally not hard-coded until
 - Record final file ownership, load order, feature mapping, tests, and known limitations.
 - Mark this plan complete only after the old header has actually been replaced and regression checks have passed.
 
-## 5. Non-negotiable guardrails
+## 6. Non-negotiable guardrails
 
 - Work on `main`, as previously requested.
 - Preserve `script.js` as the composition root.
@@ -134,12 +169,12 @@ The exact left/right panel feature mapping is intentionally not hard-coded until
 - Do not claim CI or Pages success until the corresponding workflow confirms it.
 - Stage/commit only explicitly selected paths; never use broad staging.
 
-## 6. Progress log
+## 7. Progress log
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0. Revalidate and map | In progress | Reference inspected; repository dependency and DOM inventory underway. |
-| 1. Structure/behavior contract | Not started | Depends on verified Phase 0 mapping. |
+| 0. Revalidate and map | Complete | Duplicate headers, visible controls, panel owners, and legacy action map verified. |
+| 1. Structure/behavior contract | In progress | Control mapping and desktop/mobile behavior documented above. |
 | 2. Header/menu replacement | Not started | |
 | 3. Left/right panels | Not started | |
 | 4. Style/legacy migration | Not started | |

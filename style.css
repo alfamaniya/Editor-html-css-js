@@ -616,13 +616,6 @@ body { background-color: #0e1725; }
 .lib-empty,
 .help-card,
 .help-hero,
-.table-wrap,
-.demo-card,
-.intro-panel,
-.demo-form,
-.task-panel,
-.task-list li,
-.artwork,
 pre,
 details,
 .modal-box,
@@ -715,8 +708,7 @@ input {
 .fe-controls select,
 .fe-new-form input,
 .fe-new-form select { border-radius: 10px; }
-.help-card, .help-hero, .lib-preset, .lib-item, .lib-form,
-.demo-card, .intro-panel, .demo-form, .task-panel, .table-wrap { border-radius: 14px; }
+.help-card, .help-hero, .lib-preset, .lib-item, .lib-form { border-radius: 14px; }
 
 @media (max-width: 760px) {
     .page-symbol-header { border-radius: 0 0 12px 12px; }

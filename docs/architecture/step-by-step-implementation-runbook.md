@@ -1963,3 +1963,26 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 **محدودهٔ پذیرش:** بررسی ساخت و cascade خودکار موفق است؛ ظاهر IntelliSense، Word Tree، Toast و Color Picker در هر دو پوسته و اندازهٔ صفحه هنوز نیازمند smoke-test دستی است.
 
 **باقی‌ماندهٔ P3:** CSS کتابخانه‌ها، راهنمای درون‌برنامه، تنظیمات اجرایی و تعدادی قواعد مشترک Workspace هنوز در `style.css` هستند. به دلیل selectorهای چندقابلیتی و overrideهای تکراری، انتقال آن‌ها بدون نقشهٔ کامل cascade انجام نمی‌شود.
+
+
+## ۲۵.۲۰. نقشهٔ مالکیت CSS و ریسک cascade — ۱۹ دسامبر ۲۰۲۶
+
+### مالکیت‌های منتقل‌شده
+
+- IntelliSense: `src/features/suggestions/intellisense.css`
+- Word Tree: `src/features/word-tree/word-tree.css`
+- Color Picker: `src/features/editor/color-picker.css`
+- Toast: `src/shared/ui/toast.css`
+- Backup/Restore، Element Inspector، Quick Insert، Settings، Suggestion Manager، File Manager، Search Header و Toolbar Sidebar از قبل stylesheet اختصاصی دارند.
+
+### بخش‌های باقیمانده و علت توقف انتقال
+
+- Libraries: بلوک پایه در `style.css` با overrideهای مشترک و selectorهای چندقابلیتی در بخش rounded components و theme درهم‌تنیده است؛ انتقال کامل باید تمام overrideها را با حفظ ترتیب به `src/features/libraries/library-manager.css` منتقل کند.
+- In-app Guide: selectorهای `help-*` با modalها، library catalog و کنترل‌های مشترک در چند بلوک ترکیب شده‌اند؛ انتقال جزئی می‌تواند ترتیب cascade را تغییر دهد.
+- File Manager و Search Header: stylesheet اختصاصی موجود است، اما تعدادی قواعد پایه و واکنش‌گرایی هنوز در `style.css` مانده‌اند؛ باید duplicateها و ترتیب بارگذاری به‌صورت rule-by-rule تطبیق داده شوند.
+- Settings: stylesheet اختصاصی دارد؛ متغیرهای theme، density و layout که روی کل Workspace اثر می‌گذارند فعلاً در فایل اصلی می‌مانند.
+- Modal/Download dialog و قواعد پایهٔ Workspace: مالکیت مشترک هنوز باید از مالکیت قابلیت Export/Backup تفکیک شود.
+
+**قاعدهٔ انتقال:** صرفاً جابه‌جایی بلوک‌های متوالی مجاز نیست. هر rule و override آن باید با هم منتقل یا در فایل اصلی باقی بماند؛ selectorهای ترکیبی باید تفکیک شوند بدون اینکه specificity یا ترتیب مؤثر تغییر کند. هر دستهٔ منتقل‌شده باید پس از build در پوستهٔ تاریک/روشن و viewport موبایل بررسی شود.
+
+**وضعیت:** P3 در حال انجام است؛ چهار stylesheet مستقل منتقل شده‌اند و بخش‌های دارای cascade متقاطع عمداً تا تکمیل نقشهٔ دقیق دست‌نخورده مانده‌اند.

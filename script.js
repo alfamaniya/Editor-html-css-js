@@ -41,7 +41,6 @@
         let previewDelayMs = 600;
         let autocompleteEnabled = true;
         let settingsAutoSaveEnabled = true;
-        let currentSplitRatio = 60;
         let autoSaveTimer = null;
         let dirtyResetTimer = null;
         let project = null;

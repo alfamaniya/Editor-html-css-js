@@ -17,12 +17,14 @@
         let fontSize = Number(options.initialFontSize) || 15;
         let splitRatio = Number(options.initialSplitRatio) || 50;
 
-        function applyFontSize(persist, notify) {
+        function applyFontSize(persist, notify, syncEditor) {
             fontSize = Math.max(10, Math.min(30, fontSize));
             root.style.setProperty('--editor-font', fontSize + 'px');
             if (persist !== false && isAutoSaveEnabled()) storageSet(options.fontKey, fontSize);
-            const editor = getActiveEditor();
-            if (editor) editor.syncScroll();
+            if (syncEditor !== false) {
+                const editor = getActiveEditor();
+                if (editor) editor.syncScroll();
+            }
             if (notify !== false) dispatch('editor-font-size-change', fontSize);
             return fontSize;
         }
@@ -87,7 +89,10 @@
         divider.addEventListener('pointercancel', endDrag);
 
         const savedFont = parseInt(storageGet(options.fontKey), 10);
-        if (Number.isFinite(savedFont)) setFontSize(savedFont, false, false);
+        if (Number.isFinite(savedFont)) {
+            fontSize = savedFont;
+            applyFontSize(false, false, false);
+        }
         const savedSplit = parseFloat(storageGet(options.splitKey));
         if (Number.isFinite(savedSplit) && savedSplit >= 15 && savedSplit <= 85) applySplitRatio(savedSplit, false);
 

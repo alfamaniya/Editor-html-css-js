@@ -31,7 +31,9 @@ function init(){
     function setMode(next){
         enabled=Boolean(next);
         toggle.setAttribute('aria-pressed',String(enabled));
-        toggle.textContent=t(enabled?'Stop selecting':'Inspect element');
+        var toggleLabel=t(enabled?'Stop selecting':'Inspect element');
+        toggle.setAttribute('aria-label',toggleLabel);
+        toggle.title=toggleLabel;
         frame.contentWindow.postMessage({version:1,type:'inspector:mode',enabled:enabled},'*');
         if(enabled) status.textContent=t('Move over a Preview element, then select it.');
         else if(!selected) status.textContent=t('Inspector is inactive.');

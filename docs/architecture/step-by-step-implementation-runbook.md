@@ -2184,3 +2184,12 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 - selectorهای زندهٔ `.fe-title`، `.fe-toggle-btn`، `.fe-add-btn` و `.file-manager-close-button` در گروه‌های مشترک حفظ شدند؛ قاعدهٔ نمایش عنوان فایل‌منیجر در حالت drawer نیز باقی ماند.
 - نسخهٔ cache سه stylesheet تغییرکرده در `index.html` افزایش یافت.
 - CI و انتشار برای این commit باید بررسی شوند.
+
+
+## ۲۵.۴۱. حذف قواعد ظرف تاریخچهٔ منسوخ از Toolbar Sidebar — ۱۹ دسامبر ۲۰۲۶
+
+- سه selector مربوط به `.toolbar-sidebar-history`، دکمهٔ `.arrow-btn` درون آن و برچسب `.dirty` درون آن از `toolbar-sidebar.css` حذف شدند.
+- بررسی مستقیم `index.html`، `script.js` و `toolbar-sidebar.js` هیچ markup یا ساخت پویایی برای ظرف `.toolbar-sidebar-history` پیدا نکرد؛ جست‌وجوی مخزن نیز این کلاس را فقط در همین stylesheet نشان داد.
+- قواعد عمومی `.arrow-btn` و `.dirty` در فایل‌های مالک خود حفظ شدند؛ فقط overrideهای وابسته به ظرف منسوخ حذف شدند.
+- نسخهٔ cache فایل `toolbar-sidebar.css` در `index.html` به‌روزرسانی شد.
+- CI و انتشار برای این commit باید بررسی شوند.

@@ -211,9 +211,6 @@ body { padding-top: var(--workspace-header-height); font-family: var(--ui-font-f
   }
   .workspace-header-main .workspace-header-side-start { grid-column: 1 / -1; grid-row: 2; }
   .workspace-header-main .workspace-header-side-end { grid-column: 1 / -1; grid-row: 1; justify-self: end; }
-  .workspace-header-main .workspace-history-controls,
-  .workspace-header-main .element-inspector-toggle,
-  .workspace-header-main .toolbar-sidebar-open-button { display: none !important; }
   .workspace-header-main .workspace-header-side-start { gap: 3px; }
   .workspace-header-main .app-menu-bar { flex: 1 1 0; }
   .workspace-header-main .workspace-menu-dropdown > summary { min-height: 29px; padding-inline: 5px; font-size: 11px; }
@@ -346,3 +343,27 @@ body { padding-top: var(--workspace-header-height); font-family: var(--ui-font-f
   .workspace-header-main .workspace-history-controls { display: flex !important; }
   .workspace-header-main .header-dirty-badge { display: none; }
 }
+
+/* Panel toggle buttons (file manager on the start side, tools on the end side). */
+:root .workspace-header-main .header-panel-button {
+  position: static; flex: 0 0 var(--header-control-h); width: var(--header-control-h); min-width: var(--header-control-h);
+  height: var(--header-control-h); padding: 0; box-shadow: none;
+  border: 1px solid var(--blue-border); border-radius: var(--header-control-radius);
+  color: var(--blue-text); background: var(--blue-bg-3);
+}
+.workspace-header-main .header-panel-button svg {
+  display: block; width: 18px; height: 18px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+:root .workspace-header-main .header-panel-button:hover { background: var(--blue-bg-4); }
+:root .workspace-header-main .header-panel-button[aria-expanded="true"],
+:root .workspace-header-main .header-panel-button.is-active {
+  color: #fff; background: #1d4ed8; border-color: #2563eb;
+}
+.workspace-header-main .workspace-header-side-start > .header-panel-button { margin-inline-end: 2px; }
+:root[data-theme="light"] .workspace-header-main .header-panel-button { color: #29415b; background: #e5edf6; border-color: #afc2d6; }
+:root[data-theme="light"] .workspace-header-main .header-panel-button[aria-expanded="true"],
+:root[data-theme="light"] .workspace-header-main .header-panel-button.is-active { color: #fff; background: #1d4ed8; border-color: #2563eb; }
+
+/* Keep the header above the drawer backdrops so its panel buttons can also close the panels. */
+.workspace-header-main { z-index: 8400; }

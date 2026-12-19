@@ -1935,3 +1935,16 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 - commit: `a0168c4c364a1f8a1bc4387a9f510e1722ac93f8`؛ CI شامل ۱۰۹ تست موفق، syntax/whitespace، ساخت و اعتبارسنجی HTML تک‌فایلی و انتشار موفق GitHub Pages است. خروجی ۱٬۱۰۸٬۶۵۲ بایت با ۶۴ asset جاسازی‌شده دارد.
 
 **محدودهٔ پذیرش:** موتور ترجمه و آزمون خودکار پذیرفته شده‌اند؛ تغییر زبان فارسی/انگلیسی، ترجمهٔ متن‌های پویا، ویژگی‌های دسترس‌پذیری، جهت RTL/LTR و همگام‌سازی iframe باید روی نسخهٔ منتشرشده smoke-test شود. M7 از نظر دستی هنوز بسته نیست.
+
+
+## ۲۵.۱۸. پیشرفت عملیات M8 — Drawer و File Name Rules — ۱۹ دسامبر ۲۰۲۶
+
+- `src/features/workspace/drawers/drawer-controller.js`: رفتار عمومی باز/بسته‌کردن پنل، backdrop، وضعیت‌های ARIA، قفل فوکوس، Escape، هماهنگی بازشدن Drawerهای دیگر و پاک‌سازی listenerها را مستقل مدیریت می‌کند.
+- `src/features/workspace/file-manager/file-manager-drawer.js`: اکنون فقط عناصر و کلاس‌های اختصاصی File Manager را به DrawerController متصل می‌کند.
+- `src/shared/validation/file-name.js`: اعتبارسنجی خالص نام، طول مجاز، نویسه‌های ممنوع، تکراری‌بودن نام و تشخیص/هشدار پسوند را فراهم می‌کند؛ FileManagerController فایل‌های موجود را از طریق accessor تزریق می‌کند.
+- آزمون‌های مستقل برای DrawerController و FileNameRules اضافه شده‌اند؛ آزمون‌های قبلی FileManagerController نیز برای بارگذاری وابستگی جدید به‌روز شده‌اند.
+- commit: `f035915954c22cf93cf5fd9ee3e3f66fbb2c7123`؛ CI شامل ۱۱۴ تست موفق، بررسی syntax/whitespace، ساخت و اعتبارسنجی HTML تک‌فایلی و انتشار موفق GitHub Pages است. خروجی ۱٬۱۱۱٬۵۷۶ بایت با ۶۵ asset جاسازی‌شده دارد.
+
+**محدودهٔ پذیرش:** جداسازی فنی و آزمون خودکار پذیرفته شده‌اند؛ باز/بسته‌شدن File Manager، backdrop، Escape، گردش فوکوس و اعتبارسنجی نام فایل باید در نسخهٔ منتشرشده smoke-test شوند. M8 از نظر دستی هنوز بسته نیست.
+
+**وضعیت P2:** M1 تا M8 اکنون مرزهای کدی جدا و آزمون خودکار دارند؛ پذیرش دستی موارد باز در بخش‌های مربوط همچنان لازم است. پیش از P3، نتایج آزمون دستی و هر مورد deferred باید ثبت شوند.

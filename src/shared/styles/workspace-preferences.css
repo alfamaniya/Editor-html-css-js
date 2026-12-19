@@ -99,7 +99,6 @@
     box-shadow: 0 2px 9px rgb(30 54 80 / 8%);
 }
 :root[data-theme="light"] .toolbar button,
-:root[data-theme="light"] .arrow-btn,
 :root[data-theme="light"] .symbol-toolbar button,
 :root[data-theme="light"] .fe-toggle-btn,
 :root[data-theme="light"] .fe-add-btn,
@@ -110,7 +109,6 @@
     border-color: #afc2d6;
 }
 :root[data-theme="light"] .toolbar button:hover,
-:root[data-theme="light"] .arrow-btn:hover,
 :root[data-theme="light"] .symbol-toolbar button:hover,
 :root[data-theme="light"] .fe-add-btn:hover,
 :root[data-theme="light"] .fe-new-actions button:hover {

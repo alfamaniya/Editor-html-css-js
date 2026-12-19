@@ -2202,3 +2202,13 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 - مقدارهای مؤثر نهایی، متغیرهای Drawer مشترک، رفتار موبایل، پوستهٔ روشن و دسترس‌پذیری بدون تغییر حفظ شدند؛ تغییر صرفاً حذف declarationهای بی‌اثر در cascade بود.
 - نسخهٔ cache فایل `toolbar-sidebar.css` در `index.html` افزایش یافت.
 - CI و انتشار برای این commit باید بررسی شوند.
+
+
+## ۲۵.۴۳. حذف selector بلااستفادهٔ Arrow Button — ۱۹ دسامبر ۲۰۲۶
+
+- جست‌وجوی مخزن برای `.arrow-btn` هیچ markup یا ارجاع JavaScript پیدا نکرد؛ تمام نتایج اجرایی این نام به قواعد CSS محدود بودند و دکمه‌های Undo/Redo فعلی از کلاس `.header-history-button` استفاده می‌کنند.
+- قواعد پایه، hover، active و موقعیت‌های چپ/راست از `style.css` حذف شدند؛ overrideهای قدیمی File Manager و قواعد پوستهٔ روشن/hover از `file-manager.css` و `workspace-preferences.css` نیز حذف شدند.
+- کلاس `.dirty` عمداً حفظ شد؛ `index.html` هنوز از آن برای `#dirtyBadge` استفاده می‌کند و stylesheet پوستهٔ روشن نیز رنگ آن را تنظیم می‌کند.
+- شرح فایل File Manager در `feature-separation-inventory.md` به‌روز شد تا selector حذف‌شده را به‌عنوان قابلیت موجود معرفی نکند.
+- نسخهٔ cache هر سه stylesheet تغییرکرده در `index.html` افزایش یافت.
+- CI و انتشار برای این commit باید بررسی شوند.

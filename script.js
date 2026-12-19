@@ -19,6 +19,16 @@
         const libsPanel   = document.getElementById('libsPanel');
         const editors     = {};
 
+        const toastController = window.EditorToast.create({
+            element: document.getElementById('toast'),
+            document: document,
+            setTimeout: window.setTimeout.bind(window),
+            clearTimeout: window.clearTimeout.bind(window)
+        });
+        function showToast(messageText, type, actionLabel, onAction) {
+            return toastController.show(messageText, type, actionLabel, onAction);
+        }
+
         const STORAGE_KEY = 'html-editor-code-v2';
         const PROJECT_KEY = 'html-editor-project-v3';
         const PROJECT_RECOVERY_KEY = 'html-editor-project-v3-recovery';
@@ -984,13 +994,7 @@
         // ==========================================
         //  Toast / Font
         // ==========================================
-        const toastController = window.EditorToast.create({
-            element: document.getElementById('toast'),
-            document: document,
-            setTimeout: window.setTimeout.bind(window),
-            clearTimeout: window.clearTimeout.bind(window)
-        });
-        const showToast = toastController.show;
+
         let fontSize = parseInt(storageGet(FONT_KEY), 10) || 15;
         function applyFontSize(persist, notify) {
             fontSize = Math.max(10, Math.min(30, fontSize));

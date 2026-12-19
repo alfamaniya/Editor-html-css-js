@@ -980,31 +980,6 @@
             background: white;
         }
 
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(80px);
-            background: #27ae60;
-            color: white;
-            padding: 10px 24px;
-            border-radius: 25px;
-            font-size: 14px;
-            font-weight: bold;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            opacity: 0;
-            transition: all 0.3s;
-            pointer-events: none;
-            z-index: 9000;
-            max-width: 90vw;
-            direction: ltr;
-        }
-        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .toast-action { pointer-events: auto; margin-left: 12px; padding: 4px 9px; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; background: transparent; color: inherit; cursor: pointer; font: inherit; font-weight: 700; white-space: nowrap; }
-        .toast-action:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-        .toast.error { background: #e74c3c; }
-        .toast.info  { background: #3498db; }
-
         /* Lightweight download dialog: minimal effects for smoother mobile use. */
         .modal-overlay {
             position: fixed;
@@ -1313,7 +1288,6 @@ pre,
 details,
 .cp,
 .modal-box,
-.toast,
 .search-input,
 
 .cp-text,
@@ -1426,7 +1400,7 @@ input {
     .lib-catalog-controls input, .lib-catalog-controls select,
     .help-content, .help-actions button, .help-language-btn, .help-shortcuts span,
     .help-card details, .help-card summary, .help-card code, .help-card kbd,
-    .modal-actions, .modal-btn,  .toast-action,
+    .modal-actions, .modal-btn,
     .cp-row, .cp-swatch, .cp-text, .cp-fmt, .cp-actions button,
     .preview-pane, .editor-pane, .libs-panel, .help-panel,
     .fe-new-form input, .fe-new-form select, .fe-new-actions button
@@ -1446,9 +1420,7 @@ input {
 .editor-pane:has(.file-explorer:not(.is-collapsed)) .search-tools-row {
     margin-left: var(--file-explorer-width);
     width: calc(100% - var(--file-explorer-width));
-}
-.toast-action { pointer-events: auto; }
-#btnHelp { margin-left: 0; }
+}#btnHelp { margin-left: 0; }
 .file-explorer .fe-toggle-btn:focus-visible,
 .file-explorer .fe-add-btn:focus-visible,
 .file-explorer .fe-library-btn:focus-visible {

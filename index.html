@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="src/features/quick-insert/quick-insert.css?v=2026.12.13.1">
     <link rel="stylesheet" href="src/features/workspace/toolbar/toolbar-sidebar.css?v=2026.12.19.3">
     <link rel="stylesheet" href="src/features/workspace/file-manager/file-manager.css?v=2026.12.19.3">
-    <link rel="stylesheet" href="src/features/workspace/search/search-header.css?v=2026.12.19.9">
+    <link rel="stylesheet" href="src/features/workspace/search/search-header.css?v=2026.12.19.10">
     <link rel="stylesheet" href="src/features/workspace/search/editor-search.css?v=2026.12.19.2">
     <link rel="stylesheet" href="src/features/settings/settings.css?v=2026.12.13.1">
     <link rel="stylesheet" href="src/features/suggestions/manager/suggestion-manager.css?v=2026.12.13.1">
@@ -28,6 +28,54 @@
 <body>
     <header class="workspace-header" id="workspaceHeader" aria-label="جست‌وجو و ابزارهای اصلی">
         <div class="workspace-header-side workspace-header-side-start">
+            <nav class="workspace-main-menus" aria-label="Main application menus">
+            <details class="workspace-menu-dropdown">
+                <summary>File</summary>
+                <div class="workspace-menu-popup">
+                    <span>New Project</span><span>New File</span><span>Open Project</span><span>Open File</span><i></i>
+                    <span>Save</span><span>Save As</span><span>Download</span><span>Export Project</span>
+                </div>
+            </details>
+            <details class="workspace-menu-dropdown">
+                <summary>View</summary>
+                <div class="workspace-menu-popup">
+                    <span>Editor</span><span>Live Preview</span><span>Split View</span><span>Full Screen</span><i></i>
+                    <span>Zoom In</span><span>Zoom Out</span><span>Reset Zoom</span>
+                </div>
+            </details>
+            <details class="workspace-menu-dropdown">
+                <summary>Create</summary>
+                <div class="workspace-menu-popup">
+                    <span>New HTML File</span><span>New CSS File</span><span>New JavaScript File</span><i></i>
+                    <span>New Component</span><span>New Page</span><span>From Template</span>
+                </div>
+            </details>
+            <details class="workspace-menu-dropdown">
+                <summary>External Data</summary>
+                <div class="workspace-menu-popup">
+                    <span>Import JSON</span><span>Import CSV</span><span>Connect API</span><span>Data Sources</span><span>Sync Data</span>
+                </div>
+            </details>
+            <details class="workspace-menu-dropdown">
+                <summary>Database</summary>
+                <div class="workspace-menu-popup">
+                    <span>Connections</span><span>Tables</span><span>Query Builder</span><span>Schema Explorer</span><span>Backups</span>
+                </div>
+            </details>
+            <details class="workspace-menu-dropdown">
+                <summary>Tools</summary>
+                <div class="workspace-menu-popup">
+                    <span>Format Code</span><span>Find &amp; Replace</span><span>Color Picker</span><span>Element Inspector</span><span>Word Tree</span>
+                </div>
+            </details>
+            <details class="workspace-menu-dropdown">
+                <summary>Help</summary>
+                <div class="workspace-menu-popup">
+                    <span>User Guide</span><span>Keyboard Shortcuts</span><span>Documentation</span><span>About</span>
+                </div>
+            </details>
+        </nav>
+        
             <button type="button" class="file-manager-open-button workspace-menu-button" id="fileManagerOpenButton"
                     aria-controls="fileExplorer" aria-expanded="false" aria-label="باز کردن فایل‌منیجر" title="باز کردن فایل‌منیجر">
                 <span class="menu-glyph" aria-hidden="true"></span>

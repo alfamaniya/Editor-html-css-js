@@ -20,12 +20,13 @@ function button() {
 }
 async function setup() {
     const explorer = button(), searchRail = button(), searchToggle = button();
-    const searchPanel = { hidden: true }, tools = button(), inspector = button(), listeners = {};
+    const searchPanel = { hidden: true }, tools = button(), inspector = button(), inspectorPanel = { hidden: true }, listeners = {};
     const document = {
         readyState: 'loading',
         getElementById(id) {
             return ({ fileManagerOpenButton: explorer, searchExpandButton: searchToggle,
-                searchPanel, toolbarSidebarOpen: tools, elementInspectorToggle: inspector })[id] || null;
+                searchPanel, toolbarSidebarOpen: tools, elementInspectorToggle: inspector,
+                elementInspectorPanel: inspectorPanel })[id] || null;
         },
         querySelector(selector) { return selector === '[data-workspace-rail-action="search"]' ? searchRail : null; },
         addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
@@ -34,7 +35,7 @@ async function setup() {
     };
     const window = { document };
     vm.runInNewContext(await readFile(new URL('../../../src/features/workspace/side-panels/side-panels.js', import.meta.url), 'utf8'), vm.createContext({ window }));
-    return { window, document, listeners, explorer, searchRail, searchToggle, searchPanel, tools, inspector };
+    return { window, document, listeners, explorer, searchRail, searchToggle, searchPanel, tools, inspector, inspectorPanel };
 }
 test('activity rail search delegates to the existing search control', async () => {
     const ui = await setup();
@@ -48,9 +49,11 @@ test('activity rails mirror panel state and clean up listeners', async () => {
     ui.explorer.setAttribute('aria-expanded', 'true');
     ui.searchPanel.hidden = false;
     ui.tools.setAttribute('aria-expanded', 'true');
-    ui.inspector.setAttribute('aria-pressed', 'true');
+    ui.inspector.setAttribute('aria-pressed', 'false');
+    ui.inspectorPanel.hidden = false;
     ui.document.dispatch('click');
     for (const item of [ui.explorer, ui.searchRail, ui.tools, ui.inspector]) assert.equal(item.classList.contains('is-active'), true);
+    assert.equal(ui.inspector.getAttribute('aria-pressed'), 'false');
     controller.destroy();
     assert.equal((ui.listeners.click || []).length, 0);
     assert.equal((ui.listeners.keydown || []).length, 0);

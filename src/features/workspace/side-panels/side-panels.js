@@ -10,7 +10,8 @@
     const searchPanel = document.getElementById('searchPanel');
     const tools = document.getElementById('toolbarSidebarOpen');
     const inspector = document.getElementById('elementInspectorToggle');
-    if (!explorer || !searchRail || !searchToggle || !searchPanel || !tools || !inspector) return null;
+    const inspectorPanel = document.getElementById('elementInspectorPanel');
+    if (!explorer || !searchRail || !searchToggle || !searchPanel || !tools || !inspector || !inspectorPanel) return null;
     let destroyed = false;
     function setActive(button, active, attribute) {
       button.classList.toggle('is-active', Boolean(active));
@@ -21,7 +22,9 @@
       setActive(explorer, explorer.getAttribute('aria-expanded') === 'true', 'aria-expanded');
       setActive(searchRail, !searchPanel.hidden, 'aria-expanded');
       setActive(tools, tools.getAttribute('aria-expanded') === 'true', 'aria-expanded');
-      setActive(inspector, inspector.getAttribute('aria-pressed') === 'true', 'aria-pressed');
+      const inspectorMode = inspector.getAttribute('aria-pressed') === 'true';
+      inspector.classList.toggle('is-active', inspectorMode || !inspectorPanel.hidden);
+      inspector.setAttribute('aria-pressed', String(inspectorMode));
     }
     function onSearchClick() { searchToggle.click(); }
     searchRail.addEventListener('click', onSearchClick);

@@ -2158,3 +2158,12 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 - هر سه declaration و breakpoint حداکثر ۷۶۰ پیکسل بدون تغییر حفظ شدند؛ فقط محل نگهداری تغییر کرد. تنظیمات واکنش‌گرای `.lib-catalog-controls` و `.lib-catalog-count` در فایل کتابخانه‌ها باقی ماندند.
 - فایل راهنما از قبل پیش از فایل کتابخانه بارگذاری می‌شود؛ بعد از انتقال، هیچ قانون بعدیِ همان selectorها برای override آن‌ها وجود ندارد. نسخهٔ cache هر دو stylesheet افزایش یافت.
 - CI و انتشار برای commit این جابه‌جایی باید بررسی شوند.
+
+
+## ۲۵.۳۸. حذف استایل توضیحِ نمایش‌داده‌نشده در IntelliSense — ۱۹ دسامبر ۲۰۲۶
+
+- دو قاعدهٔ `.intellisense-description` و `.intellisense-item.selected .intellisense-description` از `intellisense.css` حذف شدند.
+- تطبیق مستقیم HTML و کدهای منبع نشان داد renderer در `intellisense-engine.js` فقط عنصر `.intellisense-label` را تولید می‌کند و هیچ عنصر توضیحی با کلاس `.intellisense-description` نمی‌سازد؛ مقدار description در داده‌ها وجود دارد اما در خروجی DOM نمایش داده نمی‌شود.
+- فقط دو قاعدهٔ مربوط به عنصر تولیدنشده حذف شد؛ قواعد آیتم، انتخاب، hover و پوستهٔ روشن باقی ماندند. نسخهٔ cache فایل افزایش یافت.
+- CSSهای پنجرهٔ مدیریت Quick Insert فعلاً دست‌نخورده ماندند؛ به‌دلیل ناسازگاری مشاهده‌شده میان markup و متغیرهای ارجاع‌شده در manager، ابتدا باید جریان خود قابلیت جداگانه بررسی شود و از حذف صرفاً ظاهری پرهیز شود.
+- CI و انتشار برای این commit باید بررسی شوند.

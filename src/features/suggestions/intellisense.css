@@ -41,8 +41,6 @@
             -webkit-user-select: none;
         }
         .intellisense-label { overflow: hidden; text-overflow: ellipsis; }
-        .intellisense-description { font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 12px; line-height: 1.4; opacity: .78; white-space: normal; }
-        .intellisense-item.selected .intellisense-description { opacity: .8; }
         .intellisense-item:hover { background: var(--blue-bg-3); color: #fff; }
         .intellisense-item.selected {
             background: linear-gradient(180deg, var(--blue-accent), #6fa7e8);

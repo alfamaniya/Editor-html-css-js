@@ -196,9 +196,6 @@
 .tab[data-tab="libs"].active { background: linear-gradient(180deg, #a8e6cf, #2ecc71); color: #172333; }
 .tab[data-tab="help"].active { background: linear-gradient(180deg, #a8e6cf, #2ecc71); color: #172333; }
 
-overflow: hidden;
-        }
-
         /* File Explorer */
         .file-explorer {
             width: var(--file-explorer-width);

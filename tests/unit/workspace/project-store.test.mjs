@@ -21,7 +21,7 @@ async function createStore(options = {}) {
             getItem: (key) => session.has(key) ? session.get(key) : null,
             removeItem: (key) => session.delete(key)
         },
-        defaults: { html: '<h1>Hello</h1>', css: 'body{}', js: 'run();' },
+        defaults: options.defaults || { html: '<h1>Hello</h1>', css: 'body{}', js: 'run();' },
         isUntouchedLegacyStarter: options.isUntouchedLegacyStarter || (() => false)
     });
     return { store, values, session };
@@ -135,6 +135,27 @@ test('upgrades only a recognized untouched starter and keeps a recovery copy', a
     assert.equal(JSON.parse(values.get('html-editor-project-v3')).files[0].content, '<h1>Hello</h1>');
 });
 
+test('upgrades an exact untouched minimal starter and preserves its recovery copy', async () => {
+    const defaults = { html: '<main>New demo</main>', css: 'main { display: grid; }', js: 'document.body.dataset.demo = "ready";' };
+    const original = { files: [
+        { id: 'h', name: 'index.html', type: 'html', content: '<h1>Hello, world!</h1>' },
+        { id: 'c', name: 'style.css', type: 'css', content: 'body { font-family: sans-serif; }' },
+        { id: 'j', name: 'script.js', type: 'js', content: 'console.log("Hello, world!");' }
+    ], activeFileId: 'h' };
+    const raw = JSON.stringify(original);
+    const { store, values } = await createStore({
+        storage: { 'html-editor-project-v3': raw },
+        defaults,
+        isUntouchedLegacyStarter: (files) => files.length === 3 &&
+            files.find((file) => file.type === 'html')?.content === original.files[0].content &&
+            files.find((file) => file.type === 'css')?.content === original.files[1].content &&
+            files.find((file) => file.type === 'js')?.content === original.files[2].content
+    });
+    const project = store.load();
+    assert.equal(project.files.map((file) => file.content).join('|'),
+        [defaults.html, defaults.css, defaults.js].join('|'));
+    assert.equal(values.get('html-editor-project-v3-recovery'), raw);
+});
 test('does not overwrite a recognized starter if its recovery copy cannot be saved', async () => {
     const raw = JSON.stringify({ files: [
         { id: 'h', name: 'index.html', type: 'html', content: 'starter-html' },

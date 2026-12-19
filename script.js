@@ -5,9 +5,79 @@
         //  ثابت‌ها
         // ==========================================
         const MAX_FILE_NAME_LENGTH = Number(window.EDITOR_FILE_NAME_MAX_LENGTH) || 40;
-        const DEFAULT_HTML = '<h1>Hello, world!</h1>';
-        const DEFAULT_CSS = 'body { font-family: sans-serif; }';
-        const DEFAULT_JS = 'console.log("Hello, world!");';
+        const DEFAULT_HTML = String.raw`<div class="demo-app" id="demoApp">
+<header class="site-header"><a class="brand" href="#home"><span class="brand-mark">A</span>aster<span class="brand-dot">.</span></a><button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" type="button">☰</button><nav class="site-nav" id="siteNav"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="theme-toggle" id="themeToggle" type="button"><span>☼</span><span>Light mode</span></button></header>
+<main id="home">
+<section class="hero"><div><p class="eyebrow">Independent digital studio · Est. 2024</p><h1>Make room<br>for <em>what’s next.</em></h1><p class="hero-copy">We turn thoughtful ideas into clear, memorable digital experiences. Strategy, design and technology — working as one.</p><div class="hero-actions"><a class="button" href="#work">Explore our work ↗</a><a class="text-link" href="#about">How we think →</a></div><p class="availability"><i></i> Available for select projects</p></div><div class="hero-art" role="img" aria-label="Abstract geometric artwork"><span class="sun"></span><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="art-caption">FIG. 01 — IDEAS IN MOTION</span></div></section>
+<section class="section" id="work"><div class="section-heading"><div><p class="eyebrow">A few good things</p><h2>Selected work<span>.</span></h2></div><p>Different challenges. One shared belief: the details make the difference.</p></div><div class="filters" role="group" aria-label="Filter projects"><button class="filter is-active" data-filter="all" aria-pressed="true">All work</button><button class="filter" data-filter="brand" aria-pressed="false">Brand</button><button class="filter" data-filter="digital" aria-pressed="false">Digital</button><button class="filter" data-filter="culture" aria-pressed="false">Culture</button></div><div class="projects"><article class="project" data-category="brand"><div class="visual visual-a"><b>AURA</b><span>Objects for<br>everyday rituals</span></div><h3>Aura Objects <small>Brand identity · 2025</small></h3></article><article class="project" data-category="digital"><div class="visual visual-b"><small>MORROW / 01</small><b>Better<br>by nature.</b><i>M</i></div><h3>Morrow Living <small>Digital experience · 2025</small></h3></article><article class="project" data-category="culture"><div class="visual visual-c"><b>COMMON<br>GROUND</b><span>A place to meet, make & share.</span></div><h3>Common Ground <small>Campaign · 2024</small></h3></article></div><p class="empty-state" id="emptyFilter" hidden>No projects in this category yet.</p></section>
+<section class="about" id="about"><div class="section about-inner"><p class="eyebrow">Small team, wide perspective</p><h2>Good work happens<br>when <em>everything connects.</em></h2><div class="about-bottom"><p>We bring curious people together to solve the right problem, find the simple idea and make it matter in the real world.</p><div><strong>12</strong><small>years of combined<br>creative practice</small></div><div><strong>28</strong><small>ideas brought<br>to life</small></div></div></div></section>
+<section class="contact section" id="contact"><div><p class="eyebrow">Have something in mind?</p><h2>Let’s make<br><em>it happen.</em></h2></div><form id="contactForm"><label for="emailInput">Leave your email and we’ll be in touch.</label><div class="input-row"><input id="emailInput" type="email" placeholder="you@example.com" required><button class="button" type="submit">Say hello ↗</button></div><p id="formFeedback" role="status"></p></form></section>
+</main><footer class="footer"><a class="brand" href="#home"><span class="brand-mark">A</span>aster<span class="brand-dot">.</span></a><span>Independent by nature. Connected by design.</span><span>© <b id="currentYear">2026</b> Aster Studio</span></footer><div class="toast" id="demoToast" role="status" aria-live="polite"></div></div>`;
+        const DEFAULT_CSS = String.raw`:root{--bg:#11140f;--surface:#1b2019;--ink:#f3f2e9;--muted:#a4aa9a;--line:#ffffff24;--lime:#d3f36b;--dark:#202718;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}.demo-app{min-height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;transition:.3s}.demo-app a{color:inherit;text-decoration:none}.demo-app button,.demo-app input{font:inherit}.site-header,.section,.footer{width:min(1160px,calc(100% - 56px));margin:auto}.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800;letter-spacing:-1.5px}.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--dark);font:700 20px var(--serif)}.brand-dot,.section-heading h2 span{color:var(--lime)}.site-nav{display:flex;gap:36px;color:var(--muted);font-size:13px}.site-nav a:hover,.text-link:hover{color:var(--lime)}.theme-toggle{border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:none;color:inherit;font-size:12px;cursor:pointer}.theme-toggle span:first-child{color:var(--lime);margin-right:7px}.nav-toggle{display:none}.hero{width:min(1160px,calc(100% - 56px));margin:auto;min-height:590px;padding:75px 0;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.eyebrow{margin:0 0 18px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:2px;text-transform:uppercase}.hero h1,.section-heading h2,.about h2,.contact h2{margin:0;font-size:clamp(48px,6.5vw,82px);line-height:.98;letter-spacing:-5px}.hero h1 em,.about h2 em,.contact h2 em{color:var(--lime);font:italic 400 1em var(--serif);letter-spacing:-4px}.hero-copy{max-width:430px;margin:26px 0;color:var(--muted);line-height:1.9}.hero-actions{display:flex;align-items:center;gap:24px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:0;border-radius:3px;background:var(--lime);color:var(--dark)!important;font-size:12px;font-weight:750;cursor:pointer;transition:transform .2s}.button:hover{transform:translateY(-2px)}.text-link{color:var(--muted)!important;font-size:12px}.availability{display:flex;align-items:center;gap:9px;margin-top:48px;color:var(--muted);font-size:11px}.availability i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #d3f36b20}.hero-art{position:relative;min-height:400px;overflow:hidden;background:linear-gradient(140deg,#dce8c8,#91a982 70%,#667e61)}.sun{position:absolute;top:15%;right:18%;width:145px;aspect-ratio:1;border-radius:50%;background:#edf3df;box-shadow:0 25px 70px #334a2a35}.orbit{position:absolute;top:50%;left:50%;width:340px;height:340px;border:1px solid #30452e99;border-radius:50%;transform:translate(-50%,-50%) rotate(28deg) scaleY(.55)}.orbit-b{width:460px;height:460px;transform:translate(-50%,-50%) rotate(-48deg) scaleY(.4)}.hero-art:after{content:"";position:absolute;left:18%;bottom:8%;width:150px;height:220px;border:1px solid #30452e;transform:rotate(25deg)}.art-caption{position:absolute;right:18px;bottom:16px;color:#30452e;font-size:9px;font-weight:800;letter-spacing:1px}.section{padding:90px 0 105px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px}.section-heading h2{font-size:58px}.section-heading>p{max-width:290px;margin:0 0 5px;color:var(--muted);font-size:13px}.filters{display:flex;gap:8px;margin:34px 0 22px}.filter{padding:8px 14px;border:1px solid var(--line);border-radius:30px;background:none;color:var(--muted);font-size:11px;cursor:pointer}.filter:hover,.filter.is-active{border-color:var(--lime);background:var(--lime);color:var(--dark)}.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project[hidden]{display:none}.visual{height:260px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}.visual-a{background:#d7b8a2;color:#3b2b21}.visual-a b{font:65px var(--serif);letter-spacing:-7px}.visual-a span{position:absolute;bottom:17px;left:18px;font-size:10px;text-transform:uppercase}.visual-b{align-items:flex-start;justify-content:flex-start;padding:20px;background:#b9cbb5;color:#2d402f}.visual-b small{font-size:9px;letter-spacing:1px}.visual-b b{position:absolute;top:76px;left:20px;font:48px/.9 var(--serif);letter-spacing:-3px}.visual-b i{position:absolute;right:25px;bottom:35px;display:grid;place-items:center;width:105px;height:105px;border:1px solid #526b50;border-radius:50%;font:65px var(--serif)}.visual-c{justify-content:flex-start;align-items:flex-start;padding:25px;background:#e4dc75;color:#37351c}.visual-c b{font-size:26px;line-height:.9;letter-spacing:-2px}.visual-c:after{content:"";position:absolute;right:35px;top:55px;width:150px;height:150px;border:1px solid #716b36;border-radius:50%;box-shadow:-42px 38px 0 -1px #e4dc75, -42px 38px 0 0 #716b36}.visual-c span{position:absolute;bottom:18px;left:25px;font-size:9px}.project h3{margin:13px 0 0;font-size:14px}.project h3 small{display:block;color:var(--muted);font-size:10px;font-weight:400}.empty-state{color:var(--muted);font-size:13px}.about{background:var(--surface)}.about-inner{padding-block:90px}.about h2{font-size:clamp(42px,5.8vw,72px)}.about-bottom{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:30px;align-items:end;margin-top:50px;padding-top:24px;border-top:1px solid var(--line)}.about-bottom>p{max-width:380px;margin:0;color:var(--muted);font-size:13px;line-height:1.9}.about-bottom div{display:flex;align-items:center;gap:12px}.about-bottom strong{color:var(--lime);font:42px var(--serif)}.about-bottom small{color:var(--muted);font-size:10px;line-height:1.5}.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;padding-block:100px}.contact h2{font-size:70px}.contact form label{display:block;margin-bottom:12px;color:var(--muted);font-size:12px}.input-row{display:flex;gap:8px}.input-row input{min-width:0;flex:1;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink);outline:none;font-size:12px}.input-row input:focus{border-color:var(--lime)}#formFeedback{min-height:20px;color:var(--lime);font-size:11px}.footer{min-height:85px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line)}.footer>span{color:var(--muted);font-size:10px}.footer .brand{font-size:18px}.toast{position:fixed;right:20px;bottom:20px;z-index:5;padding:12px 16px;border:1px solid var(--line);background:var(--surface);font-size:12px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}.toast.is-visible{opacity:1;transform:none}.demo-app.is-light{--bg:#f4f3ec;--surface:#e9e9df;--ink:#20231c;--muted:#687064;--line:#20231c25;--lime:#526d2d;--dark:#fff;color-scheme:light}@media(max-width:800px){.hero{gap:25px}.hero-art{min-height:330px}.visual{height:220px}.site-nav{gap:18px}.about-bottom{gap:15px}}@media(max-width:620px){.site-header,.section,.footer,.hero{width:calc(100% - 36px)}.site-header{height:70px}.nav-toggle{display:block;order:3;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;background:none;color:inherit}.site-nav{display:none;position:absolute;top:70px;left:18px;right:18px;z-index:4;flex-direction:column;gap:0;padding:8px 16px;background:var(--surface);border:1px solid var(--line)}.site-nav.is-open{display:flex}.site-nav a{padding:12px 0;border-bottom:1px solid var(--line)}.theme-toggle{margin-left:auto;margin-right:9px}.theme-toggle span:last-child{display:none}.hero{grid-template-columns:1fr;padding:55px 0;gap:30px}.hero h1{font-size:60px}.hero-art{min-height:300px}.section{padding:65px 0 75px}.section-heading{display:block}.section-heading h2{font-size:48px}.section-heading>p{margin-top:14px}.filters{flex-wrap:wrap}.projects{grid-template-columns:1fr;gap:25px}.visual{height:270px}.about-inner{padding-block:70px}.about h2{font-size:42px;letter-spacing:-2px}.about h2 em{letter-spacing:-2px}.about-bottom{grid-template-columns:1fr 1fr;gap:22px;margin-top:35px}.about-bottom>p{grid-column:1/-1}.contact{grid-template-columns:1fr;gap:28px;padding-block:75px}.contact h2{font-size:58px}.input-row{flex-direction:column}.input-row .button{width:100%}.footer{min-height:120px;flex-wrap:wrap;justify-content:space-between;padding-block:18px}.footer>span:nth-child(2){order:3;width:100%}}@media(prefers-reduced-motion:reduce){.demo-app *{scroll-behavior:auto!important;transition:none!important}}`;
+        const DEFAULT_JS = String.raw`(function () {
+  'use strict';
+  const app = document.getElementById('demoApp');
+  if (!app) return;
+  const nav = app.querySelector('#siteNav');
+  const navButton = app.querySelector('#navToggle');
+  const themeButton = app.querySelector('#themeToggle');
+  const filters = Array.from(app.querySelectorAll('[data-filter]'));
+  const cards = Array.from(app.querySelectorAll('[data-category]'));
+  const empty = app.querySelector('#emptyFilter');
+  const form = app.querySelector('#contactForm');
+  const email = app.querySelector('#emailInput');
+  const feedback = app.querySelector('#formFeedback');
+  const toast = app.querySelector('#demoToast');
+  let toastTimer;
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.classList.remove('is-visible'); }, 2400);
+  }
+  navButton.addEventListener('click', function () {
+    const open = nav.classList.toggle('is-open');
+    navButton.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+      nav.classList.remove('is-open');
+      navButton.setAttribute('aria-expanded', 'false');
+    }
+  });
+  themeButton.addEventListener('click', function () {
+    const light = app.classList.toggle('is-light');
+    themeButton.querySelector('span:last-child').textContent = light ? 'Dark mode' : 'Light mode';
+    themeButton.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    notify(light ? 'Light theme enabled' : 'Dark theme enabled');
+  });
+  filters.forEach(function (button) {
+    button.addEventListener('click', function () {
+      const selected = button.dataset.filter;
+      let count = 0;
+      filters.forEach(function (item) {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      cards.forEach(function (card) {
+        const visible = selected === 'all' || card.dataset.category === selected;
+        card.hidden = !visible;
+        if (visible) count += 1;
+      });
+      empty.hidden = count > 0;
+    });
+  });
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!email.checkValidity()) { email.reportValidity(); return; }
+    feedback.textContent = 'Thanks! We’ll be in touch at ' + email.value.trim() + '.';
+    form.reset();
+    notify('Thanks for saying hello!');
+  });
+  app.querySelector('#currentYear').textContent = String(new Date().getFullYear());
+}());`;
 
         const PRESETS = window.EditorLibraryPresets;
 
@@ -111,7 +181,12 @@
                 jsFile.content.includes('boxCount.textContent = grid.children.length + " boxes"');
             const oldTagGallery = htmlFile.content.includes('200 Interactive Tag Samples') ||
                 htmlFile.content.includes('id="tagGrid"');
-            return oldSingleCard || oldTenButtons || oldTwoHundredCodeCards || oldTagGallery;
+            const untouchedMinimalStarter =
+                htmlFile.content === '<h1>Hello, world!</h1>' &&
+                cssFile.content === 'body { font-family: sans-serif; }' &&
+                jsFile.content === 'console.log("Hello, world!");';
+            return oldSingleCard || oldTenButtons || oldTwoHundredCodeCards ||
+                oldTagGallery || untouchedMinimalStarter;
         }
 
         let projectSessionStorage = null;

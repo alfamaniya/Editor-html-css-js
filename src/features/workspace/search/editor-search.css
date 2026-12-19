@@ -44,3 +44,35 @@
     color: #293d53;
     border-color: #c6d4e2;
 }
+
+/* Search field and match counter shared by the workspace search panel. */
+.search-input {
+            flex: 1;
+            min-width: 0;
+            background: #1c2938;
+            color: var(--blue-text);
+            border: 1px solid var(--blue-border);
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            outline: none;
+            transition: all 0.15s;
+        }
+        .search-input:focus { border-color: var(--blue-accent); box-shadow: 0 0 8px var(--blue-shadow); }
+        .search-input::placeholder { color: #829bb5; font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 11px; }
+
+        .search-count {
+            font-size: 10px;
+            font-weight: bold;
+            color: var(--blue-text);
+            background: var(--blue-bg-3);
+            border: 1px solid var(--blue-border);
+            padding: 2px 8px;
+            border-radius: 12px;
+            min-width: 28px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            transition: all 0.2s;
+        }
+        .search-count.zero { opacity: 0.45; }

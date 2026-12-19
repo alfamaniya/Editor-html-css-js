@@ -233,36 +233,7 @@
             .search-bar button { padding: 4px 5px; }
         }
 
-        .search-input {
-            flex: 1;
-            min-width: 0;
-            background: #1c2938;
-            color: var(--blue-text);
-            border: 1px solid var(--blue-border);
-            border-radius: 4px;
-            padding: 6px 10px;
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            outline: none;
-            transition: all 0.15s;
-        }
-        .search-input:focus { border-color: var(--blue-accent); box-shadow: 0 0 8px var(--blue-shadow); }
-        .search-input::placeholder { color: #829bb5; font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 11px; }
 
-        .search-count {
-            font-size: 10px;
-            font-weight: bold;
-            color: var(--blue-text);
-            background: var(--blue-bg-3);
-            border: 1px solid var(--blue-border);
-            padding: 2px 8px;
-            border-radius: 12px;
-            min-width: 28px;
-            text-align: center;
-            font-family: 'Courier New', monospace;
-            transition: all 0.2s;
-        }
-        .search-count.zero { opacity: 0.45; }
 
         .search-bar button {
             background: var(--blue-bg-3);
@@ -1075,7 +1046,6 @@ input {
 :root[data-theme="light"] .fe-new-form input,
 :root[data-theme="light"] .fe-new-form select,
 :root[data-theme="light"] .fe-rename-input,
-:root[data-theme="light"] .search-input,
 :root[data-theme="light"] .search-tools-row input,
 :root[data-theme="light"] .search-tools-row select {
     background: #fff;
@@ -1117,6 +1087,12 @@ input {
 :root[data-theme="light"] .hl-doctype { color: #087b91; }
 :root[data-theme="light"] .hl-num { color: #7049b8; }
 
+
+:root[data-theme="light"] .search-input {
+    background: #fff;
+    color: #24384e;
+    border-color: #b9c9d9;
+}
 
 :root[data-theme="light"] .modal-box {
     background: #f8fbff;

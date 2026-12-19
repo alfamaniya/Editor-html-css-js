@@ -315,9 +315,7 @@ overflow: hidden;
         .file-explorer.is-collapsed .fe-add-btn { flex: 0 0 24px; }
         .file-explorer.is-collapsed .fe-item { justify-content: center; padding: 7px 0; }
         .file-explorer.is-collapsed .fe-open { flex: 0 0 auto; justify-content: center; }
-        .file-explorer.is-collapsed .fe-name,
-        .file-explorer.is-collapsed .fe-rename,
-        .file-explorer.is-collapsed .fe-del { display: none; }
+        .file-explorer.is-collapsed .fe-name { display: none; }
         .file-explorer.is-collapsed .fe-item { gap: 0; }
         .file-explorer.is-collapsed .fe-list { padding-left: 4px; padding-right: 4px; }
         .file-explorer.is-collapsed .fe-item[title] { overflow: hidden; }
@@ -501,27 +499,7 @@ overflow: hidden;
             text-align: left;
         }
 
-        .fe-rename,
-        .fe-del {
-            background: transparent;
-            border: 0;
-            color: #829bb5;
-            cursor: pointer;
-            font-size: 10px;
-            padding: 1px 3px;
-            border-radius: 4px;
-            flex-shrink: 0;
-            opacity: 0;
-            transition: all 0.15s;
-        }
-        .fe-item:hover .fe-rename,
-        .fe-item:hover .fe-del { opacity: 1; }
-        .fe-rename:hover { background: rgba(138, 185, 232, 0.2); color: #fff; }
-        .fe-del:hover { background: rgba(231, 76, 60, 0.2); color: #8ab9e8; }
-        .fe-rename:focus-visible,
-        .fe-del:focus-visible { opacity: 1; outline: 2px solid var(--blue-accent); }
-        .file-explorer.is-collapsed .fe-rename,
-        .file-explorer.is-collapsed .fe-del { display: none; }
+
 
         .editors {
             flex: 1;
@@ -682,13 +660,13 @@ overflow: hidden;
             .lib-presets-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
 
             .file-explorer:not(.is-collapsed) { max-width: min(78vw, 250px); }
-            .fe-del { opacity: 1; min-width: 28px; min-height: 28px; font-size: 12px; }
+
             .fe-item { min-height: 34px; }
         }
     
 
 @media (hover: none) {
-    .fe-del { opacity: 1; min-width: 28px; min-height: 28px; }
+
 }
 
 /* نشانگر فوکوس برای کار با صفحه‌کلید */
@@ -1047,9 +1025,7 @@ input {
 :root[data-theme="light"] .fe-title,
 :root[data-theme="light"] .fe-item,
 :root[data-theme="light"] .fe-empty,
-:root[data-theme="light"] .fe-help,
-:root[data-theme="light"] .fe-rename,
-:root[data-theme="light"] .fe-del { color: #425a72; }
+:root[data-theme="light"] .fe-help { color: #425a72; }
 :root[data-theme="light"] .fe-item:hover {
     background: #e4edf6;
     border-color: #c2d1e0;

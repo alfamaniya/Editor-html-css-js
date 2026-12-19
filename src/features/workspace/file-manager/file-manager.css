@@ -618,3 +618,37 @@ body.file-manager-drawer-active { overflow: hidden; }
 .file-explorer {
     min-width: 0;
 }
+
+/* File Manager rename/delete actions and their responsive/theme states. */
+.fe-rename,
+        .fe-del {
+            background: transparent;
+            border: 0;
+            color: #829bb5;
+            cursor: pointer;
+            font-size: 10px;
+            padding: 1px 3px;
+            border-radius: 4px;
+            flex-shrink: 0;
+            opacity: 0;
+            transition: all 0.15s;
+        }
+        .fe-item:hover .fe-rename,
+        .fe-item:hover .fe-del { opacity: 1; }
+        .fe-rename:hover { background: rgba(138, 185, 232, 0.2); color: #fff; }
+        .fe-del:hover { background: rgba(231, 76, 60, 0.2); color: #8ab9e8; }
+        .fe-rename:focus-visible,
+        .fe-del:focus-visible { opacity: 1; outline: 2px solid var(--blue-accent); }
+        .file-explorer.is-collapsed .fe-rename,
+        .file-explorer.is-collapsed .fe-del { display: none; }
+
+@media (max-width: 768px) {
+    .fe-del { opacity: 1; min-width: 28px; min-height: 28px; font-size: 12px; }
+}
+
+@media (hover: none) {
+    .fe-del { opacity: 1; min-width: 28px; min-height: 28px; }
+}
+
+:root[data-theme="light"] .fe-rename,
+:root[data-theme="light"] .fe-del { color: #425a72; }

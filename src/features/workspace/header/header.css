@@ -16,7 +16,7 @@ body {
   width: 100%;
   height: var(--workspace-header-preview-height);
   padding: 6px 12px;
-  direction: ltr;
+  direction: inherit;
   color: var(--blue-text);
   background: linear-gradient(110deg, #172b45 0%, var(--chrome-purple) 52%, var(--chrome-purple-deep) 100%);
   border-bottom: 1px solid var(--chrome-purple-border);

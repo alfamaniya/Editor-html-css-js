@@ -22,5 +22,3 @@
         .toast-action:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
         .toast.error { background: #e74c3c; }
         .toast.info  { background: #3498db; }
-
-        .toast-action { pointer-events: auto; }

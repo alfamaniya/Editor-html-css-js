@@ -210,18 +210,6 @@ body { font-family: var(--ui-font-family, 'Segoe UI', Tahoma, sans-serif); }
     cursor: pointer;
 }
 .header-history-button:hover { background: var(--blue-bg-4); }
-.workspace-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    color: #fff;
-    white-space: nowrap;
-    direction: ltr;
-    text-align: left;
-}
-:root[data-language="fa"] .workspace-brand { direction: rtl; text-align: right; }
-.workspace-brand strong { font-size: 15px; line-height: 1; }
-.workspace-brand span { color: #aab4c7; font-size: 9px; }
 .workspace-history-controls .header-dirty-badge {
     position: static;
     margin: 0;
@@ -398,7 +386,6 @@ body { font-family: var(--ui-font-family, 'Segoe UI', Tahoma, sans-serif); }
     .language-toggle-button { font-size: 11px; }
     .workspace-history-controls { gap: 2px; }
     .header-history-button { flex-basis: 29px; width: 29px; min-width: 29px; height: 32px; font-size: 19px; }
-    .workspace-brand span { display: none; }
     .workspace-history-controls .header-dirty-badge { display: none; }
     .workspace-search {
         flex-basis: 32px;
@@ -421,7 +408,6 @@ body { font-family: var(--ui-font-family, 'Segoe UI', Tahoma, sans-serif); }
     .workspace-menu-button { flex-basis: 32px; width: 32px; min-width: 32px; height: 34px; min-height: 34px; }
     .language-toggle-button { font-size: 10px; }
     .header-history-button { flex-basis: 25px; width: 25px; min-width: 25px; height: 29px; font-size: 18px; }
-    .workspace-brand { display: none; }
     .workspace-search { flex-basis: 30px; width: 30px; min-width: 30px; height: 32px; }
     .workspace-search-toggle { flex-basis: 30px; width: 30px; min-width: 30px; height: 32px; }
     .workspace-search-panel { width: min(360px, calc(100vw - 84px)); padding: 3px 36px 3px 3px; }

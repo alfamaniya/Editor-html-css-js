@@ -19,18 +19,6 @@
 }
 .fe-rename, .fe-del { flex: 0 0 auto; }
 .fe-header { gap: 5px; }
-.fe-library-btn {
-    flex: 0 0 28px;
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--blue-border);
-    border-radius: 6px;
-    background: var(--blue-bg-3);
-    color: var(--blue-text);
-    cursor: pointer;
-    font-size: 14px;
-}
-.fe-library-btn:hover { background: var(--blue-bg-4); }
 .fe-new-form input { font-size: 13px; padding: 8px; }
 .fe-help { font-size: 11px; }
 .pane-label .toolbar { flex: 1 1 auto; min-width: 0; margin-inline: 0; justify-content: center; }
@@ -68,7 +56,7 @@
     background: linear-gradient(135deg, var(--chrome-purple, #293d59), var(--chrome-purple-deep, #1c2b42));
     border-bottom: 1px solid var(--chrome-purple-border, #456487);
 }
-.fe-toggle-btn, .fe-add-btn, .fe-library-btn {
+.fe-toggle-btn, .fe-add-btn {
     min-width: 34px;
     min-height: 34px;
     width: 34px;
@@ -132,7 +120,7 @@
     color: #f4f8ff;
     box-shadow: none;
 }
-.fe-toggle-btn, .fe-add-btn, .fe-library-btn { border-radius: 10px; border-color: rgb(130 159 194 / 28%); }
+.fe-toggle-btn, .fe-add-btn { border-radius: 10px; border-color: rgb(130 159 194 / 28%); }
 :root[data-theme="light"] .file-explorer {
     background: #f8fbff; border-color: rgb(130 159 194 / 32%);
     color: #283b50; box-shadow: 0 12px 34px rgb(30 54 80 / 10%);
@@ -152,8 +140,7 @@
 
 /* در حالت موبایل، عنوان و کنترل کتابخانه در پنل کشویی قابل مشاهده می‌مانند. */
 @media (max-width: 760px) {
-    .file-explorer.file-manager-drawer-open .fe-title,
-    .file-explorer.file-manager-drawer-open .fe-library-btn {
+    .file-explorer.file-manager-drawer-open .fe-title {
         display: inline-flex;
     }
 }
@@ -291,7 +278,6 @@ body.file-manager-drawer-active { overflow: hidden; }
 }
 .fe-toggle-btn,
 .fe-add-btn,
-.fe-library-btn,
 .file-manager-close-button {
     box-sizing: border-box;
     flex: 0 0 34px;
@@ -399,13 +385,11 @@ body.file-manager-drawer-active { overflow: hidden; }
 :root .toolbar-sidebar-open-button,
 :root .file-manager-close-button,
 :root .fe-add-btn,
-:root .fe-library-btn,
 :root[data-theme="light"] .toolbar-sidebar .pane-label > .toolbar button,
 :root[data-theme="light"] .toolbar-sidebar-close-button,
 :root[data-theme="light"] .toolbar-sidebar-open-button,
 :root[data-theme="light"] .file-manager-close-button,
-:root[data-theme="light"] .fe-add-btn,
-:root[data-theme="light"] .fe-library-btn {
+:root[data-theme="light"] .fe-add-btn {
     border-color: var(--workspace-drawer-border);
     background: var(--workspace-drawer-control);
     color: var(--workspace-drawer-text);
@@ -415,13 +399,11 @@ body.file-manager-drawer-active { overflow: hidden; }
 :root .toolbar-sidebar-open-button:hover,
 :root .file-manager-close-button:hover,
 :root .fe-add-btn:hover,
-:root .fe-library-btn:hover,
 :root[data-theme="light"] .toolbar-sidebar .pane-label > .toolbar button:hover,
 :root[data-theme="light"] .toolbar-sidebar-close-button:hover,
 :root[data-theme="light"] .toolbar-sidebar-open-button:hover,
 :root[data-theme="light"] .file-manager-close-button:hover,
-:root[data-theme="light"] .fe-add-btn:hover,
-:root[data-theme="light"] .fe-library-btn:hover {
+:root[data-theme="light"] .fe-add-btn:hover {
     background: var(--workspace-drawer-control-hover);
 }
 :root .toolbar-sidebar .pane-label > .toolbar #btnSettings,
@@ -599,8 +581,7 @@ body.file-manager-drawer-active { overflow: hidden; }
 
 /* Focus visibility and sizing rules formerly shared by the workspace stylesheet. */
 .file-explorer .fe-toggle-btn:focus-visible,
-.file-explorer .fe-add-btn:focus-visible,
-.file-explorer .fe-library-btn:focus-visible {
+.file-explorer .fe-add-btn:focus-visible {
     outline: 2px solid var(--blue-accent);
     outline-offset: 2px;
 }

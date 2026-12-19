@@ -603,7 +603,6 @@ body { background-color: #0e1725; }
 .tab,
 .fe-toggle-btn,
 .fe-add-btn,
-.fe-library-btn,
 .fe-new-actions button,
 .modal-btn,
 .help-actions button,
@@ -689,8 +688,7 @@ input {
     border-color: #5c9ca4;
 }
 .fe-toggle-btn:hover,
-.fe-toggle-btn:focus-visible,
-.fe-library-btn:hover { background: #285b65; border-color: #5c9ca4; }
+.fe-toggle-btn:focus-visible { background: #285b65; border-color: #5c9ca4; }
 .fe-add-btn { background: #285b65; border-color: #5c9ca4; }
 .fe-add-btn:hover { background: #34717b; }
 .lib-form,
@@ -720,7 +718,7 @@ input {
 .search-results, .search-line, .search-count,
     .editor-body, .line-numbers, .code-wrap, .highlight, .input,
     .tabs, .pane-label, .toolbar, .dirty, .fe-header, .fe-controls, .fe-list,
-    .fe-new-form, .fe-item, .fe-library-btn, .fe-add-btn, .fe-toggle-btn,
+    .fe-new-form, .fe-item, .fe-add-btn, .fe-toggle-btn,
     .lib-presets-section, .lib-presets-grid, .lib-preset, .lib-form,
     .lib-form-row, .lib-list, .lib-item, .lib-empty, .lib-catalog-controls,
     .lib-catalog-controls input, .lib-catalog-controls select,

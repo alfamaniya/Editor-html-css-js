@@ -2175,3 +2175,12 @@ APIهای فعلی شامل `EditorBackupAPI`، `EditorVEditorAPI`، `FileManage
 - دو بلوک `.fe-open:focus-visible` ادغام شدند؛ outline قبلی حفظ و `border-radius: 3px` نیز در همان قاعده نگه داشته شد.
 - این تغییر فقط حذف تکرار و ادغام declarationهای یک selector بود؛ رفتار فوکوس و ظاهر نام فایل تغییر نکرد. نسخهٔ cache `style.css` افزایش یافت.
 - CI و انتشار برای این commit باید بررسی شوند.
+
+
+## ۲۵.۴۰. حذف selectorهای منسوخ Header و File Manager — ۱۹ دسامبر ۲۰۲۶
+
+- `.workspace-brand` و سه selector وابسته‌اش فقط در `search-header.css` وجود داشتند و در HTML یا JavaScript هیچ markup یا ساخت پویا برای آن‌ها پیدا نشد؛ قواعد پایه، زبان فارسی و دو override واکنش‌گرا حذف شدند.
+- `.fe-library-btn` فقط در CSSها ارجاع داشت و در HTML و ماژول‌های File Manager هیچ عنصر یا ساخت پویا برای آن وجود نداشت؛ تمام قواعد پایه، hover، sizing، پوسته، focus و responsive مربوط به آن از `style.css` و `file-manager.css` حذف شدند.
+- selectorهای زندهٔ `.fe-title`، `.fe-toggle-btn`، `.fe-add-btn` و `.file-manager-close-button` در گروه‌های مشترک حفظ شدند؛ قاعدهٔ نمایش عنوان فایل‌منیجر در حالت drawer نیز باقی ماند.
+- نسخهٔ cache سه stylesheet تغییرکرده در `index.html` افزایش یافت.
+- CI و انتشار برای این commit باید بررسی شوند.

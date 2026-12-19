@@ -28,7 +28,7 @@ async function setup() {
     const item = { dataset: { menuAction: 'save' } };
     const window = {};
     vm.runInNewContext(
-        await readFile(new URL('../../../../src/features/workspace/app-menu/app-menu-controller.js', import.meta.url), 'utf8'),
+        await readFile(new URL('../../../src/features/workspace/app-menu/app-menu-controller.js', import.meta.url), 'utf8'),
         vm.createContext({ window })
     );
     return { EditorAppMenu: window.EditorAppMenu, document, listeners, bar, barListeners, menu, trigger, item };

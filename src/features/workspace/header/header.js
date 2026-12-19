@@ -1,4 +1,4 @@
-/* Header presentation module: dropdown navigation only; menu entries remain visual placeholders. */
+/* Unified workspace header: menu lifecycle and floating popup positioning. */
 (() => {
   'use strict';
 

@@ -18,7 +18,7 @@ The reference is a visual/interaction prototype, not a feature specification. It
 
 ## 2. Verified current repository facts
 
-- `index.html` remains the canonical application markup.
+- `index.html` remains the canonical application markup. `header.html` is a non-runtime reference note because GitHub Pages serves `index.html` directly; it must not become a second independently edited copy.
 - The page currently renders **two stacked fixed headers**:
   - `#workspaceHeaderPreview`: 42px visual-only menu bar with File/Edit/Selection/View/Go/Run/Terminal/Help. Its menu items are spans with no actions.
   - `#workspaceHeader`: the existing functional header containing file-manager open, Undo/Redo, build metadata, search, Settings, Element Inspector, language, and toolbar-sidebar controls.
@@ -104,7 +104,7 @@ The reference is a visual/interaction prototype, not a feature specification. It
 
 ### Phase 2 — Build the new header and menu system
 
-- Make the header module the single owner of the top navigation markup, styles, and interaction lifecycle.
+- Keep `index.html` as the single canonical source of top navigation markup; `header.css` and `header.js` own presentation and interaction. `header.html` is explicitly non-runtime to prevent duplicate markup sources.
 - Consolidate the existing preview menu and current functional header without losing current controls.
 - Replace placeholder-only items with adapters to existing actions only when their behavior is verified.
 - Keep menu state mutually exclusive and support pointer, keyboard, Escape, and outside-click interaction.

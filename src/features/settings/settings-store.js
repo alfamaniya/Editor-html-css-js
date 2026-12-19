@@ -142,7 +142,7 @@
                 }, 2800);
             }
         
-            function persistSettings() {
+            function persistSettings(settings) {
                 const saved = storageSet(storageKey, JSON.stringify(settings));
                 if (!saved) return false;
                 /* سه گزینهٔ ظاهر در کلید قبلی هم می‌مانند تا نسخه‌های پیشین سازگار بمانند. */

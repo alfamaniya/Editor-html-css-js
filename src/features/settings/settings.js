@@ -43,8 +43,6 @@
         layout: ['side-by-side', 'stacked']
     };
 
-    let settings = loadSettings();
-
     /* رابط فقط‌خواندنی برای گرفتن تنظیمات زنده هنگام پشتیبان‌گیری */
     window.EditorBackupAPI = window.EditorBackupAPI || {};
     window.EditorBackupAPI.getSettings = function () {

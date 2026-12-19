@@ -243,9 +243,9 @@
             background: var(--blue-bg-4);
             border-color: var(--blue-border);
         }
-        .fe-title { flex: 1; min-width: 0; }
-
         .fe-title {
+            flex: 1;
+            min-width: 0;
             font-size: 11px;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -366,7 +366,6 @@
             -webkit-user-select: none;
         }
         .fe-item:hover { background: #2b3e54; border-color: #3d536b; }
-        .fe-open:focus-visible { outline: 2px solid var(--blue-accent); outline-offset: 1px; }
         .fe-item.active {
             background: linear-gradient(180deg, rgba(138, 185, 232, 0.18), rgba(111, 167, 232, 0.12));
             border-color: var(--blue-border);

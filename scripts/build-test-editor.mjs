@@ -50,6 +50,7 @@ const scriptFiles = [
     'src/shared/ui/toast.js',
     'script.js',
     'src/features/element-inspector/element-inspector.js',
+    'src/features/settings/settings-store.js',
     'src/features/settings/settings.js',
     'src/features/backup-restore/backup-schema.js',
     'src/features/backup-restore/backup-data.js',

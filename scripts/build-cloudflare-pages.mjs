@@ -16,6 +16,8 @@ const requiredFiles = [
   'style.css',
   'script.js',
   'src/features/editor/syntax-highlighter.js',
+  'src/features/editor/editor-history.js',
+  'src/features/workspace/app-menu/app-menu-controller.js',
   'src/shared/build-info.generated.js',
   'src/shared/build-info.js',
   'locales/fa.js',

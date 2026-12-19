@@ -69,6 +69,7 @@ const scriptFiles = [
     'src/features/workspace/search/search-header.js',
     'locales/en.js',
     'locales/fa.js',
+    'src/shared/i18n/translation-engine.js',
     'src/shared/i18n/i18n.js',
     'src/shared/build-info.generated.js',
     'src/shared/build-info.js'];

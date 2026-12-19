@@ -28,6 +28,7 @@ const scriptFiles = [
     'src/features/workspace/search/editor-search.js',
     'src/features/editor/indentation.js',
     'src/features/editor/editor-history.js',
+    'src/features/workspace/app-menu/app-menu-controller.js',
     'src/shared/html/markup-tools.js',
     'src/features/editor/paste-handler.js',
     'src/features/preview/document-builder.js',

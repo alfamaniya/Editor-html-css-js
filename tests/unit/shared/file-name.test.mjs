@@ -14,6 +14,7 @@ test('validates empty, overlong, unsafe and case-insensitive duplicate names', a
     assert.equal(rules.validateName(''), 'Enter a file name.');
     assert.match(rules.validateName('a'.repeat(13)), /12 characters/);
     assert.match(rules.validateName('bad:name.js'), /cannot contain/);
+    assert.match(rules.validateName(String.fromCharCode(1) + 'bad'), /control characters/);
     assert.match(rules.validateName('INDEX.HTML'), /already exists/);
     assert.equal(rules.validateName('INDEX.HTML', 'one'), '');
     assert.equal(rules.validateName('style.css'), '');

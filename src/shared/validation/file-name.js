@@ -11,7 +11,7 @@
             const value = String(name == null ? '' : name);
             if (!value) return 'Enter a file name.';
             if (value.length > maxLength) return 'File names must be ' + maxLength + ' characters or fewer.';
-            if (/[\\/:*?"<>|\\u0000-\\u001f\\u007f-\\u009f]/.test(value)) return 'File names cannot contain \\ / : * ? " < > | or control characters.';
+            if (/[\\/:*?"<>|\u0000-\u001f\u007f-\u009f]/.test(value)) return 'File names cannot contain \\ / : * ? " < > | or control characters.';
             const files = getFiles();
             if (files.some(function (file) {
                 return file.id !== excludeId && file.name.toLowerCase() === value.toLowerCase();

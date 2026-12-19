@@ -196,64 +196,6 @@
 .tab[data-tab="libs"].active { background: linear-gradient(180deg, #a8e6cf, #2ecc71); color: #172333; }
 .tab[data-tab="help"].active { background: linear-gradient(180deg, #a8e6cf, #2ecc71); color: #172333; }
 
-        .search-tools-row {
-            box-sizing: border-box;
-            margin-left: 44px;
-            width: calc(100% - 44px);
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 4px;
-            padding: 4px 6px;
-            background: var(--blue-bg-2);
-            border-bottom: 1px solid var(--blue-border);
-            flex-shrink: 0;
-            min-width: 0;
-            direction: ltr;
-        }
-
-        .search-bar {
-            flex: 0 0 auto;
-            width: 100%;
-            min-width: 120px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            padding: 0;
-            background: transparent;
-            border-bottom: 0;
-            flex-shrink: 1;
-            direction: ltr;
-        }
-
-                                @media (max-width: 760px) {
-            .search-tools-row { gap: 4px; padding: 4px; }
-            .search-bar { min-width: 104px; gap: 3px; }
-            .search-bar .search-count { display: none; }
-            .search-bar button { padding: 4px 5px; }
-        }
-
-
-
-        .search-bar button {
-            background: var(--blue-bg-3);
-            color: var(--blue-text);
-            border: 1px solid var(--blue-border);
-            padding: 4px 7px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 11px;
-            font-family: inherit;
-            line-height: 1;
-            transition: all 0.15s;
-        }
-        .search-bar button:hover:not(:disabled) {
-            background: var(--blue-bg-4);
-            color: #fff;
-            box-shadow: 0 0 6px var(--blue-shadow);
-        }
-        .search-bar button:disabled { opacity: 0.35; cursor: not-allowed; }
-
 overflow: hidden;
         }
 
@@ -720,7 +662,6 @@ body { background-color: #0e1725; }
 .fe-add-btn,
 .fe-library-btn,
 .fe-new-actions button,
-.search-bar button,
 .modal-btn,
 .help-actions button,
 .help-language-btn,
@@ -843,7 +784,7 @@ input {
 
 /* Extend the same rounded geometry to secondary panels and utility controls. */
 :where(
-    .search-tools-row, .search-bar, .search-results, .search-line, .search-count,
+.search-results, .search-line, .search-count,
     .editor-body, .line-numbers, .code-wrap, .highlight, .input,
     .tabs, .pane-label, .toolbar, .dirty, .fe-header, .fe-controls, .fe-list,
     .fe-new-form, .fe-item, .fe-library-btn, .fe-add-btn, .fe-toggle-btn,
@@ -859,20 +800,12 @@ input {
 ) {
     border-radius: 10px;
 }
-.search-tools-row, .search-results, .lib-presets-section, .lib-form, .lib-list,
+.search-results, .lib-presets-section, .lib-form, .lib-list,
 .help-content, .modal-actions { border-radius: 14px; }
 .highlight, .input { border-radius: 12px; }
 
 
-/* Keep the search bar aligned to the actual file-explorer width on every viewport. */
-.search-tools-row {
-    margin-left: var(--file-explorer-collapsed-width);
-    width: calc(100% - var(--file-explorer-collapsed-width));
-}
-.editor-pane:has(.file-explorer:not(.is-collapsed)) .search-tools-row {
-    margin-left: var(--file-explorer-width);
-    width: calc(100% - var(--file-explorer-width));
-}#btnHelp { margin-left: 0; }
+#btnHelp { margin-left: 0; }
 /* =========================================================
    تنظیمات ظاهری فعال: پوسته، رنگ تأکیدی و تراکم رابط کاربری
    این قواعد روی محیط ویرایشگر اعمال می‌شوند، نه خروجی iframe.
@@ -933,7 +866,6 @@ input {
 :root .toolbar button:focus-visible,
 :root .symbol-toolbar button:hover,
 :root .symbol-toolbar button:focus-visible,
-:root .search-bar button:hover:not(:disabled),
 :root .fe-add-btn:hover,
 :root .fe-new-actions button.primary {
     border-color: var(--accent-border);
@@ -977,7 +909,6 @@ input {
 :root[data-theme="light"] .toolbar button,
 :root[data-theme="light"] .arrow-btn,
 :root[data-theme="light"] .symbol-toolbar button,
-:root[data-theme="light"] .search-bar button,
 :root[data-theme="light"] .fe-toggle-btn,
 :root[data-theme="light"] .fe-add-btn,
 :root[data-theme="light"] .fe-new-actions button,
@@ -989,7 +920,6 @@ input {
 :root[data-theme="light"] .toolbar button:hover,
 :root[data-theme="light"] .arrow-btn:hover,
 :root[data-theme="light"] .symbol-toolbar button:hover,
-:root[data-theme="light"] .search-bar button:hover:not(:disabled),
 :root[data-theme="light"] .fe-add-btn:hover,
 :root[data-theme="light"] .fe-new-actions button:hover {
     background: var(--accent-soft);
@@ -1015,9 +945,7 @@ input {
 :root[data-theme="light"] .fe-controls select,
 :root[data-theme="light"] .fe-new-form input,
 :root[data-theme="light"] .fe-new-form select,
-:root[data-theme="light"] .fe-rename-input,
-:root[data-theme="light"] .search-tools-row input,
-:root[data-theme="light"] .search-tools-row select {
+:root[data-theme="light"] .fe-rename-input {
     background: #fff;
     color: #24384e;
     border-color: #b9c9d9;
@@ -1079,7 +1007,6 @@ input {
 :root[data-density="compact"] .symbol-toolbar button { padding: 3px 7px; min-height: 26px; }
 :root[data-density="compact"] .tabs { gap: 2px; padding: 3px 5px 0; }
 :root[data-density="compact"] .tab { padding: 4px 5px; }
-:root[data-density="compact"] .search-tools-row { padding: 2px 4px; gap: 2px; }
 :root[data-density="compact"] .fe-header { padding: 3px 5px; min-height: 30px; }
 :root[data-density="compact"] .fe-item { padding: 2px 4px; gap: 3px; }
 :root[data-density="compact"] .fe-controls { padding: 4px; gap: 3px; }
@@ -1089,7 +1016,6 @@ input {
 :root[data-density="comfortable"] .symbol-toolbar button { padding: 8px 13px; min-height: 34px; }
 :root[data-density="comfortable"] .tabs { gap: 6px; padding: 8px 10px 0; }
 :root[data-density="comfortable"] .tab { padding: 9px 8px; }
-:root[data-density="comfortable"] .search-tools-row { padding: 7px 9px; gap: 6px; }
 :root[data-density="comfortable"] .fe-header { padding: 9px; min-height: 40px; }
 :root[data-density="comfortable"] .fe-item { padding: 7px 8px; gap: 6px; }
 :root[data-density="comfortable"] .fe-controls { padding: 8px; gap: 6px; }

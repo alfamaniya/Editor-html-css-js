@@ -19,6 +19,7 @@ const requiredFiles = [
   'src/features/editor/editor-history.js',
   'src/features/workspace/app-menu/app-menu-controller.js',
   'src/features/workspace/keyboard-shortcuts.js',
+  'src/features/workspace/layout-controller.js',
   'src/shared/build-info.generated.js',
   'src/shared/build-info.js',
   'locales/fa.js',

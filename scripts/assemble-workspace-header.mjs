@@ -2,24 +2,28 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assembleWorkspaceHeader, assembleWorkspaceRails } from './lib/workspace-header.mjs';
+import { assembleWorkspaceSections } from './lib/workspace-header.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const indexPath = resolve(root, 'index.html');
-const headerPath = resolve(root, 'src/features/workspace/header/header.html');
-const railsPath = resolve(root, 'src/features/workspace/rails/workspace-rails.html');
+const sources = {
+    headerMarkup: 'src/features/workspace/header/header.html',
+    leftMenuMarkup: 'src/features/workspace/left-menu/left-menu.html',
+    rightMenuMarkup: 'src/features/workspace/right-menu/right-menu.html',
+    mainMarkup: 'src/features/workspace/main/main.html',
+    footerMarkup: 'src/features/workspace/footer/footer.html'
+};
 
 try {
-    const [documentHtml, headerMarkup, railsMarkup] = await Promise.all([
+    const [documentHtml, ...markups] = await Promise.all([
         readFile(indexPath, 'utf8'),
-        readFile(headerPath, 'utf8'),
-        readFile(railsPath, 'utf8')
+        ...Object.values(sources).map(path => readFile(resolve(root, path), 'utf8'))
     ]);
-    const withHeader = assembleWorkspaceHeader(documentHtml, headerMarkup);
-    const assembled = assembleWorkspaceRails(withHeader, railsMarkup);
+    const sections = Object.fromEntries(Object.keys(sources).map((key, index) => [key, markups[index]]));
+    const assembled = assembleWorkspaceSections(documentHtml, sections);
     await writeFile(indexPath, assembled, 'utf8');
-    console.log('Assembled workspace header and side rails from their feature sources.');
+    console.log('Assembled header, left menu, right menu, main, and footer from feature sources.');
 } catch (error) {
-    console.error('Could not assemble workspace header:', error);
+    console.error('Could not assemble workspace sections:', error);
     process.exitCode = 1;
 }

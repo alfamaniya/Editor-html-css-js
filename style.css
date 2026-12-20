@@ -549,18 +549,7 @@
         .modal-btn.cancel { background: transparent; color: #b2c8df; border-color: #344f6b; }
         .modal-btn.cancel:hover { background: #263c54; }
 
-        @media (max-width: 768px) {
-            .container { flex-direction: column; }
-            .editor-pane, .preview-pane { width: 100% !important; height: 50%; }
-            .editor-pane { border-left: 0; border-bottom: 2px solid #1e1e1e; }
-            .pane-label { min-height: 38px; }
-            .tab { font-size: 11px; padding: 5px 4px; }
-            .lib-presets-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
-
-            .file-explorer { max-width: min(78vw, 250px); }
-
-            .fe-item { min-height: 34px; }
-        }
+        
     
 
 /* Unified rounded components and deliberately distinct workspace surfaces. */
@@ -685,11 +674,7 @@ input {
 .fe-new-form select { border-radius: 10px; }
 .help-card, .help-hero, .lib-preset, .lib-item, .lib-form { border-radius: 14px; }
 
-@media (max-width: 760px) {
-    .page-symbol-header { border-radius: 0 0 12px 12px; }
-    .symbol-toolbar { flex-wrap: wrap; }
-    .symbol-toolbar button { min-height: 34px; }
-}
+
 
 /* Extend the same rounded geometry to secondary panels and utility controls. */
 :where(
@@ -769,43 +754,7 @@ iframe#output {
     min-height: 0;
 }
 
-@media (max-width: 760px) {
-    .page-symbol-header .symbol-toolbar {
-        gap: 3px;
-        padding: 5px;
-    }
 
-    .pane-label .toolbar {
-        gap: 4px;
-    }
 
-}
 
-@media (max-width: 560px) {
-
-    .toolbar button {
-        min-height: 36px;
-        padding: 6px 8px;
-        font-size: clamp(11px, 2.8vw, 13px);
-    }
-
-    .symbol-toolbar button {
-        font-size: clamp(10px, 2.6vw, 11px);
-        padding-inline: 5px;
-    }
-
-    .tabs {
-        gap: 3px;
-        padding-inline: 4px;
-    }
-
-    .tab {
-        min-width: 0;
-        padding: 7px 2px;
-        font-size: 11px;
-        letter-spacing: 0;
-        overflow-wrap: anywhere;
-    }
-
-}
 

@@ -13,5 +13,5 @@ test('rejects invalid rail placeholders or incomplete markup', () => {
   const rails = '<aside id="workspaceLeftRail"></aside><aside id="workspaceRightRail"></aside>';
   assert.throws(() => assembleWorkspaceRails('<main></main>', rails), /exactly one/);
   assert.throws(() => assembleWorkspaceRails('<!-- WORKSPACE_RAILS --><!-- WORKSPACE_RAILS -->', rails), /exactly one/);
-  assert.throws(() => assembleWorkspaceRails('<!-- WORKSPACE_RAILS -->', '<aside id="workspaceLeftRail"></aside>'), /both left and right/);
+  assert.throws(() => assembleWorkspaceRails('<!-- WORKSPACE_RAILS -->', '<aside id="workspaceLeftRail"></aside>'), /empty or incomplete/);
 });

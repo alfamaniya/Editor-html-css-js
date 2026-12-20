@@ -18,7 +18,7 @@ The reference is a visual/interaction prototype, not a feature specification. It
 
 ## 2. Verified current repository facts
 
-- `index.html` remains the canonical application markup. `header.html` is a non-runtime reference note because GitHub Pages serves `index.html` directly; it must not become a second independently edited copy.
+- `index.html` is the canonical page shell. The deployment/build assembler inserts the five maintained section fragments from `src/workspace/sections/` before publication or standalone bundling; the assembled `index.html` is the runtime document.
 - The initial audit found **two stacked fixed headers**; Phase 2 consolidated them into one live header. The old preview class has since been renamed to `workspace-header-main` so the production header is no longer identified as a preview:
   - `#workspaceHeaderPreview`: 42px visual-only menu bar with File/Edit/Selection/View/Go/Run/Terminal/Help. Its menu items are spans with no actions.
   - `#workspaceHeader`: the existing functional header containing file-manager open, Undo/Redo, build metadata, search, Settings, Element Inspector, language, and toolbar-sidebar controls.

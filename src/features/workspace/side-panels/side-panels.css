@@ -1,19 +1,122 @@
-/* Side panels (file manager, tools, inspector) are toggled from header buttons; no permanent rails. */
-:root { --workspace-panel-gap: 8px; }
-.file-explorer.file-manager-drawer-open {
-  top: calc(var(--workspace-header-height, 60px) + var(--workspace-panel-gap)); bottom: var(--workspace-panel-gap);
-  left: var(--workspace-panel-gap);
-  width: min(320px, calc(100vw - 16px)); max-width: calc(100vw - 16px); border-radius: 12px;
+/* Side panels (file manager left, tools right) styled like the VS Code side bar.
+   They are toggled from header buttons; there are no permanent rails. */
+:root {
+  --workspace-panel-gap: 0px;
+  --workspace-drawer-radius: 0;
+  --workspace-drawer-backdrop: transparent;
+  --workspace-drawer-border: var(--vsc-side-border);
+  --workspace-drawer-shadow: var(--vsc-shadow);
+  --workspace-drawer-surface: var(--vsc-side);
+  --workspace-drawer-header: var(--vsc-side);
+  --workspace-drawer-text: var(--vsc-fg);
+  --workspace-drawer-control: var(--vsc-input);
+  --workspace-drawer-control-hover: var(--vsc-btn-hover);
+  --workspace-drawer-accent: var(--vsc-focus);
+  --workspace-drawer-width: min(300px, 100vw);
 }
+:root[data-theme="light"] {
+  --workspace-drawer-border: var(--vsc-side-border);
+  --workspace-drawer-shadow: var(--vsc-shadow);
+  --workspace-drawer-surface: var(--vsc-side);
+  --workspace-drawer-header: var(--vsc-side);
+  --workspace-drawer-text: var(--vsc-fg);
+  --workspace-drawer-control: var(--vsc-input);
+  --workspace-drawer-control-hover: var(--vsc-btn-hover);
+  --workspace-drawer-accent: var(--vsc-focus);
+}
+
+/* Docked under the title bar, full height, square corners. */
+.file-explorer.file-manager-drawer-open,
 .toolbar-sidebar {
-  top: calc(var(--workspace-header-height, 60px) + var(--workspace-panel-gap));
-  right: var(--workspace-panel-gap); bottom: var(--workspace-panel-gap);
-  width: min(320px, calc(100vw - 16px)); max-width: calc(100vw - 16px); border-radius: 12px;
+  top: var(--workspace-header-height, 38px); bottom: 0;
+  width: min(300px, 100vw); max-width: 100vw; border-radius: 0;
 }
-#elementInspectorPanel { right: var(--workspace-panel-gap); inset-inline-end: auto; bottom: 12px; }
+.file-explorer.file-manager-drawer-open { left: 0; border-width: 0 1px 0 0; }
+.toolbar-sidebar { right: 0; border-width: 0 0 0 1px; }
+#elementInspectorPanel { right: 8px; inset-inline-end: auto; bottom: 12px; }
+
+:root:root:root:root .file-explorer,
+:root:root:root:root .toolbar-sidebar {
+  border-style: solid; border-color: var(--vsc-side-border); border-radius: 0;
+  background: var(--vsc-side); color: var(--vsc-fg); box-shadow: var(--vsc-shadow);
+  font: 400 13px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Section title bar: small uppercase label with icon actions on the end. */
+:root:root:root:root .fe-header,
+:root:root:root:root .toolbar-sidebar-heading {
+  min-height: 35px; padding: 0 8px 0 20px; gap: 2px; background: transparent; border: 0; color: var(--vsc-fg);
+}
+:root:root:root:root .fe-title,
+:root:root:root:root .toolbar-sidebar-heading > span {
+  flex: 1 1 auto; color: var(--vsc-fg); font-size: 11px; font-weight: 400; letter-spacing: .6px; text-transform: uppercase;
+}
+:root:root:root:root .fe-drawer-mark { display: none; }
+:root:root:root:root .fe-add-btn,
+:root:root:root:root .file-manager-close-button,
+:root:root:root:root .toolbar-sidebar-close-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 24px;
+  width: 24px; min-width: 24px; height: 24px; min-height: 24px; padding: 0;
+  border: 0; border-radius: 5px; color: var(--vsc-fg); background: transparent; font-size: 18px; line-height: 1; box-shadow: none;
+}
+:root:root:root:root .fe-add-btn:hover,
+:root:root:root:root .file-manager-close-button:hover,
+:root:root:root:root .toolbar-sidebar-close-button:hover { background: var(--vsc-btn-hover); }
+
+/* Filters and inputs. */
+:root:root:root:root .fe-controls,
+:root:root:root:root .fe-new-form { gap: 4px; padding: 4px 12px 8px; background: transparent; border: 0; }
+:root:root:root:root .file-explorer input,
+:root:root:root:root .file-explorer select {
+  min-height: 26px; padding: 3px 6px; color: var(--vsc-fg); background: var(--vsc-input);
+  border: 1px solid var(--vsc-input-border); border-radius: 2px; font-size: 13px; line-height: 1.4;
+}
+:root:root:root:root .file-explorer input::placeholder { color: color-mix(in srgb, var(--vsc-fg) 55%, transparent); }
+:root:root:root:root .file-explorer input:focus,
+:root:root:root:root .file-explorer select:focus,
+:root:root:root:root .file-explorer input:focus-visible,
+:root:root:root:root .file-explorer select:focus-visible { outline: 1px solid var(--vsc-focus); outline-offset: -1px; border-color: var(--vsc-focus); }
+:root:root:root:root .fe-new-actions button { border-radius: 2px; border: 0; padding: 4px 12px; color: #fff; background: #0e639c; }
+:root:root:root:root .fe-new-actions button:not(.primary) { color: var(--vsc-fg); background: transparent; border: 1px solid var(--vsc-menu-border); }
+:root:root:root:root .fe-help { color: color-mix(in srgb, var(--vsc-fg) 70%, transparent); }
+
+/* File list: flat tree rows. */
+:root:root:root:root .fe-list { gap: 0; padding: 0; background: transparent; border: 0; border-radius: 0; }
+:root:root:root:root .file-explorer .fe-item {
+  min-height: 22px; padding: 0 12px 0 20px; gap: 6px; border: 0; border-radius: 0; color: var(--vsc-fg); background: transparent;
+}
+:root:root:root:root .file-explorer .fe-item:hover { background: var(--vsc-hover); border: 0; }
+:root:root:root:root .file-explorer .fe-item.active { color: var(--vsc-menu-sel-fg); background: var(--vsc-select-active); border: 0; outline: 0; }
+:root:root:root:root .file-explorer .fe-item .fe-name { line-height: 22px; }
+:root:root:root:root .file-explorer button:focus-visible,
+:root:root:root:root .toolbar-sidebar button:focus-visible { outline: 1px solid var(--vsc-focus); outline-offset: -1px; }
+
+/* Tools: a command list instead of a button grid. */
+:root:root:root:root .toolbar-sidebar #btnWordTree,
+:root:root:root:root .toolbar-sidebar .settings-libraries-button { background: transparent; border: 0; color: var(--vsc-fg); }
+/* No dimming or blur behind docked panels, like VS Code. */
+:root:root:root:root .toolbar-sidebar-backdrop,
+:root:root:root:root .file-manager-backdrop { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root:root:root:root .toolbar-sidebar .pane-label { padding: 0; background: transparent; border: 0; }
+:root:root:root:root .toolbar-sidebar .pane-label > .toolbar {
+  display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 0; justify-content: flex-start;
+}
+:root:root:root:root .toolbar-sidebar .pane-label > .toolbar button {
+  display: flex; align-items: center; justify-content: flex-start; width: 100%; min-height: 26px;
+  padding: 0 20px; gap: 8px; border: 0; border-radius: 0; color: var(--vsc-fg); background: transparent;
+  font-size: 13px; font-weight: 400; line-height: 1.4; text-align: start; box-shadow: none;
+}
+:root:root:root:root .toolbar-sidebar .pane-label > .toolbar button:hover,
+:root:root:root:root .toolbar-sidebar .pane-label > .toolbar #btnWordTree:hover { background: var(--vsc-hover); color: var(--vsc-fg-strong); }
+:root:root:root:root .toolbar-sidebar .pane-label > .toolbar #btnSettings { min-height: 26px; }
+
 @media (max-width: 480px) {
-  :root { --workspace-panel-gap: 5px; }
   .file-explorer.file-manager-drawer-open,
   .toolbar-sidebar { width: min(88vw, 320px); }
-  #elementInspectorPanel { bottom: 8px; width: calc(100vw - 10px); max-height: 58vh; }
+  #elementInspectorPanel { right: 5px; bottom: 8px; width: calc(100vw - 10px); max-height: 58vh; }
 }
+@media (prefers-reduced-motion: reduce) { .file-explorer, .toolbar-sidebar { transition: none !important; } }
+:root:root:root:root .fe-header,
+:root:root:root:root .fe-controls,
+:root:root:root:root .fe-new-form,
+:root:root:root:root .toolbar-sidebar-heading { border-radius: 0; }

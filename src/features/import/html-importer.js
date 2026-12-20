@@ -69,8 +69,8 @@
         return {
             valid: true,
             html: html,
-            css: unique(css).join('\\n\\n'),
-            js: unique(js).join('\\n\\n'),
+            css: unique(css).join('\n\n'),
+            js: unique(js).join('\n\n'),
             extractedStyles: css.length,
             extractedScripts: js.length
         };

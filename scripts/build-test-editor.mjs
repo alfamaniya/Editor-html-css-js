@@ -9,12 +9,12 @@
 import { readFile, writeFile, rename, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assembleWorkspaceHeader } from './lib/workspace-header.mjs';
+import { assembleWorkspaceHeader, assembleWorkspaceRails } from './lib/workspace-header.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 await import('./generate-build-info.mjs');
 const htmlPath = resolve(root, 'index.html');
-const cssFiles = ['src/shared/styles/tokens.css', 'style.css', 'src/shared/styles/workspace-preferences.css', 'src/shared/styles/accessibility.css', 'src/shared/ui/toast.css', 'src/features/editor/color-picker.css', 'src/features/help/help.css', 'src/features/libraries/library-manager.css', 'src/features/suggestions/intellisense.css', 'src/features/word-tree/word-tree.css', 'src/features/quick-insert/quick-insert.css', 'src/features/workspace/toolbar/toolbar-sidebar.css', 'src/features/workspace/file-manager/file-manager.css', 'src/features/workspace/search/search-header.css', 'src/features/workspace/header/header.css', 'src/features/workspace/search/editor-search.css', 'src/features/settings/settings.css', 'src/features/suggestions/manager/suggestion-manager.css', 'src/features/backup-restore/backup-restore.css', 'src/features/element-inspector/element-inspector.css', 'src/features/workspace/side-panels/side-panels.css'];
+const cssFiles = ['src/shared/styles/tokens.css', 'style.css', 'src/shared/styles/workspace-preferences.css', 'src/shared/styles/accessibility.css', 'src/shared/ui/toast.css', 'src/features/editor/color-picker.css', 'src/features/help/help.css', 'src/features/libraries/library-manager.css', 'src/features/suggestions/intellisense.css', 'src/features/word-tree/word-tree.css', 'src/features/quick-insert/quick-insert.css', 'src/features/workspace/toolbar/toolbar-sidebar.css', 'src/features/workspace/file-manager/file-manager.css', 'src/features/workspace/search/search-header.css', 'src/features/workspace/header/header.css', 'src/features/workspace/search/editor-search.css', 'src/features/settings/settings.css', 'src/features/suggestions/manager/suggestion-manager.css', 'src/features/backup-restore/backup-restore.css', 'src/features/element-inspector/element-inspector.css', 'src/features/workspace/side-panels/side-panels.css', 'src/features/workspace/rails/workspace-rails.css'];
 const outputPath = resolve(root, 'index-test-etitor.html');
 const temporaryPath = outputPath + '.tmp';
 
@@ -76,7 +76,7 @@ const scriptFiles = [
     'src/shared/i18n/translation-engine.js',
     'src/shared/i18n/i18n.js',
     'src/shared/build-info.generated.js',
-    'src/shared/build-info.js'];
+    'src/shared/build-info.js',\n    'src/features/workspace/rails/workspace-rails.js'];
 const expectedAssetOrder = [...cssFiles, ...scriptFiles];
 
 async function readText(path) {

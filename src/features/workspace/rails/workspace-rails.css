@@ -1,0 +1,44 @@
+/* Permanent vertical workspace rails. */
+:root {
+  --workspace-rail-width: var(--hdr-h, 38px);
+  --workspace-rail-bg: var(--vsc-side, #252526);
+  --workspace-rail-border: var(--vsc-side-border, #3c3c3c);
+  --workspace-rail-fg: var(--vsc-fg, #cccccc);
+}
+:root[data-theme="light"] {
+  --workspace-rail-bg: var(--vsc-side, #f3f3f3);
+  --workspace-rail-border: var(--vsc-side-border, #e5e5e5);
+  --workspace-rail-fg: var(--vsc-fg, #333333);
+}
+body { padding-inline: var(--workspace-rail-width); }
+.workspace-rail {
+  position: fixed; z-index: 8300; top: var(--hdr-h, 38px); bottom: 0;
+  width: var(--workspace-rail-width); box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: stretch;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: none; background: var(--workspace-rail-bg); color: var(--workspace-rail-fg);
+}
+.workspace-rail::-webkit-scrollbar { display: none; }
+.workspace-rail-left { left: 0; border-right: 1px solid var(--workspace-rail-border); }
+.workspace-rail-right { right: 0; border-left: 1px solid var(--workspace-rail-border); }
+.workspace-rail-controls { display: flex; flex: 0 0 auto; flex-direction: column; align-items: stretch; gap: 2px; padding: 4px 0; }
+.workspace-rail .workspace-rail-button,
+.workspace-rail #fileManagerOpenButton {
+  position: relative !important; inset: auto !important; transform: none !important;
+  display: inline-flex !important; flex: 0 0 var(--workspace-rail-width);
+  align-items: center; justify-content: center;
+  width: var(--workspace-rail-width) !important; min-width: var(--workspace-rail-width) !important;
+  max-width: var(--workspace-rail-width) !important; height: var(--workspace-rail-width) !important;
+  min-height: var(--workspace-rail-width) !important; max-height: var(--workspace-rail-width) !important;
+  margin: 0; padding: 0; border: 0; border-radius: 0;
+  color: var(--workspace-rail-fg); background: transparent; box-shadow: none; cursor: pointer;
+}
+.workspace-rail .workspace-rail-button::before { content: attr(data-rail-icon); display: block; font-size: 18px; line-height: 1; }
+.workspace-rail .workspace-rail-button:hover,
+.workspace-rail #fileManagerOpenButton:hover { background: var(--vsc-hover, rgb(255 255 255 / 10%)); }
+.workspace-rail .workspace-rail-button:focus-visible,
+.workspace-rail #fileManagerOpenButton:focus-visible { outline: 2px solid var(--vsc-focus, #007fd4); outline-offset: -2px; }
+.workspace-rail #fileManagerOpenButton svg { width: 19px; height: 19px; }
+.workspace-rail #fileManagerOpenButton.is-active,
+.workspace-rail .workspace-rail-button.is-active { background: var(--vsc-select-active, #094771); color: #fff; }
+#toolbarSidebarOpen { display: none !important; }

@@ -223,9 +223,7 @@ function assertEmbeddedAssetsMatch(html, expectedContent) {
 
     for (const [file, content] of expectedContent) {
         if (!found.has(file)) throw new Error('Missing embedded asset marker: ' + file);
-        if (found.get(file) !== '
-' + content + '
-') {
+        if (found.get(file) !== '\n' + content + '\n') {
             throw new Error('Embedded content does not match the source file: ' + file);
         }
     }
@@ -252,8 +250,7 @@ async function build() {
     html = replaceExactlyOnce(
         html,
         /<!doctype\s+html\s*>/i,
-        doctype[0] + '
-' + banner,
+        doctype[0] + '\n' + banner,
         'DOCTYPE declaration'
     );
 
@@ -269,9 +266,7 @@ async function build() {
         html = replaceExactlyOnce(html, stylesheetTag, placeholder, 'stylesheet reference to ' + filename);
         const escapedCss = escapeInlineStyle(css);
         expectedContent.set(filename, escapedCss);
-        placeholders.set(placeholder, '<style data-bundled-from="' + filename + '">
-' + escapedCss + '
-</style>');
+        placeholders.set(placeholder, '<style data-bundled-from="' + filename + '">\n' + escapedCss + '\n</style>');
     }
 
     for (const filename of scriptFiles) {
@@ -282,9 +277,7 @@ async function build() {
         html = replaceExactlyOnce(html, scriptTag, placeholder, 'script reference to ' + filename);
         const escapedScript = escapeInlineScript(script);
         expectedContent.set(filename, escapedScript);
-        placeholders.set(placeholder, '<script data-bundled-from="' + filename + '">
-' + escapedScript + '
-</script>');
+        placeholders.set(placeholder, '<script data-bundled-from="' + filename + '">\n' + escapedScript + '\n</script>');
     }
 
     for (const [placeholder, markup] of placeholders) {

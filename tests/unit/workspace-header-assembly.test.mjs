@@ -13,6 +13,6 @@ test('rejects a missing or duplicated placeholder', () => {
 });
 
 test('rejects an empty or incomplete header source', () => {
-    assert.throws(() => assembleWorkspaceHeader('<!-- WORKSPACE_HEADER -->', ''), /complete header/);
-    assert.throws(() => assembleWorkspaceHeader('<!-- WORKSPACE_HEADER -->', '<div>Not a header</div>'), /complete header/);
+    assert.throws(() => assembleWorkspaceHeader('<!-- WORKSPACE_HEADER -->', ''), /empty or incomplete/);
+    assert.throws(() => assembleWorkspaceHeader('<!-- WORKSPACE_HEADER -->', '<div>Not a header</div>'), /empty or incomplete/);
 });

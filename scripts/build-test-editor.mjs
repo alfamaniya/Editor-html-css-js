@@ -76,7 +76,8 @@ const scriptFiles = [
     'src/shared/i18n/translation-engine.js',
     'src/shared/i18n/i18n.js',
     'src/shared/build-info.generated.js',
-    'src/shared/build-info.js',\n    'src/features/workspace/rails/workspace-rails.js'];
+    'src/shared/build-info.js',
+    'src/features/workspace/rails/workspace-rails.js'];
 const expectedAssetOrder = [...cssFiles, ...scriptFiles];
 
 async function readText(path) {
@@ -222,7 +223,9 @@ function assertEmbeddedAssetsMatch(html, expectedContent) {
 
     for (const [file, content] of expectedContent) {
         if (!found.has(file)) throw new Error('Missing embedded asset marker: ' + file);
-        if (found.get(file) !== '\n' + content + '\n') {
+        if (found.get(file) !== '
+' + content + '
+') {
             throw new Error('Embedded content does not match the source file: ' + file);
         }
     }
@@ -230,8 +233,12 @@ function assertEmbeddedAssetsMatch(html, expectedContent) {
 
 async function build() {
     let html = await readText(htmlPath);
-    const headerMarkup = await readText(resolve(root, 'src/features/workspace/header/header.html'));
+    const [headerMarkup, railsMarkup] = await Promise.all([
+        readText(resolve(root, 'src/features/workspace/header/header.html')),
+        readText(resolve(root, 'src/features/workspace/rails/workspace-rails.html'))
+    ]);
     html = assembleWorkspaceHeader(html, headerMarkup);
+    html = assembleWorkspaceRails(html, railsMarkup);
     const expectedContent = new Map();
 
     assertSourceAssetContract(html);
@@ -245,7 +252,8 @@ async function build() {
     html = replaceExactlyOnce(
         html,
         /<!doctype\s+html\s*>/i,
-        doctype[0] + '\n' + banner,
+        doctype[0] + '
+' + banner,
         'DOCTYPE declaration'
     );
 
@@ -261,7 +269,9 @@ async function build() {
         html = replaceExactlyOnce(html, stylesheetTag, placeholder, 'stylesheet reference to ' + filename);
         const escapedCss = escapeInlineStyle(css);
         expectedContent.set(filename, escapedCss);
-        placeholders.set(placeholder, '<style data-bundled-from="' + filename + '">\n' + escapedCss + '\n</style>');
+        placeholders.set(placeholder, '<style data-bundled-from="' + filename + '">
+' + escapedCss + '
+</style>');
     }
 
     for (const filename of scriptFiles) {
@@ -272,7 +282,9 @@ async function build() {
         html = replaceExactlyOnce(html, scriptTag, placeholder, 'script reference to ' + filename);
         const escapedScript = escapeInlineScript(script);
         expectedContent.set(filename, escapedScript);
-        placeholders.set(placeholder, '<script data-bundled-from="' + filename + '">\n' + escapedScript + '\n</script>');
+        placeholders.set(placeholder, '<script data-bundled-from="' + filename + '">
+' + escapedScript + '
+</script>');
     }
 
     for (const [placeholder, markup] of placeholders) {

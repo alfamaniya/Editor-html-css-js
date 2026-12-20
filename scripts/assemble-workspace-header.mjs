@@ -10,11 +10,13 @@ const headerPath = resolve(root, 'src/features/workspace/header/header.html');
 const railsPath = resolve(root, 'src/features/workspace/rails/workspace-rails.html');
 
 try {
-    const [documentHtml, headerMarkup] = await Promise.all([
+    const [documentHtml, headerMarkup, railsMarkup] = await Promise.all([
         readFile(indexPath, 'utf8'),
-        readFile(headerPath, 'utf8')
+        readFile(headerPath, 'utf8'),
+        readFile(railsPath, 'utf8')
     ]);
-    const assembled = assembleWorkspaceHeader(documentHtml, headerMarkup);
+    const withHeader = assembleWorkspaceHeader(documentHtml, headerMarkup);
+    const assembled = assembleWorkspaceRails(withHeader, railsMarkup);
     await writeFile(indexPath, assembled, 'utf8');
     console.log('Assembled workspace header and side rails from their feature sources.');
 } catch (error) {

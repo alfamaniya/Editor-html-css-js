@@ -1052,7 +1052,7 @@
                 htmlImportInput.value = '';
                 if (!file) return;
 
-                if (!/\\.html?$/i.test(file.name || '')) {
+                if (!/\.html?$/i.test(file.name || '')) {
                     showToast('Please choose an .html or .htm file.', 'error');
                     return;
                 }

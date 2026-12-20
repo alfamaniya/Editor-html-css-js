@@ -36,7 +36,7 @@
                 const code = String(block.content || '').trim();
                 if (!code) return;
                 const media = String(attrs.media || '').trim();
-                css.push(media ? '@media ' + media + ' {\\n' + code + '\\n}' : code);
+                css.push(media ? '@media ' + media + ' {\n' + code + '\n}' : code);
                 removable.push(block);
                 return;
             }

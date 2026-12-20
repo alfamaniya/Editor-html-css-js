@@ -38,6 +38,7 @@ const scriptFiles = [
     'src/features/workspace/keyboard-shortcuts.js',
     'src/features/workspace/layout-controller.js',
     'src/shared/html/markup-tools.js',
+    'src/features/import/html-importer.js',
     'src/features/editor/paste-handler.js',
     'src/features/preview/document-builder.js',
     'src/features/preview/preview-controller.js',

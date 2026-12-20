@@ -815,6 +815,8 @@
     "Release Notes": "یادداشت‌های انتشار",
     "Report Issue": "گزارش مشکل",
     "Check for Updates...": "بررسی به‌روزرسانی‌ها...",
+    "Import": "ایمپورت",
+    "Import an HTML file": "انتخاب فایل HTML برای ایمپورت",
     "CodeEditor": "CodeEditor",
     "Application menus": "منوهای برنامه",
     "CodeEditor menu bar": "نوار منوی CodeEditor",

@@ -6,6 +6,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
     </button>
     <div class="workspace-header-main-brand">CodeEditor</div>
+    <button type="button" class="workspace-menu-button html-import-button" id="htmlImportButton"
+            aria-label="Import an HTML file" title="Import an HTML file">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3"/><path d="m7 8 5-5 5 5"/><path d="M4 15v5h16v-5"/></svg>
+      <span data-i18n="Import">Import</span>
+    </button>
+    <input type="file" id="htmlImportInput" accept=".html,.htm,text/html" hidden>
     <nav class="app-menu-bar workspace-main-menus" aria-label="Application menus">
       <details class="workspace-menu-dropdown">
         <summary>File</summary>

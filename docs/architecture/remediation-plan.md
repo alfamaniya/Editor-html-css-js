@@ -31,7 +31,7 @@ Before changing code, inspect the current `main` branch again. Findings from the
 
 1. Correct cache-busting versions for changed assets; verify each version belongs to the exact asset it names.
 2. Establish one authoritative source for header markup. Decide whether `header.html` is a maintained source fragment or a reference/template; do not leave two independently edited copies.
-3. Move header-owned CSS rules into `src/features/workspace/header/header.css`.
+3. Move header-owned CSS rules into `src/workspace/sections/header/header.css`.
 4. Remove only confirmed duplicate or header-owned rules from `src/features/workspace/search/search-header.css`; keep search-specific styling there.
 5. Make direction, alignment, popup placement, and responsive behavior work in both Persian RTL and English LTR.
 6. Improve keyboard focus, Escape/outside-click behavior, and semantic menu interaction without connecting placeholder menu actions unless separately requested.

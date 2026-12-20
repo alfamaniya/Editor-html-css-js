@@ -22,7 +22,7 @@ The reference is a visual/interaction prototype, not a feature specification. It
 - The initial audit found **two stacked fixed headers**; Phase 2 consolidated them into one live header. The old preview class has since been renamed to `workspace-header-main` so the production header is no longer identified as a preview:
   - `#workspaceHeaderPreview`: 42px visual-only menu bar with File/Edit/Selection/View/Go/Run/Terminal/Help. Its menu items are spans with no actions.
   - `#workspaceHeader`: the existing functional header containing file-manager open, Undo/Redo, build metadata, search, Settings, Element Inspector, language, and toolbar-sidebar controls.
-- `src/features/workspace/header/` contains `header.html`, `header.css`, and `header.js`. The current JS controls only the visual preview menu; it does not connect menu entries to application features.
+- `src/workspace/sections/header/` contains `header.html`, `header.css`, and `header.js`. The current JS controls only the visual preview menu; it does not connect menu entries to application features.
 - `script.js` initializes `EditorAppMenu.create()` and provides the action map (new file, open files, save project, download, backup, undo/redo, find, clear actions, font size, HTML/CSS/JS tabs, preview refresh, tools, settings, help, libraries). The unified top menu now exposes the supported actions through native `<details>` groups and `[data-menu-action]` buttons; the controller closes open native dropdowns before dispatching actions.
 - The current left-side project/file experience is `#fileExplorer`, opened by `#fileManagerOpenButton`. It includes file creation, search, type filtering, ordering, project file tabs/list, and a link to libraries. `src/features/workspace/file-manager/file-manager-drawer.js` configures it with the shared drawer controller.
 - The current tools experience is `#toolbarSidebar`, opened by `#toolbarSidebarOpen`. It contains Download, Reset, Clear, Clear All, font size, Help, Word Tree, and Libraries actions. Its lifecycle is implemented separately in `src/features/workspace/toolbar/toolbar-sidebar.js`, including a separate backdrop, Escape handling, focus management, and coordination through `workspace-drawer-open`.
@@ -35,7 +35,11 @@ The reference is a visual/interaction prototype, not a feature specification. It
 - Classic scripts/IIFEs and current initialization order remain in force. No bundler/runtime dependency is to be added.
 - The standalone single-file build and all existing functional controls must remain operational.
 
-## 3. Verified feature mapping and intended ownership
+## 3. Source folder boundaries
+
+The five structural page sections live together under `src/workspace/sections/`, each in its own folder: `header/`, `footer/`, `left-menu/`, `right-menu/`, and `main/`. Their HTML and section-owned CSS/JavaScript stay with the matching section. All other application capabilities remain under `src/features/`, each in its own feature folder. Workspace behavior modules such as drawers, file manager, search, rails, side panels, and menu dispatch remain under `src/features/workspace/`; they are capabilities/controllers, not structural page sections. Shared utilities remain under `src/shared/`.
+
+## 4. Verified feature mapping and intended ownership
 
 | Existing capability | Current location | Target location |
 |---|---|---|
@@ -65,20 +69,20 @@ The reference is a visual/interaction prototype, not a feature specification. It
 - RTL/LTR direction, reduced motion, focus visibility, focus restoration, and accessible names are required.
 - The supplied reference's Git, Extensions, Terminal, debugger, breakpoint, Outline, Properties, and Bookmarks items are not current project features and will not be added as fake entries.
 
-## 4. Intended ownership model
+## 5. Intended ownership model
 
 | Area | Intended owner | Responsibility |
 |---|---|---|
-| Top header markup | `src/features/workspace/header/header.html` (or an explicitly documented canonical fragment strategy) | Header structure and semantic slots |
-| Top header styling | `src/features/workspace/header/header.css` | Header layout, dropdown visuals, responsive behavior, themes, motion |
-| Top header behavior | `src/features/workspace/header/header.js` | Menu lifecycle, keyboard/outside-click behavior, panel toggle coordination |
+| Top header markup | `src/workspace/sections/header/header.html` (or an explicitly documented canonical fragment strategy) | Header structure and semantic slots |
+| Top header styling | `src/workspace/sections/header/header.css` | Header layout, dropdown visuals, responsive behavior, themes, motion |
+| Top header behavior | `src/workspace/sections/header/header.js` | Menu lifecycle, keyboard/outside-click behavior, panel toggle coordination |
 | Menu actions | Existing feature controllers / explicit action adapters | Invoke real project capabilities; no duplicate business logic |
 | Side-panel shared lifecycle | `src/features/workspace/drawers/drawer-controller.js` | Accessibility, focus, backdrop, mutual exclusion |
 | Left/right panel presentation | Dedicated workspace panel modules/styles, selected after inventory | Activity rails, panel switching, expand/collapse, responsive layout |
 | Menu action dispatcher | `src/features/workspace/app-menu/app-menu-controller.js` | Dispatch supported `data-menu-action` items to existing feature actions and close native dropdowns |
 | Search/header legacy styles | `src/features/workspace/search/search-header.css` | Search-specific styling only after safe extraction |
 
-## 5. Implementation phases
+## 6. Implementation phases
 
 ### Phase 0 — Revalidate and map the current implementation
 

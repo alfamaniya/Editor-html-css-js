@@ -293,7 +293,7 @@ style.css در snapshot مبنا ۲۰۷۵ خط دارد و صرفاً reset و t
 - src/features/editor/editor.css
 - src/features/editor/intellisense.css
 - src/features/workspace/search/editor-search.css
-- src/features/workspace/header/workspace-header.css
+- src/workspace/sections/header/workspace-header.css
 - src/features/workspace/app-menu/app-menu.css
 - src/features/workspace/drawers/drawer-shell.css
 - src/features/libraries/libraries.css
@@ -329,7 +329,7 @@ index.html در snapshot مبنا ۷۸۸ خط دارد و ID تکراری در �
 علت: هر دو سازنده فعلی index.html را مستقیم می‌خوانند و assembler برای HTML partialها وجود ندارد. استفاده از fetch در زمان اجرا با نسخه تک‌فایلی، offline behavior و مسیرهای استقرار فعلی ناسازگار می‌شود.
 
 طرح مشروط آینده:
-- src/features/workspace/header/workspace-header.html
+- src/workspace/sections/header/workspace-header.html
 - src/features/workspace/file-manager/file-manager.html
 - src/features/workspace/toolbar/toolbar-sidebar.html
 - src/features/settings/settings.html

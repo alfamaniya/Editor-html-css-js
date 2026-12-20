@@ -52,7 +52,9 @@ npm run build:pages
 │   ├── build-test-editor.mjs    # سازنده نسخه تک‌فایلی
 │   └── build-cloudflare-pages.mjs
 ├── src/
-│   ├── features/                # قابلیت‌های مستقل رابط و ویرایشگر
+│   ├── workspace/
+│   │   └── sections/            # پنج بخش اصلی صفحه، هرکدام در پوشه مستقل
+│   ├── features/                # قابلیت‌های مستقل؛ هر قابلیت در پوشه خودش
 │   ├── shared/                  # ابزارها و قراردادهای مشترک
 │   ├── app/                     # محل رزروشده برای bootstrap آینده
 │   └── styles/                  # محل رزروشده برای استایل‌های مشترک

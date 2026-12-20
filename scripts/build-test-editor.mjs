@@ -14,7 +14,7 @@ import { assembleWorkspaceSections } from './lib/workspace-header.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 await import('./generate-build-info.mjs');
 const htmlPath = resolve(root, 'index.html');
-const cssFiles = ['src/shared/styles/tokens.css', 'style.css', 'src/shared/styles/workspace-preferences.css', 'src/shared/styles/accessibility.css', 'src/shared/ui/toast.css', 'src/features/editor/color-picker.css', 'src/features/help/help.css', 'src/features/libraries/library-manager.css', 'src/features/suggestions/intellisense.css', 'src/features/word-tree/word-tree.css', 'src/features/quick-insert/quick-insert.css', 'src/features/workspace/toolbar/toolbar-sidebar.css', 'src/features/workspace/file-manager/file-manager.css', 'src/features/workspace/search/search-header.css', 'src/features/workspace/header/header.css', 'src/features/workspace/search/editor-search.css', 'src/features/settings/settings.css', 'src/features/suggestions/manager/suggestion-manager.css', 'src/features/backup-restore/backup-restore.css', 'src/features/element-inspector/element-inspector.css', 'src/features/workspace/side-panels/side-panels.css', 'src/features/workspace/rails/workspace-rails.css', 'src/features/workspace/main/main.css'];
+const cssFiles = ['src/shared/styles/tokens.css', 'style.css', 'src/shared/styles/workspace-preferences.css', 'src/shared/styles/accessibility.css', 'src/shared/ui/toast.css', 'src/features/editor/color-picker.css', 'src/features/help/help.css', 'src/features/libraries/library-manager.css', 'src/features/suggestions/intellisense.css', 'src/features/word-tree/word-tree.css', 'src/features/quick-insert/quick-insert.css', 'src/features/workspace/toolbar/toolbar-sidebar.css', 'src/features/workspace/file-manager/file-manager.css', 'src/features/workspace/search/search-header.css', 'src/workspace/sections/header/header.css', 'src/features/workspace/search/editor-search.css', 'src/features/settings/settings.css', 'src/features/suggestions/manager/suggestion-manager.css', 'src/features/backup-restore/backup-restore.css', 'src/features/element-inspector/element-inspector.css', 'src/features/workspace/side-panels/side-panels.css', 'src/features/workspace/rails/workspace-rails.css', 'src/workspace/sections/main/main.css'];
 const outputPath = resolve(root, 'index-test-etitor.html');
 const temporaryPath = outputPath + '.tmp';
 
@@ -70,7 +70,7 @@ const scriptFiles = [
     'src/features/workspace/drawers/drawer-controller.js',
     'src/features/workspace/file-manager/file-manager-drawer.js',
     'src/features/workspace/search/search-header.js',
-    'src/features/workspace/header/header.js',
+    'src/workspace/sections/header/header.js',
     'src/features/workspace/side-panels/side-panels.js',
     'locales/en.js',
     'locales/fa.js',
@@ -233,11 +233,11 @@ function assertEmbeddedAssetsMatch(html, expectedContent) {
 async function build() {
     let html = await readText(htmlPath);
     const sectionPaths = {
-        headerMarkup: 'src/features/workspace/header/header.html',
-        leftMenuMarkup: 'src/features/workspace/left-menu/left-menu.html',
-        rightMenuMarkup: 'src/features/workspace/right-menu/right-menu.html',
-        mainMarkup: 'src/features/workspace/main/main.html',
-        footerMarkup: 'src/features/workspace/footer/footer.html'
+        headerMarkup: 'src/workspace/sections/header/header.html',
+        leftMenuMarkup: 'src/workspace/sections/left-menu/left-menu.html',
+        rightMenuMarkup: 'src/workspace/sections/right-menu/right-menu.html',
+        mainMarkup: 'src/workspace/sections/main/main.html',
+        footerMarkup: 'src/workspace/sections/footer/footer.html'
     };
     const sectionSources = await Promise.all(Object.values(sectionPaths).map(path => readText(resolve(root, path))));
     const sections = Object.fromEntries(Object.keys(sectionPaths).map((key, index) => [key, sectionSources[index]]));

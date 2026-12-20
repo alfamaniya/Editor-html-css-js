@@ -7,11 +7,11 @@ import { assembleWorkspaceSections } from './lib/workspace-header.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const indexPath = resolve(root, 'index.html');
 const sources = {
-    headerMarkup: 'src/features/workspace/header/header.html',
-    leftMenuMarkup: 'src/features/workspace/left-menu/left-menu.html',
-    rightMenuMarkup: 'src/features/workspace/right-menu/right-menu.html',
-    mainMarkup: 'src/features/workspace/main/main.html',
-    footerMarkup: 'src/features/workspace/footer/footer.html'
+    headerMarkup: 'src/workspace/sections/header/header.html',
+    leftMenuMarkup: 'src/workspace/sections/left-menu/left-menu.html',
+    rightMenuMarkup: 'src/workspace/sections/right-menu/right-menu.html',
+    mainMarkup: 'src/workspace/sections/main/main.html',
+    footerMarkup: 'src/workspace/sections/footer/footer.html'
 };
 
 try {

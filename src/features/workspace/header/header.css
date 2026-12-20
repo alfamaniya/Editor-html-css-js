@@ -183,3 +183,22 @@ body { padding-top: var(--hdr-h); font-family: var(--ui-font-family, 'Segoe UI',
 
 /* Compact fixed header: one row on every viewport, horizontally scrollable on phones. */
 
+
+/* HTML import action keeps a compact, labelled control in the header. */
+:root .workspace-header-main #htmlImportButton {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  gap: 5px;
+  padding: 0 9px;
+  color: var(--hdr-fg);
+  white-space: nowrap;
+}
+.workspace-header-main #htmlImportButton svg {
+  width: 16px;
+  height: 16px;
+}
+.workspace-header-main #htmlImportButton span {
+  font: 600 12px/1 'Segoe UI', Tahoma, sans-serif;
+}

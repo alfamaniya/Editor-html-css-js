@@ -211,3 +211,47 @@ body { padding-top: var(--hdr-h); font-family: var(--ui-font-family, 'Segoe UI',
   .workspace-header-main .workspace-menu-popup { animation: none !important; }
   .workspace-header-main * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* Compact fixed header: one row on every viewport, horizontally scrollable on phones. */
+@media (max-width: 700px) {
+  :root { --hdr-h: 38px; --hdr-ctl: 30px; }
+  .workspace-header-main {
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+  }
+  .workspace-header-main::-webkit-scrollbar { display: none; }
+  .workspace-header-main .workspace-header-side {
+    display: flex;
+    flex: 0 0 auto;
+    min-width: max-content;
+    gap: 4px;
+  }
+  .workspace-header-main .workspace-header-side-start,
+  .workspace-header-main .workspace-header-side-end { flex: 0 0 auto; }
+  .workspace-header-main .workspace-header-side-start > *,
+  .workspace-header-main .workspace-header-side-end > * { flex-shrink: 0; }
+  .workspace-header-main .app-menu-bar {
+    flex: 0 0 auto;
+    min-width: max-content;
+    max-width: none;
+    overflow: visible;
+    padding-inline: 0;
+  }
+  .workspace-header-main .workspace-menu-dropdown > summary { height: 30px; }
+  .workspace-header-main .workspace-history-controls { flex: 0 0 auto; }
+  .workspace-header-main .header-history-button {
+    flex-basis: 30px; width: 30px; min-width: 30px;
+    height: 30px; min-height: 30px;
+  }
+  .workspace-header-main .workspace-search { width: var(--hdr-ctl); }
+}

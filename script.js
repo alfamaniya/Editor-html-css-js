@@ -1038,6 +1038,78 @@
         //  Buttons
         // ==========================================
         document.getElementById('btnDownload').addEventListener('click', openNameModal);
+
+        // Import one HTML document and split its inline CSS/JavaScript into the matching project files.
+        const htmlImportButton = document.getElementById('htmlImportButton');
+        const htmlImportInput = document.getElementById('htmlImportInput');
+        if (htmlImportButton && htmlImportInput) {
+            htmlImportButton.addEventListener('click', function () {
+                htmlImportInput.click();
+            });
+
+            htmlImportInput.addEventListener('change', async function () {
+                const file = htmlImportInput.files && htmlImportInput.files[0];
+                htmlImportInput.value = '';
+                if (!file) return;
+
+                if (!/\\.html?$/i.test(file.name || '')) {
+                    showToast('Please choose an .html or .htm file.', 'error');
+                    return;
+                }
+                if (!window.confirm('Import this HTML file and replace the current HTML, CSS and JavaScript files?')) return;
+
+                try {
+                    const source = await file.text();
+                    const extracted = window.EditorHtmlImporter.extract(source, markupTools);
+                    if (!extracted.valid) {
+                        showToast(extracted.error || 'The selected HTML file could not be imported.', 'error');
+                        return;
+                    }
+
+                    const nextContent = {
+                        html: extracted.html,
+                        css: extracted.css,
+                        js: extracted.js
+                    };
+                    const previous = {};
+                    LANGS.forEach(function (lang) {
+                        const current = projectPort.getFileForLang(lang);
+                        if (current) previous[lang] = current.content;
+                    });
+                    if (LANGS.some(function (lang) { return !Object.prototype.hasOwnProperty.call(previous, lang); })) {
+                        showToast('The project is missing a required HTML, CSS or JavaScript file.', 'error');
+                        return;
+                    }
+
+                    let updated = [];
+                    for (const lang of LANGS) {
+                        const current = projectPort.getFileForLang(lang);
+                        if (!current || !projectPort.updateFileContent(current.id, nextContent[lang])) {
+                            updated.forEach(function (doneLang) {
+                                const rollbackFile = projectPort.getFileForLang(doneLang);
+                                if (rollbackFile) projectPort.updateFileContent(rollbackFile.id, previous[doneLang]);
+                            });
+                            showToast('Import failed. The previous project code was restored.', 'error');
+                            return;
+                        }
+                        updated.push(lang);
+                        editors[lang].ta.value = nextContent[lang];
+                        editors[lang].refresh();
+                    }
+
+                    project = projectStore.getSnapshot();
+                    renderFileExplorer();
+                    const htmlFile = projectPort.getFileForLang('html');
+                    const saved = htmlFile ? openFile(htmlFile.id) : false;
+                    if (!saved) setDirty(true);
+                    const message = 'HTML imported. Extracted ' + extracted.extractedStyles +
+                        ' CSS block(s) and ' + extracted.extractedScripts + ' JavaScript block(s).';
+                    showToast(saved ? message : message + ' Changes remain in this session but could not be saved.', saved ? 'success' : 'error');
+                } catch (error) {
+                    showToast('Could not read the selected HTML file: ' + (error && error.message ? error.message : 'unknown error'), 'error');
+                }
+            });
+        }
         document.getElementById('btnUndo').addEventListener('click', doUndo);
         document.getElementById('btnRedo').addEventListener('click', doRedo);
 
